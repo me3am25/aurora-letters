@@ -157,9 +157,10 @@
     .letter-wrap {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       padding: calc(4% + env(safe-area-inset-top, 0px)) 6% calc(4% + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .card {
-      width: 100%; max-width: 440px;
+      width: 100%; max-width: 440px; margin: auto 0;
       background: transparent;
       border: none;
       border-radius: 0;
@@ -173,15 +174,15 @@
       letter-spacing: 0.10em; margin-bottom: calc(var(--w) * 0.006);
     }
     .letter-head img.head-cal {
-      display: block; margin: 0 auto; width: calc(var(--w) * 0.405); max-width: 82%; height: auto;
+      display: block; margin: 0 auto; width: min(302px, 100%); max-width: 100%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .draw-head img.head-cal {
-      display: block; margin: 0 auto; width: calc(var(--w) * 0.383); max-width: 82%; height: auto;
+      display: block; margin: 0 auto; width: min(302px, 100%); max-width: 100%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .sky-head img.head-cal {
-      display: block; margin: 0 auto 2px; width: calc(var(--w) * 0.449); max-width: 82%; height: auto;
+      display: block; margin: 0 auto 2px; width: min(302px, 78%); max-width: 100%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .letter-head h2 {
@@ -247,19 +248,24 @@
     }
     .draw-wrap {
       position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: calc(var(--w) * 0.02);
+      align-items: center; gap: calc(var(--w) * 0.02);
       padding: calc(3% + env(safe-area-inset-top, 0px)) 4% calc(2.6% + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
+    .draw-wrap > :first-child { margin-top: auto; }
+    .draw-wrap > #launchBtn { margin-bottom: auto; }
     .draw-head {
+      position: relative;
       width: 100%; max-width: 440px; display: flex; align-items: center; gap: 8px;
       min-height: 44px;
     }
     .draw-head h2 {
-      flex: 1; margin: 0; text-align: center;
+      flex: 1; margin: 0; padding: 0 44px; text-align: center;
       font-size: calc(var(--w) * 0.058); font-weight: 700; color: #fffaf0;
       text-shadow: 0 0 14px rgba(255, 226, 122, 0.28);
     }
-    .draw-head .spacer { width: 44px; }
+    .draw-head .spacer { display: none; }
+    .draw-head .icon-btn { position: absolute; left: 0; top: 0; bottom: 0; margin: auto 0; }
     .icon-btn {
       width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(126, 242, 212, 0.30);
       background: rgba(6, 26, 28, 0.62); font-size: calc(var(--w) * 0.05); line-height: 1;
@@ -594,7 +600,7 @@
   .merch-wrap { width: 100%; margin: auto 0; display: flex; flex-direction: column; align-items: center; padding: 0 calc(var(--w) * 0.047); }
   .merch-eyebrow { margin: 0; font-size: calc(var(--w) * 0.0222); font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; color: var(--mint); text-shadow: 0 0 10px rgba(126, 242, 212, 0.45); text-align: center; }
   .merch-title { margin: calc(var(--w) * 0.012) 0 0; line-height: 0; text-align: center; }
-  .merch-title img { display: block; margin: 0 auto; width: min(94%, calc(var(--w) * 0.86)); height: auto; filter: drop-shadow(0 0 12px rgba(253, 250, 236, 0.22)) drop-shadow(0 calc(var(--w) * 0.008) calc(var(--w) * 0.016) rgba(3, 14, 16, 0.72)); user-select: none; -webkit-user-drag: none; }
+  .merch-title img { display: block; margin: 0 auto; width: min(302px, 86%); max-width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(253, 250, 236, 0.22)) drop-shadow(0 calc(var(--w) * 0.008) calc(var(--w) * 0.016) rgba(3, 14, 16, 0.72)); user-select: none; -webkit-user-drag: none; }
   .merch-sub { margin: calc(var(--w) * 0.018) 0 0; font-size: calc(var(--w) * 0.0375); line-height: 1.3; color: var(--ink); opacity: 0.86; text-align: center; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); word-break: keep-all; }
 
   /* ---- 굿즈 2×2 그리드 ---- */
@@ -850,6 +856,20 @@
   #againBtn.tile-btn { width: calc(var(--w) * 0.31); padding: 0; }
   #homeBtn.tile-btn { width: calc(var(--w) * 0.24); padding: 0; }
   .sky-actions .tile-btn { margin: 0; }
+
+  /* ---- 지성이의 오로라를 구경해보세요 (#skyLinkBtn) 만: 원래 베이지 글자 누끼 패치 (aurora-letters 의 button.die) ---- */
+  button.die, button.die.link-btn {
+    background:none; border:0; box-shadow:none; outline:0; padding:0 4px; width:auto; min-width:44px; min-height:44px;
+    align-self:center; display:inline-flex; align-items:center; justify-content:center;
+    -webkit-backdrop-filter:none; backdrop-filter:none; text-decoration:none;
+  }
+  button.die:focus-visible { outline:2px solid #f4efe2; }
+  .die svg { display:block; overflow:visible; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+  .die text { stroke-linejoin:round; stroke-linecap:round; }
+  .die .base { stroke:#e9e0c9; stroke-width:.62em; fill:#e9e0c9; }
+  .die .stitch { stroke:#5d6f6c; stroke-width:.42em; stroke-dasharray:.14em .11em; fill:none; }
+  .die .cover { stroke:#e9e0c9; stroke-width:.34em; fill:#e9e0c9; }
+  .die .ink { fill:#17343a; }
   </style>
 </head>
 <body>
@@ -3071,6 +3091,31 @@
         });
       }
     })();
+  </script>
+  <script>
+  /* 지성이의 오로라를 구경해보세요 (#skyLinkBtn) 버튼만 글씨 모양대로 오린 베이지 누끼 패치로 바꿔요 */
+  (function () {
+    var btn = document.getElementById('skyLinkBtn');
+    if (!btn) return;
+    function cut() {
+      var label = btn.textContent.trim(), NS = 'http://www.w3.org/2000/svg';
+      if (!label || btn.querySelector('svg')) return;
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      ['base', 'stitch', 'cover', 'ink'].forEach(function (c) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('class', c); t.textContent = label; svg.appendChild(t);
+      });
+      btn.setAttribute('aria-label', label);
+      btn.textContent = ''; btn.classList.add('die'); btn.appendChild(svg);
+      var fs = parseFloat(getComputedStyle(btn).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
+      var w = r.width + p * 2, h = r.height + p;
+      svg.setAttribute('viewBox', [r.x - p, r.y - p / 2, w, h].join(' '));
+      svg.style.width = (w / fs) + 'em'; svg.style.height = (h / fs) + 'em';
+      svg.style.maxWidth = '100%';
+    }
+    document.fonts.load('700 30px Dongle').catch(function () {}).then(cut);
+  })();
   </script>
 </body>
 </html>
