@@ -835,7 +835,8 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
     text-shadow: 0 0 10px rgba(126, 242, 212, 0.55), 0 1px 8px rgba(0, 0, 0, 0.7);
   }
   .merch-enter-cap::before, .merch-enter-cap::after { content: '✦'; color: var(--gold); font-size: 0.8em; line-height: 1; text-shadow: 0 0 8px rgba(255, 226, 122, 0.7); }
-  #merchEnterBtn { font-size: calc(var(--w) * 0.0875); }
+  #merchEnterBtn { font-size: calc(var(--w) * 0.0875); width: fit-content; max-width: 100%; margin: 0 auto; align-self: center; }
+  #merchEnterBtn.die svg { margin: 0 auto; }
   </style>
 </head>
 <body>
@@ -2966,8 +2967,34 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
   /* 버튼 글씨를 모양대로 오린 패치로 바꿔요 */
   (function () {
     var list = document.querySelectorAll('#app button.btn, #app button.pill, #app button.link-btn, #app button.back-link, #app button.tool-btn:not(.size-btn), #app button.icon-btn');
+    var NS = 'http://www.w3.org/2000/svg';
+    /* 측정 전용 프로브: display:none 안의 버튼은 getBBox()가 0을 돌려주므로
+       (예: 하늘 화면의 #merchEnterWrap[hidden] → #merchEnterBtn 이 오른쪽으로 쏠렸음),
+       항상 렌더되는 보이지 않는 SVG에서 같은 폰트로 글자 폭을 잽니다. */
+    var probe = document.createElementNS(NS, 'svg');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.setAttribute('style', 'position:absolute;left:-99999px;top:0;width:1px;height:1px;overflow:visible;visibility:hidden;pointer-events:none;');
+    var probeText = document.createElementNS(NS, 'text');
+    probeText.setAttribute('x', '0');
+    probeText.setAttribute('y', '0');
+    probe.appendChild(probeText);
+    document.body.appendChild(probe);
+
+    function measure(btn, label) {
+      var cs = getComputedStyle(btn);
+      var fs = parseFloat(cs.fontSize) || 16;
+      probe.style.fontFamily = cs.fontFamily;
+      probe.style.fontWeight = cs.fontWeight;
+      probe.style.fontSize = fs + 'px';
+      probe.style.letterSpacing = cs.letterSpacing && cs.letterSpacing !== 'normal' ? cs.letterSpacing : 'normal';
+      probeText.textContent = label;
+      var r = probeText.getBBox();
+      return { fs: fs, x: r.x, y: r.y, w: r.width, h: r.height };
+    }
+
     function cut(btn) {
-      var label = btn.textContent.trim(), NS = 'http://www.w3.org/2000/svg';
+      var label = btn.textContent.trim();
+      if (!label || btn.classList.contains('die')) return;
       var svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('aria-hidden', 'true');
       ['base', 'stitch', 'cover', 'ink'].forEach(function (c) {
@@ -2976,15 +3003,26 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       });
       btn.setAttribute('aria-label', label);
       btn.textContent = ''; btn.classList.add('die'); btn.appendChild(svg);
-      var fs = parseFloat(getComputedStyle(btn).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
-      var w = r.width + p * 2, h = r.height + p;
-      svg.setAttribute('viewBox', [r.x - p, r.y - p / 2, w, h].join(' '));
+      var m = measure(btn, label), fs = m.fs, p = fs * 0.34;
+      var w = m.w + p * 2, h = m.h + p;
+      svg.setAttribute('viewBox', [m.x - p, m.y - p / 2, w, h].join(' '));
       svg.style.width = (w / fs) + 'em'; svg.style.height = (h / fs) + 'em';
       svg.style.maxWidth = '100%';
     }
-    document.fonts.load('700 30px Dongle').catch(function () {}).then(function () {
-      Array.prototype.forEach.call(list, cut);
-    });
+
+    function cutAll() {
+      Array.prototype.forEach.call(list, function (btn) {
+        if (btn.classList.contains('die')) return;
+        cut(btn);
+      });
+    }
+
+    document.fonts.load('700 30px Dongle').catch(function () {})
+      .then(function () { return document.fonts.ready; })
+      .catch(function () {})
+      .then(cutAll);
+    /* 폰트 적용이 늦어도 다시 잴 수 있게 안전장치 */
+    window.addEventListener('load', function () { setTimeout(cutAll, 80); });
   })();
   </script>
 </body>
