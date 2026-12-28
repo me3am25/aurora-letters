@@ -160,12 +160,12 @@
     }
     .card {
       width: 100%; max-width: 440px;
-      background: rgba(6, 22, 26, 0.22);
-      border: 1px solid rgba(251, 245, 226, 0.34);
-      border-radius: 22px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
       padding: calc(var(--w) * 0.05) calc(var(--w) * 0.05) calc(var(--w) * 0.04);
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.26), inset 0 0 20px rgba(251, 245, 226, 0.06);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      box-shadow: none;
     }
     .letter-head { text-align: center; margin-bottom: calc(var(--w) * 0.03); }
     .letter-head .eyebrow {
@@ -173,15 +173,15 @@
       letter-spacing: 0.10em; margin-bottom: calc(var(--w) * 0.006);
     }
     .letter-head img.head-cal {
-      display: block; margin: 0 auto; height: calc(var(--w) * 0.145); width: auto;
+      display: block; margin: 0 auto; width: calc(var(--w) * 0.405); max-width: 82%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .draw-head img.head-cal {
-      display: block; margin: 0 auto; height: calc(var(--w) * 0.125); width: auto;
+      display: block; margin: 0 auto; width: calc(var(--w) * 0.383); max-width: 82%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .sky-head img.head-cal {
-      display: block; margin: 0 auto 2px; height: calc(var(--w) * 0.135); width: auto;
+      display: block; margin: 0 auto 2px; width: calc(var(--w) * 0.449); max-width: 82%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .letter-head h2 {
@@ -801,12 +801,7 @@
   .merch-util-link:active { opacity: 0.7; }
   .spark { position: absolute; z-index: 1; width: var(--s); height: var(--s); background: var(--c); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); filter: drop-shadow(0 0 calc(var(--w) * 0.008) var(--c)); pointer-events: none; }
 
-  /* ---- 테스트 미리보기 (첫 화면) ---- */
-  .test-preview-box {
-    width: 100%; max-width: 340px; margin-top: calc(var(--w) * 0.004);
-    padding-top: calc(var(--w) * 0.028); border-top: 1px dashed rgba(126, 242, 212, 0.30);
-    display: flex; flex-direction: column; align-items: center; gap: calc(var(--w) * 0.012);
-  }
+  /* ---- 테스트 미리보기 배지 ---- */
   .test-badge {
     display: inline-flex; align-items: center; justify-content: center;
     padding: calc(var(--w) * 0.007) calc(var(--w) * 0.026); border-radius: 999px;
@@ -852,7 +847,6 @@
   .tile-btn:focus-visible { outline: 2px solid #f4efe2; outline-offset: 4px; border-radius: 16px; }
   #startBtn.tile-btn { width: calc(var(--w) * 0.78); }
   .title-bottom .tile-btn { padding: 0; }
-  #titleMerchBtn.tile-btn { width: calc(var(--w) * 0.58); margin: 0 auto; }
   #toDrawBtn.tile-btn { width: calc(var(--w) * 0.70); margin: 4px auto 0; padding: 0; }
   #launchBtn.tile-btn { width: calc(var(--w) * 0.72); flex: 0 0 auto; padding: 0; }
   #merchEnterBtn.tile-btn { width: calc(var(--w) * 0.70); margin: 0 auto; align-self: center; padding: 0; }
@@ -879,11 +873,6 @@
       <div class="title-bottom">
         <button type="button" id="startBtn" class="btn btn-primary tile-btn" aria-label="별똥별 보내러 가기"><img src="btns/btn-start.png" alt="" draggable="false" /></button>
         <button type="button" id="skyLinkBtn" class="link-btn">지성이의 오로라를 구경해보세요.</button>
-        <div class="test-preview-box" id="testPreviewBox">
-          <span class="test-badge">테스트 미리보기 · 시트 저장 안 됨</span>
-          <button type="button" id="titleMerchBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 받으러 가기"><img src="btns/btn-merch-enter.png" alt="" draggable="false" /></button>
-          <p class="test-hint">실제 서비스에선 편지·그림을 완성해 우주에 들어오면 이 버튼이 나타나요</p>
-        </div>
       </div>
     </section>
 
@@ -2879,7 +2868,7 @@
         state.busy = true;
         openSky(null).catch(function () {}).then(function () { state.busy = false; });
       });
-      titleMerchBtn.addEventListener('click', function () { openMerchGrid(); });
+      if (titleMerchBtn) titleMerchBtn.addEventListener('click', function () { openMerchGrid(); });
       merchEnterBtn.addEventListener('click', function () { openMerchGrid(); });
 
       viewerTabs.forEach(function (b) {
