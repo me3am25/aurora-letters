@@ -738,6 +738,19 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
   .viewer-tab::after { content: ''; position: absolute; inset: -10px -4px; }
   .viewer-tab.sel { background: #17343a; color: #fdfaec; border-color: rgba(126, 242, 212, 0.40); }
 
+  /* ---- 반팔T · 앞·뒤 전환(flip) 뷰어 ---- */
+  .viewer.is-flip .viewer-orbit { display: none; }
+  .viewer.is-flip .viewer-toggle, .viewer.is-flip .viewer-slider-wrap { display: none; }
+  .viewer.is-flip .viewer-media { cursor: pointer; }
+  .viewer.is-flip .viewer-media img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .viewer.is-flip #merchFrontImg { transform: translateX(calc(var(--w) * -0.035)) scale(0.985); }
+  .viewer.is-flip #merchBackImg { transform: translateX(calc(var(--w) * 0.035)) scale(0.985); }
+  .viewer.is-flip #merchFrontImg.show, .viewer.is-flip #merchBackImg.show { opacity: 1; transform: none; pointer-events: auto; }
+
   /* ---- X 아이디 입력 카드 ---- */
   .xid-card {
     width: 100%; margin-top: calc(var(--w) * 0.0417);
@@ -1017,7 +1030,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="tshirt">
               <span class="goods-thumb">
                 <img src="merch/tshirt-rep.jpg" alt="반팔T" draggable="false" />
-                <span class="goods-badge">360°</span>
+                <span class="goods-badge">앞·뒤</span>
                 <span class="goods-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
               <span class="goods-name">반팔T</span>
@@ -1274,6 +1287,8 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       var merchGridBackBtn = document.getElementById('merchGridBackBtn');
       var merchBackBtn = document.getElementById('merchBackBtn');
       var detailTitle = document.getElementById('detailTitle');
+      var viewerBox = document.getElementById('viewerBox');
+      var tab360 = document.getElementById('tab360');
       var merchVideo = document.getElementById('merchVideo');
       var merchFrontImg = document.getElementById('merchFrontImg');
       var merchBackImg = document.getElementById('merchBackImg');
@@ -2682,7 +2697,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         { id: 'bag', name: '투웨이 짐색' },
         { id: 'uchiwa', name: '반사 우치와' },
         { id: 'slogan', name: '반사 슬로건' },
-        { id: 'tshirt', name: '반팔T' }
+        { id: 'tshirt', name: '반팔T', has360: false }   /* 앞·뒤 전환(flip) 전용 */
       ];
       var ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.6" width="3.4" height="10.8" rx="1" fill="currentColor"/><rect x="8.6" y="1.6" width="3.4" height="10.8" rx="1" fill="currentColor"/></svg>';
       var ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4a.6.6 0 0 0 .92.5l8.2-5.2a.6.6 0 0 0 0-1L3.92 1.3A.6.6 0 0 0 3 1.8z" fill="currentColor"/></svg>';
@@ -2732,13 +2747,36 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         if (sc) sc.scrollTop = 0;
       }
 
+      function isFlipGoods(id) {
+        var g = goodsById(id);
+        return !!g && g.has360 === false;
+      }
       function setTabUI(tab) {
+        var flip = isFlipGoods(state.detailGoods);
         viewerTabs.forEach(function (b) {
           var on = b.dataset.tab === tab;
           b.classList.toggle('sel', on);
           b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        viewerBox.classList.toggle('is-flip', flip);
+        tab360.hidden = flip;
+        if (flip) {
+          /* 반팔T: 영상·슬라이더·궤도링 없이 앞면/뒷면 2탭 + 페이드 전환 */
+          var isBack = tab === 'back';
+          merchVideo.classList.add('is-hidden');
+          merchFrontImg.classList.remove('is-hidden');
+          merchBackImg.classList.remove('is-hidden');
+          merchFrontImg.classList.toggle('show', !isBack);
+          merchBackImg.classList.toggle('show', isBack);
+          viewerToggle.hidden = true;
+          viewerSliderWrap.hidden = true;
+          thumbFrontBtn.classList.toggle('active', !isBack);
+          thumbBackBtn.classList.toggle('active', isBack);
+          return;
+        }
         var is360 = tab === '360';
+        merchFrontImg.classList.remove('show');
+        merchBackImg.classList.remove('show');
         merchVideo.classList.toggle('is-hidden', !is360);
         merchFrontImg.classList.toggle('is-hidden', tab !== 'front');
         merchBackImg.classList.toggle('is-hidden', tab !== 'back');
@@ -2766,9 +2804,11 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         updateVideoToggleUI();
       }
       function setMerchTab(tab, autoplay) {
+        var flip = isFlipGoods(state.detailGoods);
+        if (flip && tab !== 'front' && tab !== 'back') tab = 'front';
         state.merchTab = tab;
         setTabUI(tab);
-        if (tab === '360') {
+        if (!flip && tab === '360') {
           if (autoplay !== false) playMerchVideo();
           else updateVideoToggleUI();
         } else {
@@ -2777,6 +2817,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       }
       function openDetail(id) {
         var g = goodsById(id) || GOODS[0];
+        var flip = g.has360 === false;
         state.detailGoods = g.id;
         detailTitle.textContent = g.name;
         merchFrontImg.src = 'merch/' + g.id + '-rep.jpg';
@@ -2787,23 +2828,27 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         thumbBackImg.src = 'merch/' + g.id + '-back.jpg';
         thumbFrontBtn.setAttribute('aria-label', g.name + ' 앞면 보기');
         thumbBackBtn.setAttribute('aria-label', g.name + ' 뒷면 보기');
-        var vsrc = 'merch/' + g.id + '-360.mp4';
-        if (merchVideo.getAttribute('src') !== vsrc) {
-          merchVideo.setAttribute('src', vsrc);
-          try { merchVideo.load(); } catch (ignore) {}
+        if (flip) {
+          pauseMerchVideo();
+        } else {
+          var vsrc = 'merch/' + g.id + '-360.mp4';
+          if (merchVideo.getAttribute('src') !== vsrc) {
+            merchVideo.setAttribute('src', vsrc);
+            try { merchVideo.load(); } catch (ignore) {}
+          }
+          try { merchVideo.currentTime = 0; } catch (ignore) {}
         }
-        try { merchVideo.currentTime = 0; } catch (ignore) {}
         xidInput.value = '';
         clearXidError();
         viewerSlider.value = '0';
         viewerSlider.style.setProperty('--p', '0%');
-        state.merchTab = '360';
-        setTabUI('360');
+        state.merchTab = flip ? 'front' : '360';
+        setTabUI(state.merchTab);
         updateVideoToggleUI();
         showScene('merchDetail');
         var sc = scenes.merchDetail.querySelector('.merch-scroll');
         if (sc) sc.scrollTop = 0;
-        playMerchVideo();
+        if (!flip) playMerchVideo();
       }
 
       goodsCards.forEach(function (card) {
@@ -2841,6 +2886,13 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         if (merchVideo.paused || merchVideo.ended) playMerchVideo();
         else pauseMerchVideo();
       });
+      /* 반팔T 앞·뒤: 이미지 탭 시 앞↔뒤 토글 */
+      function onFlipImageClick() {
+        if (!isFlipGoods(state.detailGoods)) return;
+        setMerchTab(state.merchTab === 'back' ? 'front' : 'back', false);
+      }
+      merchFrontImg.addEventListener('click', onFlipImageClick);
+      merchBackImg.addEventListener('click', onFlipImageClick);
       merchVideo.addEventListener('play', updateVideoToggleUI);
       merchVideo.addEventListener('pause', updateVideoToggleUI);
       merchVideo.addEventListener('error', function () {
