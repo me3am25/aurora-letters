@@ -1,0 +1,236 @@
+{
+ "first_colors": [
+  "navy",
+  "lavender",
+  "bubblegum",
+  "coralrose",
+  "midblue",
+  "raspberry",
+  "forest",
+  "babyblue",
+  "tangerine"
+ ],
+ "buttons": [
+  {
+   "file": "btn-start.png",
+   "lines": [
+    "별똥별 보내러 가기"
+   ],
+   "chars": 8,
+   "tile": 76,
+   "size": [
+    710,
+    115
+   ],
+   "colors": [
+    "navy",
+    "mustard",
+    "turquoise",
+    "cherry",
+    "lightdenim",
+    "kelly",
+    "tangerine",
+    "cobalt"
+   ],
+   "bytes": 132582,
+   "aspect": 6.174
+  },
+  {
+   "file": "btn-to-draw.png",
+   "lines": [
+    "그림 그리러 가기"
+   ],
+   "chars": 7,
+   "tile": 72,
+   "size": [
+    591,
+    114
+   ],
+   "colors": [
+    "lavender",
+    "lightdenim",
+    "tangerine",
+    "turquoise",
+    "navy",
+    "coralrose",
+    "olive"
+   ],
+   "bytes": 106636,
+   "aspect": 5.184
+  },
+  {
+   "file": "btn-launch.png",
+   "lines": [
+    "나의 쮜똥별",
+    "지성이 우주로 보내기"
+   ],
+   "chars": 14,
+   "tile": 72,
+   "size": [
+    745,
+    198
+   ],
+   "colors": [
+    "bubblegum",
+    "turquoise",
+    "midblue",
+    "butter",
+    "deep_teal",
+    "cobalt",
+    "raspberry",
+    "apricot",
+    "kelly",
+    "plum",
+    "cherry",
+    "forest",
+    "lavender",
+    "mustard"
+   ],
+   "bytes": 216443,
+   "aspect": 3.763
+  },
+  {
+   "file": "btn-merch-enter.png",
+   "lines": [
+    "쮜똥별 받으러 가기"
+   ],
+   "chars": 8,
+   "tile": 72,
+   "size": [
+    673,
+    113
+   ],
+   "colors": [
+    "coralrose",
+    "cobalt",
+    "deep_teal",
+    "cherry",
+    "olive",
+    "apricot",
+    "lightdenim",
+    "plum"
+   ],
+   "bytes": 122270,
+   "aspect": 5.956
+  },
+  {
+   "file": "btn-detail.png",
+   "lines": [
+    "선택한 굿즈",
+    "자세히 보기"
+   ],
+   "chars": 10,
+   "tile": 64,
+   "size": [
+    383,
+    176
+   ],
+   "colors": [
+    "midblue",
+    "apricot",
+    "plum",
+    "forest",
+    "bubblegum",
+    "turquoise",
+    "babyblue",
+    "raspberry",
+    "tangerine",
+    "lavender"
+   ],
+   "bytes": 129168,
+   "aspect": 2.176
+  },
+  {
+   "file": "btn-apply.png",
+   "lines": [
+    "쮜똥별 응모하기"
+   ],
+   "chars": 7,
+   "tile": 72,
+   "size": [
+    582,
+    111
+   ],
+   "colors": [
+    "raspberry",
+    "deep_teal",
+    "plum",
+    "cobalt",
+    "kelly",
+    "butter",
+    "navy"
+   ],
+   "bytes": 108251,
+   "aspect": 5.243
+  },
+  {
+   "file": "btn-done-home.png",
+   "lines": [
+    "지성이의 우주로",
+    "돌아가기"
+   ],
+   "chars": 11,
+   "tile": 68,
+   "size": [
+    549,
+    184
+   ],
+   "colors": [
+    "forest",
+    "lightdenim",
+    "coralrose",
+    "turquoise",
+    "lavender",
+    "babyblue",
+    "mustard",
+    "tangerine",
+    "olive",
+    "bubblegum",
+    "deep_teal"
+   ],
+   "bytes": 152770,
+   "aspect": 2.984
+  },
+  {
+   "file": "btn-again.png",
+   "lines": [
+    "한 통 더 쓰기"
+   ],
+   "chars": 5,
+   "tile": 52,
+   "size": [
+    335,
+    82
+   ],
+   "colors": [
+    "babyblue",
+    "plum",
+    "butter",
+    "raspberry",
+    "olive"
+   ],
+   "bytes": 45837,
+   "aspect": 4.085
+  },
+  {
+   "file": "btn-home.png",
+   "lines": [
+    "처음으로"
+   ],
+   "chars": 4,
+   "tile": 52,
+   "size": [
+    250,
+    80
+   ],
+   "colors": [
+    "tangerine",
+    "bubblegum",
+    "midblue",
+    "forest"
+   ],
+   "bytes": 37307,
+   "aspect": 3.125
+  }
+ ]
+}
