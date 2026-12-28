@@ -182,7 +182,7 @@
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .sky-head img.head-cal {
-      display: block; margin: 0 auto 2px; width: min(302px, 78%); max-width: 100%; height: auto;
+      display: block; margin: 0 auto; width: min(302px, 78%); max-width: 100%; height: auto;
       filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
     }
     .letter-head h2 {
@@ -410,7 +410,7 @@
       color: var(--mint); text-shadow: 0 0 12px rgba(126, 242, 212, 0.60), 0 1px 8px rgba(0, 0, 0, 0.6);
     }
     .sky-sub {
-      margin: 2px 0 0; font-size: calc(var(--w) * 0.034); color: var(--ink-soft);
+      margin: 0 0 2px; font-size: calc(var(--w) * 0.034); color: var(--ink-soft);
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
     }
     #skyLayer {
@@ -816,15 +816,16 @@
     position: absolute; left: 0; right: 0;
     bottom: calc(2.8% + env(safe-area-inset-bottom, 0px) + calc(var(--w) * 0.135));
     z-index: 6; display: flex; flex-direction: column; align-items: center;
-    gap: calc(var(--w) * 0.01); padding: 0 5%; pointer-events: none;
+    gap: calc(var(--w) * 0.014); padding: 0 5%; pointer-events: none;
   }
   .merch-enter button { pointer-events: auto; }
+  /* 하늘 화면 완료 안내도 #skyLinkBtn과 같은 크림·베이지 자수 누끼 패치 (button.die 4겹 SVG) */
   .merch-enter-cap {
-    margin: 0; display: flex; align-items: center; gap: 0.5em;
-    font-size: calc(var(--w) * 0.0375); line-height: 1.2; font-weight: 700; color: var(--mint);
-    text-shadow: 0 0 10px rgba(126, 242, 212, 0.55), 0 1px 8px rgba(0, 0, 0, 0.7);
+    margin: 0; display: block; padding: 0; line-height: 1;
+    font-size: calc(var(--w) * 0.047); font-weight: 700;
+    color: transparent; text-shadow: none; width: auto; max-width: 100%;
   }
-  .merch-enter-cap::before, .merch-enter-cap::after { content: '✦'; color: var(--gold); font-size: 0.8em; line-height: 1; text-shadow: 0 0 8px rgba(255, 226, 122, 0.7); }
+  .merch-enter-cap svg { margin: 0 auto; }
   #merchEnterBtn { font-size: calc(var(--w) * 0.0875); width: fit-content; max-width: 100%; margin: 0 auto; align-self: center; }
   /* =========================================================
      패치워크 네모 타일 버튼 (투명 RGBA PNG · btns/*.png)
@@ -1017,13 +1018,13 @@
       </div>
       <div class="sky-scrim-top"></div>
       <header class="sky-head">
-        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" src="head-sky.png" alt="지성이의 우주" /></p>
         <p class="sky-sub">그림을 콕 눌러 보세요</p>
+        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" src="head-sky.png" alt="지성이의 우주" /></p>
       </header>
       <div id="skyLayer"></div>
       <button type="button" id="adminBadge" class="admin-badge" hidden aria-label="관리자 모드 끄기">관리자 모드 · 끄기</button>
       <div id="merchEnterWrap" class="merch-enter" hidden>
-        <p class="merch-enter-cap" id="merchEnterCap">편지 · 그림 모두 완성 !</p>
+        <p class="merch-enter-cap die" id="merchEnterCap" aria-label="편지 그림 모두 완성 특전 응모를 해보세요!">편지 그림 모두 완성 특전 응모를 해보세요!</p>
         <span class="test-badge" id="merchEnterTestBadge" hidden>테스트 미리보기 · 완성 전에도 열려 있어요</span>
         <button type="button" id="merchEnterBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 받으러 가기"><img src="btns/btn-merch-enter.png" alt="" draggable="false" /></button>
       </div>
@@ -2647,6 +2648,444 @@
         });
       }
 
+      /* =========================================================
+         하늘 그림 A안 · 얇은 크림 펠트 + 캐러멜 점선 러닝 스티치 패치
+         · tmp-compare-doodle/patchlib.py 의 A안(640 기준)을 클라이언트 캔버스로 이식
+         · 저장된 원본(구글 시트·localStorage)은 투명 PNG 그대로 두고 표시할 때만 감싼다
+         · 그림 데이터 URL마다 1회만 변환해 결과를 캐시한다
+         ========================================================= */
+      var makeFeltPatchDataUrl = (function () {
+        var SRC = 512;                  /* 그림을 그리는 내부 크기 (patchlib 640 기준 × 0.8) */
+        var OFF = 40;                   /* 패치 두께·그림자가 잘리지 않도록 둘러싼 여백 */
+        var W = SRC + OFF * 2, H = W, N = W * H;
+        var K = SRC / 640;
+        var FELT_R = 234, FELT_G = 215, FELT_B = 182;         /* #ead7b6 웜크림 */
+        var THREAD_R = 182, THREAD_G = 140, THREAD_B = 100;   /* #b68c64 캐러멜 */
+        var cache = {}, cacheOrder = [], feltTex = null, queueP = Promise.resolve();
+
+        function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+        function smoothstep(x, a, b) {
+          var t = (x - a) / (b - a);
+          t = t < 0 ? 0 : (t > 1 ? 1 : t);
+          return t * t * (3 - 2 * t);
+        }
+
+        /* 정확 유클리드 거리 변환 (Felzenszwalb) — 제곱 거리 반환 */
+        function edt1d(f, n, d, v, z) {
+          var k = 0; v[0] = 0; z[0] = -1e30; z[1] = 1e30;
+          for (var q = 1; q < n; q++) {
+            var s;
+            while (true) {
+              var p = v[k];
+              s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p);
+              if (s <= z[k]) k--; else break;
+            }
+            k++; v[k] = q; z[k] = s; z[k + 1] = 1e30;
+          }
+          k = 0;
+          for (var q2 = 0; q2 < n; q2++) {
+            while (z[k + 1] < q2) k++;
+            var p2 = v[k];
+            d[q2] = (q2 - p2) * (q2 - p2) + f[p2];
+          }
+        }
+        function edt2d(zeros) {
+          var INF = 1e9, mx = Math.max(W, H);
+          var tmp = new Float64Array(N), out = new Float32Array(N);
+          var f = new Float64Array(mx), d = new Float64Array(mx);
+          var v = new Int32Array(mx + 1), z = new Float64Array(mx + 1);
+          var x, y, row;
+          for (x = 0; x < W; x++) {
+            for (y = 0; y < H; y++) f[y] = zeros[y * W + x] ? 0 : INF;
+            edt1d(f, H, d, v, z);
+            for (y = 0; y < H; y++) tmp[y * W + x] = d[y];
+          }
+          for (y = 0; y < H; y++) {
+            row = y * W;
+            for (x = 0; x < W; x++) f[x] = tmp[row + x];
+            edt1d(f, W, d, v, z);
+            for (x = 0; x < W; x++) out[row + x] = d[x];
+          }
+          return out;
+        }
+
+        /* 상자 블러 3회로 가우시안 근사 */
+        function boxBlurH(src, dst, r) {
+          var win = 2 * r + 1, y, x, sum, row, xx, xo, xi;
+          for (y = 0; y < H; y++) {
+            row = y * W; sum = 0;
+            for (x = -r; x <= r; x++) { xx = x < 0 ? 0 : (x >= W ? W - 1 : x); sum += src[row + xx]; }
+            for (x = 0; x < W; x++) {
+              dst[row + x] = sum / win;
+              xo = x - r; if (xo < 0) xo = 0;
+              xi = x + r + 1; if (xi >= W) xi = W - 1;
+              sum += src[row + xi] - src[row + xo];
+            }
+          }
+        }
+        function boxBlurV(src, dst, r) {
+          var win = 2 * r + 1, x, y, sum, yy, yo, yi;
+          for (x = 0; x < W; x++) {
+            sum = 0;
+            for (y = -r; y <= r; y++) { yy = y < 0 ? 0 : (y >= H ? H - 1 : y); sum += src[yy * W + x]; }
+            for (y = 0; y < H; y++) {
+              dst[y * W + x] = sum / win;
+              yo = y - r; if (yo < 0) yo = 0;
+              yi = y + r + 1; if (yi >= H) yi = H - 1;
+              sum += src[yi * W + x] - src[yo * W + x];
+            }
+          }
+        }
+        function blur3(src, sigma) {
+          var r = Math.max(1, Math.round((Math.sqrt(1 + 4 * sigma * sigma) - 1) / 2));
+          var a = new Float32Array(N), b = new Float32Array(N);
+          boxBlurH(src, a, r); boxBlurV(a, b, r);
+          boxBlurH(b, a, r); boxBlurV(a, b, r);
+          boxBlurH(b, a, r); boxBlurV(a, b, r);
+          return b;
+        }
+        function shiftFloat(src, dx, dy) {
+          var out = new Float32Array(N);
+          var ix = Math.round(dx), iy = Math.round(dy), x, y, sx, sy;
+          for (y = 0; y < H; y++) {
+            sy = y - iy;
+            if (sy < 0 || sy >= H) continue;
+            for (x = 0; x < W; x++) {
+              sx = x - ix;
+              if (sx < 0 || sx >= W) continue;
+              out[y * W + x] = src[sy * W + sx];
+            }
+          }
+          return out;
+        }
+
+        /* 8방향 연결 요소 */
+        function labelComponents(mask) {
+          var labels = new Int32Array(N), areas = [0], first = [0], stack = new Int32Array(N), count = 0;
+          for (var i = 0; i < N; i++) {
+            if (!mask[i] || labels[i]) continue;
+            count++;
+            var top = 0; stack[top++] = i; labels[i] = count; var area = 0;
+            while (top > 0) {
+              var idx = stack[--top]; area++;
+              var x = idx % W, y = (idx - x) / W;
+              for (var dy = -1; dy <= 1; dy++) {
+                var ny = y + dy;
+                if (ny < 0 || ny >= H) continue;
+                for (var dx = -1; dx <= 1; dx++) {
+                  if (!dx && !dy) continue;
+                  var nx = x + dx;
+                  if (nx < 0 || nx >= W) continue;
+                  var ni = ny * W + nx;
+                  if (mask[ni] && !labels[ni]) { labels[ni] = count; stack[top++] = ni; }
+                }
+              }
+            }
+            areas.push(area); first.push(i);
+          }
+          return { labels: labels, count: count, areas: areas, first: first };
+        }
+
+        /* 펠트 결 텍스처 (한 번 만들어 모든 패치가 공유) */
+        function getFeltTexture() {
+          if (feltTex) return feltTex;
+          var tex = new Float32Array(N), seed = 20261229, i;
+          function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+          for (i = 0; i < N; i++) tex[i] = 1 + 0.038 * (rnd() * 2 - 1) + (rnd() > 0.9925 ? 0.10 : 0);
+          var GW = 26, GH = 26, grid = new Float32Array(GW * GH);
+          for (i = 0; i < grid.length; i++) grid[i] = rnd() * 2 - 1;
+          for (var y = 0; y < H; y++) {
+            var fy = y / (H - 1) * (GH - 1), y0 = Math.floor(fy), y1 = Math.min(GH - 1, y0 + 1), ty = fy - y0;
+            for (var x = 0; x < W; x++) {
+              var fx = x / (W - 1) * (GW - 1), x0 = Math.floor(fx), x1 = Math.min(GW - 1, x0 + 1), tx = fx - x0;
+              var v = grid[y0 * GW + x0] * (1 - tx) * (1 - ty) + grid[y0 * GW + x1] * tx * (1 - ty)
+                    + grid[y1 * GW + x0] * (1 - tx) * ty + grid[y1 * GW + x1] * tx * ty;
+              tex[y * W + x] += 0.05 * v;
+            }
+          }
+          feltTex = tex;
+          return tex;
+        }
+
+        /* 이진 마스크의 바깥 윤곽선 추적 (Moore) */
+        function traceBoundary(mask, sx, sy) {
+          var dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+          var pts = [], px = sx, py = sy, bDir = 4, guard = 0;
+          while (guard++ < N * 2) {
+            var found = -1, k, d, nx, ny;
+            for (k = 1; k <= 8; k++) {
+              d = (bDir + k) & 7;
+              nx = px + dirs[d][0]; ny = py + dirs[d][1];
+              if (nx >= 0 && ny >= 0 && nx < W && ny < H && mask[ny * W + nx]) { found = d; break; }
+            }
+            if (found < 0) break;
+            var npx = px + dirs[found][0], npy = py + dirs[found][1];
+            if (pts.length > 0 && npx === sx && npy === sy) break;
+            pts.push([npx, npy]);
+            var nbDir = (found + 7) & 7;
+            var nbx = px + dirs[nbDir][0], nby = py + dirs[nbDir][1];
+            var ddx = nbx - npx, ddy = nby - npy, nd = 0;
+            for (k = 0; k < 8; k++) if (dirs[k][0] === ddx && dirs[k][1] === ddy) { nd = k; break; }
+            bDir = nd; px = npx; py = npy;
+          }
+          return pts;
+        }
+
+        /* 패치 안쪽 선을 따라 캐러멜 점선 러닝 스티치 */
+        function drawStitches(ctx, maskF, distInSq) {
+          var inset = 10 * K, spacing = 18 * K, dashLen = 10.5 * K, width = 4 * K;
+          var inner = new Uint8Array(N), insetSq = inset * inset, i;
+          for (i = 0; i < N; i++) inner[i] = (maskF[i] > 0.5 && distInSq[i] > insetSq) ? 1 : 0;
+          var comp = labelComponents(inner);
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          for (var c = 1; c <= comp.count; c++) {
+            if (comp.areas[c] < 24) continue;
+            var startIdx = comp.first[c];
+            var sx = startIdx % W, sy = (startIdx - sx) / W;
+            var raw = traceBoundary(inner, sx, sy);
+            if (raw.length < 8) continue;
+            var pts = raw, n = pts.length, pass, q;
+            for (pass = 0; pass < 2; pass++) {
+              var nxt = new Array(n);
+              for (q = 0; q < n; q++) {
+                var a0 = pts[(q - 1 + n) % n], b0 = pts[q], c0 = pts[(q + 1) % n];
+                nxt[q] = [(a0[0] + 2 * b0[0] + c0[0]) / 4, (a0[1] + 2 * b0[1] + c0[1]) / 4];
+              }
+              pts = nxt;
+            }
+            var seg = new Float32Array(n), L = 0;
+            for (q = 0; q < n; q++) {
+              var dx = pts[(q + 1) % n][0] - pts[q][0], dy = pts[(q + 1) % n][1] - pts[q][1];
+              seg[q] = Math.sqrt(dx * dx + dy * dy); L += seg[q];
+            }
+            if (L < spacing * 1.5) continue;
+            var cnt = Math.max(3, Math.round(L / spacing)), step = L / cnt;
+            var cum = new Float32Array(n + 1);
+            for (q = 0; q < n; q++) cum[q + 1] = cum[q] + seg[q];
+            var rs = new Array(cnt), j = 0;
+            for (var m = 0; m < cnt; m++) {
+              var t = m * step;
+              while (j < n - 1 && cum[j + 1] < t) j++;
+              var f = (t - cum[j]) / (seg[j] || 1);
+              var pa = pts[j], pb = pts[(j + 1) % n];
+              rs[m] = [pa[0] + (pb[0] - pa[0]) * f, pa[1] + (pb[1] - pa[1]) * f];
+            }
+            var seed = (Math.round(rs[0][0]) * 13 + Math.round(rs[0][1]) * 7) | 0;
+            var jr = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+            for (var s = 0; s < cnt; s++) {
+              var prev = rs[(s - 1 + cnt) % cnt], nx2 = rs[(s + 1) % cnt], cur = rs[s];
+              var tx = nx2[0] - prev[0], ty = nx2[1] - prev[1];
+              var tl = Math.sqrt(tx * tx + ty * ty) || 1; tx /= tl; ty /= tl;
+              var half = dashLen / 2 + (jr() - 0.5) * 0.8;
+              var ax = cur[0] - tx * half, ay = cur[1] - ty * half;
+              var bx = cur[0] + tx * half, by = cur[1] + ty * half;
+              ctx.strokeStyle = 'rgba(156,116,80,0.55)';
+              ctx.lineWidth = width;
+              ctx.beginPath(); ctx.moveTo(ax + width * 0.22, ay + width * 0.30); ctx.lineTo(bx + width * 0.22, by + width * 0.30); ctx.stroke();
+              ctx.strokeStyle = 'rgba(' + THREAD_R + ',' + THREAD_G + ',' + THREAD_B + ',0.95)';
+              ctx.lineWidth = width;
+              ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+              ctx.strokeStyle = 'rgba(214,172,119,0.62)';
+              ctx.lineWidth = Math.max(1, width * 0.36);
+              ctx.beginPath(); ctx.moveTo(ax - width * 0.14, ay - width * 0.18); ctx.lineTo(bx - width * 0.14, by - width * 0.18); ctx.stroke();
+            }
+          }
+        }
+
+        function buildPatch(img) {
+          var x, y, i, k4, sa, da, oa, mul, invOa, row;
+          var srcC = document.createElement('canvas');
+          srcC.width = SRC; srcC.height = SRC;
+          var sctx = srcC.getContext('2d');
+          sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
+          sctx.drawImage(img, 0, 0, SRC, SRC);
+          var sd = sctx.getImageData(0, 0, SRC, SRC).data;
+          var srcA = new Float32Array(N), srcR = new Uint8Array(N), srcG = new Uint8Array(N), srcB = new Uint8Array(N);
+          for (y = 0; y < SRC; y++) {
+            for (x = 0; x < SRC; x++) {
+              var si = (y * SRC + x) * 4, di = (y + OFF) * W + (x + OFF);
+              srcA[di] = sd[si + 3] / 255;
+              srcR[di] = sd[si]; srcG[di] = sd[si + 1]; srcB[di] = sd[si + 2];
+            }
+          }
+
+          /* 1) core: alpha > 0.22 → 큰 덩어리만 → 닫힘 보정(반지름 3) → 구멍 채움 */
+          var bin = new Uint8Array(N);
+          for (i = 0; i < N; i++) bin[i] = srcA[i] > 0.22 ? 1 : 0;
+          var comp = labelComponents(bin);
+          var big = 0;
+          for (var c = 1; c <= comp.count; c++) if (comp.areas[c] > big) big = comp.areas[c];
+          if (big <= 0) throw new Error('empty drawing');
+          var thr = Math.min(Math.round(1200 * K * K), Math.max(Math.round(120 * K * K), Math.round(0.25 * big)));
+          var keep = new Uint8Array(N);
+          for (i = 0; i < N; i++) { var lab = comp.labels[i]; if (lab && comp.areas[lab] >= thr) keep[i] = 1; }
+          var closeR = Math.round(4 * K), closeR2 = closeR * closeR;
+          var d1 = edt2d(keep), inv = new Uint8Array(N);
+          for (i = 0; i < N; i++) inv[i] = d1[i] <= closeR2 ? 0 : 1;
+          var d2 = edt2d(inv), closed = new Uint8Array(N);
+          for (i = 0; i < N; i++) closed[i] = d2[i] > closeR2 ? 1 : 0;
+          var outside = new Uint8Array(N), stack = new Int32Array(N), top = 0;
+          for (x = 0; x < W; x++) {
+            if (!closed[x] && !outside[x]) { outside[x] = 1; stack[top++] = x; }
+            var bi = (H - 1) * W + x;
+            if (!closed[bi] && !outside[bi]) { outside[bi] = 1; stack[top++] = bi; }
+          }
+          for (y = 0; y < H; y++) {
+            var li = y * W;
+            if (!closed[li] && !outside[li]) { outside[li] = 1; stack[top++] = li; }
+            var ri = y * W + W - 1;
+            if (!closed[ri] && !outside[ri]) { outside[ri] = 1; stack[top++] = ri; }
+          }
+          while (top > 0) {
+            var idx = stack[--top];
+            var px = idx % W, py = (idx - px) / W;
+            if (px > 0) { var n1 = idx - 1; if (!closed[n1] && !outside[n1]) { outside[n1] = 1; stack[top++] = n1; } }
+            if (px < W - 1) { var n2 = idx + 1; if (!closed[n2] && !outside[n2]) { outside[n2] = 1; stack[top++] = n2; } }
+            if (py > 0) { var n3 = idx - W; if (!closed[n3] && !outside[n3]) { outside[n3] = 1; stack[top++] = n3; } }
+            if (py < H - 1) { var n4 = idx + W; if (!closed[n4] && !outside[n4]) { outside[n4] = 1; stack[top++] = n4; } }
+          }
+          var core = new Uint8Array(N);
+          for (i = 0; i < N; i++) core[i] = (closed[i] || !outside[i]) ? 1 : 0;
+
+          /* 2) 펠트 다이컷 마스크: core를 R(=22×0.8=17.6px)만큼 팽창 후 부드럽게 */
+          var dc = edt2d(core), R = 22 * K, R2 = R * R;
+          var patchBin = new Float32Array(N);
+          for (i = 0; i < N; i++) patchBin[i] = dc[i] <= R2 ? 1 : 0;
+          var soft = blur3(patchBin, 2.6 * K);
+          var maskF = new Float32Array(N);
+          for (i = 0; i < N; i++) maskF[i] = smoothstep(soft[i], 0.42, 0.58);
+
+          /* 3) 패치 안쪽 거리 (돔 입체 음영 · 스티치 안쪽 선) */
+          var invMask = new Uint8Array(N);
+          for (i = 0; i < N; i++) invMask[i] = maskF[i] > 0.5 ? 0 : 1;
+          var distInSq = edt2d(invMask);
+
+          var tex = getFeltTexture();
+          var out = new Float32Array(N * 4);
+
+          /* 4) 패치 전체의 부드러운 입체 그림자 */
+          var shB = blur3(shiftFloat(maskF, 2 * K, 11 * K), 11 * K);
+          for (i = 0; i < N; i++) {
+            sa = shB[i] * 0.50;
+            if (sa <= 0.002) continue;
+            k4 = i * 4; da = out[k4 + 3]; oa = sa + da * (1 - sa);
+            mul = da * (1 - sa) / (oa || 1);
+            out[k4] *= mul; out[k4 + 1] *= mul; out[k4 + 2] *= mul; out[k4 + 3] = oa;
+          }
+
+          /* 5) 크림 펠트 (돔 음영 + 결 텍스처 + 가장자리 두께감) */
+          var dome = 7 * K, hBuf = new Float32Array(N);
+          for (i = 0; i < N; i++) {
+            if (maskF[i] <= 0.001) continue;
+            var ds = Math.sqrt(distInSq[i]) / (11 * K);
+            if (ds > 1) ds = 1;
+            hBuf[i] = dome * Math.sqrt(Math.max(0, 1 - (1 - ds) * (1 - ds)));
+          }
+          var LX = -0.4848, LY = -0.6612, LZ = 0.5730;
+          for (y = 1; y < H - 1; y++) {
+            row = y * W;
+            for (x = 1; x < W - 1; x++) {
+              i = row + x;
+              var ia = maskF[i];
+              if (ia <= 0.002) continue;
+              var gx = (hBuf[i - W + 1] + 2 * hBuf[i + 1] + hBuf[i + W + 1] - hBuf[i - W - 1] - 2 * hBuf[i - 1] - hBuf[i + W - 1]) / 8;
+              var gy = (hBuf[i + W - 1] + 2 * hBuf[i + W] + hBuf[i + W + 1] - hBuf[i - W - 1] - 2 * hBuf[i - W] - hBuf[i - W + 1]) / 8;
+              var nx = -gx, ny = -gy;
+              var shade = 1 + 0.52 * ((nx * LX + ny * LY + LZ) / Math.sqrt(nx * nx + ny * ny + 1) - LZ);
+              var dd = Math.sqrt(distInSq[i]);
+              var rim = 1 - 0.10 * (1 - Math.min(1, dd / (3 * K)));
+              var t = tex[i] * shade * rim;
+              var fr = clamp01(FELT_R / 255 * t), fg = clamp01(FELT_G / 255 * t), fb = clamp01(FELT_B / 255 * t);
+              k4 = i * 4; da = out[k4 + 3]; oa = ia + da * (1 - ia); invOa = 1 / (oa || 1);
+              out[k4] = (fr * ia + out[k4] * da * (1 - ia)) * invOa;
+              out[k4 + 1] = (fg * ia + out[k4 + 1] * da * (1 - ia)) * invOa;
+              out[k4 + 2] = (fb * ia + out[k4 + 2] * da * (1 - ia)) * invOa;
+              out[k4 + 3] = oa;
+            }
+          }
+
+          /* 6) 캐러멜 점선 러닝 스티치 */
+          var sc = document.createElement('canvas');
+          sc.width = W; sc.height = H;
+          var sctx2 = sc.getContext('2d');
+          drawStitches(sctx2, maskF, distInSq);
+          var stD = sctx2.getImageData(0, 0, W, H).data;
+          for (i = 0; i < N; i++) {
+            sa = stD[i * 4 + 3] / 255;
+            if (sa <= 0.002) continue;
+            k4 = i * 4; da = out[k4 + 3]; oa = sa + da * (1 - sa); invOa = 1 / (oa || 1);
+            out[k4] = (stD[i * 4] / 255 * sa + out[k4] * da * (1 - sa)) * invOa;
+            out[k4 + 1] = (stD[i * 4 + 1] / 255 * sa + out[k4 + 1] * da * (1 - sa)) * invOa;
+            out[k4 + 2] = (stD[i * 4 + 2] / 255 * sa + out[k4 + 2] * da * (1 - sa)) * invOa;
+            out[k4 + 3] = oa;
+          }
+
+          /* 7) 크레파스 그림 자체의 옅은 그림자 + 원본 그림 픽셀 그대로 */
+          var dshB = blur3(shiftFloat(srcA, 1.5 * K, 2.5 * K), 2.2 * K);
+          for (i = 0; i < N; i++) {
+            sa = dshB[i] * 0.32;
+            if (sa <= 0.002) continue;
+            k4 = i * 4; da = out[k4 + 3]; oa = sa + da * (1 - sa);
+            mul = da * (1 - sa) / (oa || 1);
+            out[k4] *= mul; out[k4 + 1] *= mul; out[k4 + 2] *= mul; out[k4 + 3] = oa;
+          }
+          for (i = 0; i < N; i++) {
+            sa = srcA[i] * 1.10;
+            if (sa > 1) sa = 1;
+            if (sa <= 0.002) continue;
+            k4 = i * 4; da = out[k4 + 3]; oa = sa + da * (1 - sa); invOa = 1 / (oa || 1);
+            out[k4] = (srcR[i] / 255 * sa + out[k4] * da * (1 - sa)) * invOa;
+            out[k4 + 1] = (srcG[i] / 255 * sa + out[k4 + 1] * da * (1 - sa)) * invOa;
+            out[k4 + 2] = (srcB[i] / 255 * sa + out[k4 + 2] * da * (1 - sa)) * invOa;
+            out[k4 + 3] = oa;
+          }
+
+          /* 8) 캔버스로 출력 */
+          var outC = document.createElement('canvas');
+          outC.width = W; outC.height = H;
+          var octx = outC.getContext('2d');
+          var idata = octx.createImageData(W, H), od = idata.data;
+          for (i = 0; i < N; i++) {
+            k4 = i * 4;
+            od[k4] = Math.round(clamp01(out[k4]) * 255);
+            od[k4 + 1] = Math.round(clamp01(out[k4 + 1]) * 255);
+            od[k4 + 2] = Math.round(clamp01(out[k4 + 2]) * 255);
+            od[k4 + 3] = Math.round(clamp01(out[k4 + 3]) * 255);
+          }
+          octx.putImageData(idata, 0, 0);
+          return outC.toDataURL('image/png');
+        }
+
+        function loadImage(url) {
+          return new Promise(function (resolve, reject) {
+            var im = new Image();
+            im.onload = function () { resolve(im); };
+            im.onerror = function () { reject(new Error('load failed')); };
+            im.src = url;
+          });
+        }
+
+        /* 그림 데이터 URL마다 1회만 변환 (순서대로 처리해 화면이 멈추지 않게) */
+        function make(url) {
+          if (!url || cache[url]) return cache[url] || Promise.resolve(url);
+          var p = queueP.then(function () {
+            return loadImage(url).then(function (img) {
+              return new Promise(function (resolve) {
+                setTimeout(function () {
+                  try { resolve(buildPatch(img)); } catch (err) { resolve(url); }
+                }, 0);
+              });
+            });
+          }).catch(function () { return url; });
+          queueP = p.then(function () {}, function () {});
+          cache[url] = p;
+          cacheOrder.push(url);
+          while (cacheOrder.length > 48) { var old = cacheOrder.shift(); delete cache[old]; }
+          return p;
+        }
+        return make;
+      })();
+
       /* ---------- 하늘에 둥실 띄우기 ---------- */
       function renderSky(items) {
         skyLayer.innerHTML = '';
@@ -2723,10 +3162,13 @@
           btn.setAttribute('aria-label', (it.nickname || it.from || defaultFrom) + '의 쮜똥별 — 눌러서 닉네임 보기');
 
           var img = document.createElement('img');
-          img.src = it.drawing;
           img.alt = '';
           img.draggable = false;
           btn.appendChild(img);
+          /* A안: 원본 그림을 크림 펠트 + 캐러멜 점선 스티치 패치로 감싸서 표시 (그림당 1회 변환 캐시) */
+          makeFeltPatchDataUrl(it.drawing).then(function (patchUrl) {
+            img.src = patchUrl;
+          });
 
           if (it.isLatestMine) {
             var badge = document.createElement('span');
@@ -2865,6 +3307,7 @@
         merchEnterWrap.hidden = false;
         if (merchEnterCap) merchEnterCap.hidden = !done;
         if (merchEnterTestBadge) merchEnterTestBadge.hidden = done;
+        if (window.__cutDiePatches) window.__cutDiePatches();
       }
       function updateGoodsSelection() {
         goodsCards.forEach(function (card) {
@@ -3149,28 +3592,40 @@
     })();
   </script>
   <script>
-  /* 지성이의 오로라를 구경해보세요 (#skyLinkBtn) 버튼만 글씨 모양대로 오린 베이지 누끼 패치로 바꿔요 */
+  /* 지성이의 오로라를 구경해보세요 (#skyLinkBtn) · 하늘 완료 안내(#merchEnterCap)를
+     글씨 모양대로 오린 크림·베이지 자수 누끼 패치 (button.die 4겹 SVG)로 바꿔요 */
   (function () {
-    var btn = document.getElementById('skyLinkBtn');
-    if (!btn) return;
-    function cut() {
-      var label = btn.textContent.trim(), NS = 'http://www.w3.org/2000/svg';
-      if (!label || btn.querySelector('svg')) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var ready = false;
+    function cut(el) {
+      if (!el || el.hidden || el.querySelector('svg')) return;
+      if (!el.getClientRects || el.getClientRects().length === 0) return;
+      var label = (el.getAttribute('aria-label') || el.textContent || '').trim();
+      if (!label) return;
       var svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('aria-hidden', 'true');
       ['base', 'stitch', 'cover', 'ink'].forEach(function (c) {
         var t = document.createElementNS(NS, 'text');
         t.setAttribute('class', c); t.textContent = label; svg.appendChild(t);
       });
-      btn.setAttribute('aria-label', label);
-      btn.textContent = ''; btn.classList.add('die'); btn.appendChild(svg);
-      var fs = parseFloat(getComputedStyle(btn).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
+      el.setAttribute('aria-label', label);
+      el.textContent = ''; el.classList.add('die'); el.appendChild(svg);
+      var fs = parseFloat(getComputedStyle(el).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
       var w = r.width + p * 2, h = r.height + p;
       svg.setAttribute('viewBox', [r.x - p, r.y - p / 2, w, h].join(' '));
       svg.style.width = (w / fs) + 'em'; svg.style.height = (h / fs) + 'em';
       svg.style.maxWidth = '100%';
     }
-    document.fonts.load('700 30px Dongle').catch(function () {}).then(cut);
+    function cutAll() {
+      if (!ready) return;
+      cut(document.getElementById('skyLinkBtn'));
+      cut(document.getElementById('merchEnterCap'));
+    }
+    window.__cutDiePatches = cutAll;
+    document.fonts.load('700 30px Dongle').catch(function () {}).then(function () {
+      ready = true;
+      cutAll();
+    });
   })();
   </script>
 </body>
