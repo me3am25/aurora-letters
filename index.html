@@ -849,7 +849,9 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       var adminCancelBtn = document.getElementById('adminCancelBtn');
 
       /* ---------- 설정 반영 ---------- */
-      var APPS_URL = String(SITE_CONFIG.APPS_SCRIPT_URL || '').trim();
+      /* ?test=1 이면 시트에 저장하지 않는 테스트 모드 (localStorage만 사용, 관리자 모드 비활성) */
+      var IS_TEST_MODE = /(?:^|[?&])test=1(?:&|$)/.test(location.search || '');
+      var APPS_URL = IS_TEST_MODE ? '' : String(SITE_CONFIG.APPS_SCRIPT_URL || '').trim();
       var isTestMode = APPS_URL === '';
       var defaultTo = String(SITE_CONFIG.defaultTo || '').trim() || '지성이';
       var defaultFrom = String(SITE_CONFIG.defaultFrom || '').trim() || '익명의 별';
@@ -918,6 +920,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       }
 
       function openAdminModal() {
+        if (isTestMode) return;   /* 테스트 모드(?test=1)에서는 관리자 모드 없음 */
         if (!adminModal) return;
         adminPinInput.value = '';
         adminErr.hidden = true;
@@ -1022,6 +1025,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       var headTapTimes = [];
       if (skyHeadEl) {
         skyHeadEl.addEventListener('click', function (ev) {
+          if (isTestMode) return;
           if (ev.target && ev.target.closest && ev.target.closest('#adminBadge')) return;
           var now = Date.now();
           headTapTimes.push(now);
@@ -2217,6 +2221,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
 
       /* 주소에 ?admin=1 이 붙어 있으면 지성이의 우주로 바로 이동 + 비밀번호 모달 */
       function hasAdminQuery() {
+        if (isTestMode) return false;
         try { return /[?&]admin=1(&|$)/.test(window.location.search); } catch (ignore) { return false; }
       }
       if (hasAdminQuery()) {
