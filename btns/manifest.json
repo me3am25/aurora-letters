@@ -1,0 +1,166 @@
+{
+ "source": "attachments/2026-12-29/01_타이틀 … 10_특전응모 (고화질 개별 원본 12장)",
+ "padding": 12,
+ "detail_gap": 22,
+ "buttons": [
+  {
+   "file": "btn-start.png",
+   "lines": [
+    "별똥별 보내러 가기"
+   ],
+   "chars": 8,
+   "source": "01_타이틀",
+   "size": [
+    1287,
+    247
+   ],
+   "aspect": 5.211,
+   "bytes": 176954
+  },
+  {
+   "file": "btn-to-draw.png",
+   "lines": [
+    "그림 그리러 가기"
+   ],
+   "chars": 7,
+   "source": "02_편지",
+   "size": [
+    1114,
+    191
+   ],
+   "aspect": 5.832,
+   "bytes": 120422
+  },
+  {
+   "file": "btn-launch.png",
+   "lines": [
+    "나의 쮜똥별",
+    "지성이 우주로 보내기"
+   ],
+   "chars": 14,
+   "source": "03_그림",
+   "size": [
+    1370,
+    441
+   ],
+   "aspect": 3.107,
+   "bytes": 277426
+  },
+  {
+   "file": "btn-merch-enter.png",
+   "lines": [
+    "쮜똥별 받으러 가기"
+   ],
+   "chars": 8,
+   "source": "04_하늘",
+   "size": [
+    1310,
+    247
+   ],
+   "aspect": 5.304,
+   "bytes": 185012
+  },
+  {
+   "file": "btn-detail.png",
+   "lines": [
+    "선택한 굿즈",
+    "자세히 보기"
+   ],
+   "chars": 10,
+   "source": "05a_굿즈선택+05b_굿즈보기",
+   "size": [
+    826,
+    368
+   ],
+   "aspect": 2.245,
+   "bytes": 199681
+  },
+  {
+   "file": "btn-apply.png",
+   "lines": [
+    "쮜똥별 응모하기"
+   ],
+   "chars": 7,
+   "source": "06_응모",
+   "size": [
+    1093,
+    238
+   ],
+   "aspect": 4.592,
+   "bytes": 161684
+  },
+  {
+   "file": "btn-done-home.png",
+   "lines": [
+    "지성이의 우주로",
+    "돌아가기"
+   ],
+   "chars": 11,
+   "source": "07_완료",
+   "size": [
+    1047,
+    461
+   ],
+   "aspect": 2.271,
+   "bytes": 200741
+  },
+  {
+   "file": "btn-again.png",
+   "lines": [
+    "한 통 더 쓰기"
+   ],
+   "chars": 5,
+   "source": "08a_한통더",
+   "size": [
+    901,
+    211
+   ],
+   "aspect": 4.27,
+   "bytes": 101933
+  },
+  {
+   "file": "btn-home.png",
+   "lines": [
+    "처음으로"
+   ],
+   "chars": 4,
+   "source": "08b_처음",
+   "size": [
+    586,
+    194
+   ],
+   "aspect": 3.021,
+   "bytes": 75989
+  },
+  {
+   "file": "cap-aurora.png",
+   "lines": [
+    "지성이의 오로라를",
+    "구경해보세요!"
+   ],
+   "chars": 15,
+   "source": "09_오로라구경",
+   "size": [
+    1226,
+    431
+   ],
+   "aspect": 2.845,
+   "bytes": 283243
+  },
+  {
+   "file": "cap-merch-notice.png",
+   "lines": [
+    "편지 그림 모두 완성",
+    "특전 응모를 해보세요!"
+   ],
+   "chars": 18,
+   "source": "10_특전응모",
+   "size": [
+    1486,
+    464
+   ],
+   "aspect": 3.203,
+   "bytes": 371181
+  }
+ ]
+}
