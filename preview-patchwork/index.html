@@ -573,15 +573,8 @@
     }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .scene { transition-duration: 0.15s; }
-      .float-item, .float-item.enter { animation: none !important; }
-      .shake { animation: none !important; }
-      .meteor-media video, .meteor-media .meteor-gif { display: none !important; }
-      .meteor-media .meteor-poster { display: block !important; }
-      .sky-media video, .sky-media .sky-gif { display: none !important; }
-      .sky-media .sky-poster { display: block !important; }
-    }
+    /* 패치워크 미리보기: 기기의 '모션 줄이기' 설정과 관계없이 애니메이션을 항상 재생합니다 */
+
   /* =========================================================
      쮜똥별 받으러 가기 (굿즈 추첨 응모) · 테스트 미리보기
      ========================================================= */
@@ -951,7 +944,7 @@
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <video id="meteorVideo" class="meteor-video" src="meteor-video.mp4" poster="meteor-poster.png" width="720" height="1280" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+        <video id="meteorVideo" class="meteor-video" src="meteor-video.mp4" poster="meteor-poster.png" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
         <img id="meteorPoster" class="meteor-poster" src="meteor-poster.png" alt="" draggable="false" />
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
@@ -967,7 +960,7 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <video id="skyVideo" class="bg sky-video" src="sky-video.mp4" poster="sky-bg.png" width="720" height="1280" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+        <video id="skyVideo" class="bg sky-video" src="sky-video.mp4" poster="sky-bg.png" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
         <img id="skyPoster" class="bg sky-poster" src="sky-bg.png" alt="" draggable="false" />
       </div>
       <div class="sky-scrim-top"></div>
@@ -1071,7 +1064,7 @@
               <span class="viewer-thumb-label">뒷면</span>
             </div>
             <div class="viewer-media">
-              <video id="merchVideo" src="../preview-merch/merch/uchiwa-360.mp4" autoplay loop muted playsinline preload="auto" tabindex="-1"></video>
+              <video id="merchVideo" src="../preview-merch/merch/uchiwa-360.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
               <img id="merchFrontImg" class="is-hidden" src="../preview-merch/merch/uchiwa-rep.jpg" alt="앞면" draggable="false" />
               <img id="merchBackImg" class="is-hidden" src="../preview-merch/merch/uchiwa-back.jpg" alt="뒷면" draggable="false" />
             </div>
@@ -1201,7 +1194,8 @@
       var MAX_DATAURL = 48000;        // Apps Script 셀 한도(50,000자) 안전 마진
       var LOCAL_KEY = 'aurora-sky-mine-v1';
       var MAX_FLOAT_ITEMS = 16;
-      var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      /* 패치워크 미리보기: 기기의 '모션 줄이기' 설정과 관계없이 영상·애니메이션을 항상 재생 */
+      var reduceMotion = false;
 
       var COLORS = [
         { name: '크림', c: '#f6efd8' },
@@ -1347,6 +1341,39 @@
         detailGoods: '',
         merchTab: '360'
       };
+
+      /* =========================================================
+         모바일 영상 강제 재생 (안드로이드 WebView · iOS Safari 대응)
+         · muted / playsinline / webkit-playsinline 보장 + play() 강제 호출
+         · 자동재생이 막히면 첫 터치·클릭, 화면 복귀, 몇 차례 자동 재시도로 이어서 재생
+         ========================================================= */
+      function forcePlayVideo(v) {
+        if (!v) return null;
+        try {
+          v.muted = true;
+          v.defaultMuted = true;
+          v.setAttribute('muted', '');
+          v.playsInline = true;
+          v.setAttribute('playsinline', '');
+          v.setAttribute('webkit-playsinline', '');
+          v.preload = 'auto';
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+          return p;
+        } catch (ignore) { return null; }
+      }
+      function resumeActiveVideos() {
+        try {
+          if (state.screen === 'meteor' && meteorVideo && !meteorVideo.ended && meteorVideo.paused) forcePlayVideo(meteorVideo);
+          if (state.screen === 'sky' && skyVideo && skyVideo.paused) forcePlayVideo(skyVideo);
+          if (state.screen === 'merchDetail' && merchVideo && merchVideo.paused && state.merchTab === '360') playMerchVideo();
+        } catch (ignore) {}
+      }
+      ['pointerdown', 'touchstart', 'click'].forEach(function (evt) {
+        document.addEventListener(evt, resumeActiveVideos, true);
+      });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) resumeActiveVideos(); });
+      window.addEventListener('pageshow', function () { resumeActiveVideos(); });
 
       /* ---------- 유틸 ---------- */
       function $(fn) { return fn; }
@@ -2074,42 +2101,52 @@
 
           activeMeteorGoGif = goGif;
           var videoStarted = false;
+          function markMeteorStarted() {
+            if (videoStarted || done || token !== meteorToken) return;
+            videoStarted = true;
+            if (!fellBack) {
+              activeMeteorGoGif = null;
+              startPlaybackClock();
+            }
+          }
+          /* 자동재생이 막혀도 포스터로 떨어뜨리지 않고 조금씩 다시 재생을 시도해요 (모바일 WebView 등) */
+          function retryMeteorPlay(ms) {
+            later(function () {
+              if (videoStarted || fellBack) return;
+              if (!meteorVideo || meteorVideo.error || meteorVideo.networkState === 3) { goGif(); return; }
+              if (meteorVideo.paused) forcePlayVideo(meteorVideo);
+              if (!meteorVideo.paused && !meteorVideo.ended && meteorVideo.readyState >= 2) markMeteorStarted();
+            }, ms);
+          }
           try {
             meteorVideo.muted = true;
             meteorVideo.defaultMuted = true;
+            meteorVideo.playsInline = true;
             meteorVideo.loop = false;
             try { meteorVideo.currentTime = 0; } catch (ignore) {}
-            var playResult = meteorVideo.play();
+            var playResult = forcePlayVideo(meteorVideo);
             if (playResult && typeof playResult.then === 'function') {
-              playResult.then(function () {
-                videoStarted = true;
-                if (!fellBack) {
-                  activeMeteorGoGif = null;
-                  startPlaybackClock();
-                }
-              }, function () {
-                if (!videoStarted) goGif();
+              playResult.then(markMeteorStarted, function () {
+                retryMeteorPlay(120); retryMeteorPlay(400); retryMeteorPlay(900);
               });
             } else {
-              videoStarted = true;
-              startPlaybackClock();
+              markMeteorStarted();
             }
           } catch (ignore) {
             goGif();
             return;
           }
 
-          /* 안전장치: 0.45초 안에 mp4 재생이 시작되지 않으면(미니앱 등) 즉시 GIF로 전환 */
+          /* 안전장치: 0.6초 안에 mp4 재생이 시작되지 않으면 재생 재시도 (미디어 자체 오류일 때만 포스터로) */
           later(function () {
             if (videoStarted || fellBack) return;
             if (meteorVideo && !meteorVideo.paused && !meteorVideo.ended && meteorVideo.readyState >= 2) {
-              videoStarted = true;
-              activeMeteorGoGif = null;
-              startPlaybackClock();
+              markMeteorStarted();
               return;
             }
-            goGif();
-          }, 450);
+            if (!meteorVideo || meteorVideo.error || meteorVideo.networkState === 3) { goGif(); return; }
+            forcePlayVideo(meteorVideo);
+          }, 600);
         });
       }
 
@@ -2244,14 +2281,29 @@
         }
         activeSkyFallback = fallback;
 
+        /* 자동재생이 막혀도 포스터로 떨어뜨리지 않고 다시 재생을 시도해요 (모바일 WebView 등) */
+        function retrySkyPlay(ms) {
+          timer = setTimeout(function () {
+            timer = null;
+            if (settled || token !== skyToken) return;
+            if (!skyVideo || skyVideo.error || skyVideo.networkState === 3) { fallback(); return; }
+            if (!skyVideo.paused && !skyVideo.ended && skyVideo.readyState >= 2) { applyVideo(); return; }
+            forcePlayVideo(skyVideo);
+            if (!skyVideo.paused && !skyVideo.ended && skyVideo.readyState >= 2) applyVideo();
+          }, ms);
+          skyTimers.push(timer);
+        }
         try {
           skyVideo.muted = true;
           skyVideo.defaultMuted = true;
+          skyVideo.playsInline = true;
           skyVideo.loop = true;
           try { skyVideo.currentTime = 0; } catch (ignore) {}
-          var playResult = skyVideo.play();
+          var playResult = forcePlayVideo(skyVideo);
           if (playResult && typeof playResult.then === 'function') {
-            playResult.then(applyVideo, fallback);
+            playResult.then(applyVideo, function () {
+              retrySkyPlay(120); retrySkyPlay(400); retrySkyPlay(900); retrySkyPlay(1600);
+            });
           } else {
             applyVideo();
           }
@@ -2260,14 +2312,8 @@
           return;
         }
 
-        /* 안전장치: 1.5초 안에 재생이 시작되지 않으면 GIF(또는 포스터)로 전환 */
-        timer = setTimeout(function () {
-          timer = null;
-          if (settled || token !== skyToken) return;
-          if (skyVideo && !skyVideo.paused && !skyVideo.ended && skyVideo.readyState >= 2) applyVideo();
-          else fallback();
-        }, 1500);
-        skyTimers.push(timer);
+        /* 안전장치: 1.5초 안에 재생이 시작되지 않으면 재생 재시도 (미디어 자체 오류일 때만 포스터로) */
+        retrySkyPlay(1500);
       }
 
       function startSkyGif(token) {
@@ -2793,7 +2839,7 @@
       function playMerchVideo() {
         if (!merchVideo) return;
         try {
-          var p = merchVideo.play();
+          var p = forcePlayVideo(merchVideo);
           if (p && typeof p.catch === 'function') p.catch(function () { updateVideoToggleUI(); });
         } catch (ignore) {}
         updateVideoToggleUI();
