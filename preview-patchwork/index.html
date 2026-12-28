@@ -1998,9 +1998,11 @@
       var meteorGifBroken = false;
       var activeMeteorGoGif = null;
 
-      /* 미리 실패 상태인 mp4(미니앱 등) 감지 */
-      if (meteorVideo && (meteorVideo.error || meteorVideo.networkState === 3)) {
-        meteorVideoBroken = true;
+      /* 미리 실패 상태로 보여도 포스터로 단정하지 않고, 재생 시도 때 load()로 복구를 시도해요 */
+      function recoverVideo(v) {
+        if (!v) return false;
+        try { v.load(); } catch (ignore) {}
+        return true;
       }
 
       function clearMeteorTimers() {
@@ -2093,10 +2095,14 @@
             startMeteorGif(token, startPlaybackClock);
           }
 
-          if (!meteorVideo || meteorVideoBroken || meteorVideo.error || meteorVideo.networkState === 3) {
-            meteorVideoBroken = true;
+          if (!meteorVideo) {
             goGif();
             return;
+          }
+          if (meteorVideoBroken || meteorVideo.error) {
+            /* 이전에 오류가 있었더라도 한 번 더 불러와 재생을 시도해요 */
+            recoverVideo(meteorVideo);
+            meteorVideoBroken = false;
           }
 
           activeMeteorGoGif = goGif;
@@ -2113,7 +2119,7 @@
           function retryMeteorPlay(ms) {
             later(function () {
               if (videoStarted || fellBack) return;
-              if (!meteorVideo || meteorVideo.error || meteorVideo.networkState === 3) { goGif(); return; }
+              if (!meteorVideo || meteorVideo.error) { goGif(); return; }
               if (meteorVideo.paused) forcePlayVideo(meteorVideo);
               if (!meteorVideo.paused && !meteorVideo.ended && meteorVideo.readyState >= 2) markMeteorStarted();
             }, ms);
@@ -2144,7 +2150,7 @@
               markMeteorStarted();
               return;
             }
-            if (!meteorVideo || meteorVideo.error || meteorVideo.networkState === 3) { goGif(); return; }
+            if (!meteorVideo || meteorVideo.error) { goGif(); return; }
             forcePlayVideo(meteorVideo);
           }, 600);
         });
@@ -2257,9 +2263,14 @@
           setSkyMode('poster');
           return;
         }
-        if (!skyVideo || skyVideoBroken) {
+        if (!skyVideo) {
           startSkyGif(token);
           return;
+        }
+        if (skyVideoBroken || skyVideo.error) {
+          /* 이전에 오류가 있었더라도 한 번 더 불러와 재생을 시도해요 */
+          recoverVideo(skyVideo);
+          skyVideoBroken = false;
         }
 
         var settled = false;
@@ -2286,7 +2297,7 @@
           timer = setTimeout(function () {
             timer = null;
             if (settled || token !== skyToken) return;
-            if (!skyVideo || skyVideo.error || skyVideo.networkState === 3) { fallback(); return; }
+            if (!skyVideo || skyVideo.error) { fallback(); return; }
             if (!skyVideo.paused && !skyVideo.ended && skyVideo.readyState >= 2) { applyVideo(); return; }
             forcePlayVideo(skyVideo);
             if (!skyVideo.paused && !skyVideo.ended && skyVideo.readyState >= 2) applyVideo();
