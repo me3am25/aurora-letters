@@ -517,6 +517,21 @@
       .sky-media video, .sky-media .sky-gif { display: none !important; }
       .sky-media .sky-poster { display: block !important; }
     }
+  /* ---- 글자 모양 누끼 패치 ---- */
+button.die, button.die.btn, button.die.pill, button.die.tool-btn, button.die.link-btn, .card button.die.back-link {
+  background:none; border:0; box-shadow:none; outline:0; padding:0 4px; width:auto; min-width:44px; min-height:44px;
+  align-self:center; display:inline-flex; align-items:center; justify-content:center;
+  -webkit-backdrop-filter:none; backdrop-filter:none; text-decoration:none;
+}
+#toDrawBtn.die, .card button.die.back-link { display:flex !important; width:fit-content; margin:4px auto 0; }
+button.die:focus-visible { outline:2px solid #f4efe2; }
+.die svg { display:block; overflow:visible; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+.die text { stroke-linejoin:round; stroke-linecap:round; }
+.die .base { stroke:#e9e0c9; stroke-width:.62em; fill:#e9e0c9; }
+.die .stitch { stroke:#5d6f6c; stroke-width:.42em; stroke-dasharray:.14em .11em; fill:none; }
+.die .cover { stroke:#e9e0c9; stroke-width:.34em; fill:#e9e0c9; }
+.die .ink { fill:#17343a; }
+button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; fill:#ffe08a; }
   </style>
 </head>
 <body>
@@ -1955,6 +1970,31 @@
       initPainting();
       showScene('title');
     })();
+  </script>
+  <script>
+  /* 버튼 글씨를 모양대로 오린 패치로 바꿔요 */
+  (function () {
+    var list = document.querySelectorAll('#app button.btn, #app button.pill, #app button.link-btn, #app button.back-link, #app button.tool-btn:not(.size-btn), #app button.icon-btn');
+    function cut(btn) {
+      var label = btn.textContent.trim(), NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      ['base', 'stitch', 'cover', 'ink'].forEach(function (c) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('class', c); t.textContent = label; svg.appendChild(t);
+      });
+      btn.setAttribute('aria-label', label);
+      btn.textContent = ''; btn.classList.add('die'); btn.appendChild(svg);
+      var fs = parseFloat(getComputedStyle(btn).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
+      var w = r.width + p * 2, h = r.height + p;
+      svg.setAttribute('viewBox', [r.x - p, r.y - p / 2, w, h].join(' '));
+      svg.style.width = (w / fs) + 'em'; svg.style.height = (h / fs) + 'em';
+      svg.style.maxWidth = '100%';
+    }
+    document.fonts.load('700 30px Dongle').catch(function () {}).then(function () {
+      Array.prototype.forEach.call(list, cut);
+    });
+  })();
   </script>
 </body>
 </html>
