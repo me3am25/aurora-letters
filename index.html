@@ -495,6 +495,71 @@
     #namePopup .np-from { display: block; color: var(--gold); font-weight: 700; text-shadow: 0 0 10px rgba(255, 226, 122, 0.35); }
     #namePopup .np-date { display: block; margin-top: 2px; font-size: 0.78em; color: var(--ink-soft); }
 
+    /* ---------- 관리자 모드 (비밀번호 모달 · 배지 · 삭제 버튼) ---------- */
+    .sky-head { pointer-events: auto; cursor: default; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+    .admin-badge {
+      position: absolute; right: 4%; top: calc(2.6% + env(safe-area-inset-top, 0px));
+      z-index: 9; padding: 6px 12px; border-radius: 999px;
+      font-size: calc(var(--w) * 0.032); font-weight: 700; line-height: 1.2;
+      color: #fff3c4; background: rgba(60, 18, 20, 0.82);
+      border: 1px solid rgba(255, 120, 120, 0.65);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .admin-badge:active { transform: scale(0.95); }
+    #namePopup.show { pointer-events: auto; }
+    #namePopup .np-delete {
+      display: block; margin: 8px auto 2px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72em; font-weight: 700; line-height: 1.2;
+      color: #fff5f5; background: rgba(190, 42, 48, 0.92);
+      border: 1px solid rgba(255, 150, 150, 0.8);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    #namePopup .np-delete:active { transform: scale(0.95); filter: brightness(1.08); }
+    #adminModal {
+      position: absolute; inset: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(2, 8, 10, 0.66);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      padding: 0 8%;
+    }
+    .admin-card {
+      width: 100%; max-width: 340px;
+      padding: calc(var(--w) * 0.055) calc(var(--w) * 0.05);
+      border-radius: 22px;
+      background: rgba(6, 24, 28, 0.92);
+      border: 1px solid rgba(126, 242, 212, 0.45);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+    .admin-title {
+      margin: 0 0 calc(var(--w) * 0.035);
+      font-size: calc(var(--w) * 0.058); font-weight: 700; color: var(--mint);
+      text-shadow: 0 0 12px rgba(126, 242, 212, 0.45);
+    }
+    .admin-input {
+      width: 100%; min-height: 46px; padding: 8px 14px;
+      border-radius: 12px; border: 1px solid rgba(246, 241, 227, 0.4);
+      background: rgba(255, 255, 255, 0.08); color: var(--ink);
+      font-size: calc(var(--w) * 0.044); text-align: center; outline: none;
+    }
+    .admin-input:focus { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(126, 242, 212, 0.25); }
+    .admin-err {
+      margin: 8px 0 0; font-size: calc(var(--w) * 0.036); color: #ff9a9a;
+    }
+    .admin-actions {
+      display: flex; gap: 10px; margin-top: calc(var(--w) * 0.045);
+    }
+    .admin-btn {
+      flex: 1; min-height: 46px; border-radius: 999px; border: none;
+      font-size: calc(var(--w) * 0.045); font-weight: 700; line-height: 1.1;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .admin-btn:active { transform: scale(0.96); }
+    .admin-btn:disabled { opacity: 0.55; }
+    .admin-btn-ok { color: #06201c; background: linear-gradient(135deg, #a9f7e2, #7ef2d4); border: 1px solid rgba(169, 247, 226, 0.9); }
+    .admin-btn-ghost { color: var(--ink-soft); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(246, 241, 227, 0.35); }
+
     /* ---------- 토스트 ---------- */
     #toast {
       position: absolute; left: 50%; z-index: 30;
@@ -654,6 +719,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         <p class="sky-sub">그림을 콕 눌러 보세요</p>
       </header>
       <div id="skyLayer"></div>
+      <button type="button" id="adminBadge" class="admin-badge" hidden aria-label="관리자 모드 끄기">관리자 모드 · 끄기</button>
       <div class="sky-actions">
         <button type="button" id="againBtn" class="pill">한 통 더 쓰기</button>
         <button type="button" id="homeBtn" class="pill">처음으로</button>
@@ -661,6 +727,20 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
     </section>
 
     <div id="namePopup" aria-live="polite"></div>
+
+    <!-- ============ 관리자 모드 비밀번호 모달 ============ -->
+    <div id="adminModal" role="dialog" aria-modal="true" aria-label="관리자 모드" hidden>
+      <div class="admin-card">
+        <p class="admin-title">관리자 모드</p>
+        <input type="password" id="adminPinInput" class="admin-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호" aria-label="관리자 비밀번호" />
+        <p class="admin-err" id="adminErr" hidden></p>
+        <div class="admin-actions">
+          <button type="button" id="adminCancelBtn" class="admin-btn admin-btn-ghost">취소</button>
+          <button type="button" id="adminOkBtn" class="admin-btn admin-btn-ok">확인</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" role="status" aria-live="polite"></div>
   </div>
 
@@ -758,6 +838,15 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       var homeBtn = document.getElementById('homeBtn');
       var namePopup = document.getElementById('namePopup');
       var toastEl = document.getElementById('toast');
+      var skyHeadEl = document.querySelector('.sky-head');
+      var skySubEl = skyHeadEl ? skyHeadEl.querySelector('.sky-sub') : null;
+      var SKY_SUB_DEFAULT = skySubEl ? skySubEl.textContent : '';
+      var adminBadge = document.getElementById('adminBadge');
+      var adminModal = document.getElementById('adminModal');
+      var adminPinInput = document.getElementById('adminPinInput');
+      var adminErr = document.getElementById('adminErr');
+      var adminOkBtn = document.getElementById('adminOkBtn');
+      var adminCancelBtn = document.getElementById('adminCancelBtn');
 
       /* ---------- 설정 반영 ---------- */
       var APPS_URL = String(SITE_CONFIG.APPS_SCRIPT_URL || '').trim();
@@ -786,7 +875,8 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         erasing: false,
         hasDrawn: false,
         undoStack: [],
-        pendingPayload: null
+        pendingPayload: null,
+        adminKey: ''   // 관리자 비밀번호는 메모리에만 둠 (localStorage 저장 금지)
       };
 
       /* ---------- 유틸 ---------- */
@@ -802,6 +892,145 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         el.classList.remove('shake');
         void el.offsetWidth;
         el.classList.add('shake');
+      }
+
+      /* =========================================================
+         관리자 모드 (서버 확인형 · 비밀번호는 메모리에만 보관)
+         · 진입 1: 주소에 ?admin=1
+         · 진입 2: '지성이의 우주' 상단 제목(.sky-head)을 2.5초 안에 5번 탭
+         ========================================================= */
+      function postJson_(payload) {
+        return fetch(APPS_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
+      }
+
+      function updateAdminBadge() {
+        var on = !!state.adminKey;
+        if (adminBadge) adminBadge.hidden = !on;
+        if (skySubEl) skySubEl.textContent = on ? '그림을 누르면 삭제할 수 있어요' : SKY_SUB_DEFAULT;
+      }
+
+      function openAdminModal() {
+        if (!adminModal) return;
+        adminPinInput.value = '';
+        adminErr.hidden = true;
+        adminErr.textContent = '';
+        adminModal.hidden = false;
+        setTimeout(function () { try { adminPinInput.focus(); } catch (ignore) {} }, 60);
+      }
+
+      function closeAdminModal() {
+        if (!adminModal) return;
+        adminModal.hidden = true;
+        adminPinInput.value = '';
+        adminErr.hidden = true;
+        adminErr.textContent = '';
+      }
+
+      function submitAdminPin() {
+        var pin = adminPinInput.value;
+        if (!pin) {
+          adminErr.textContent = '비밀번호를 입력해 주세요.';
+          adminErr.hidden = false;
+          shake(adminPinInput);
+          return;
+        }
+        if (isTestMode) {
+          adminErr.textContent = '온라인 연결이 필요해요.';
+          adminErr.hidden = false;
+          return;
+        }
+        adminOkBtn.disabled = true;
+        adminErr.hidden = true;
+        postJson_({ action: 'verify_admin', adminKey: pin }).then(function (data) {
+          if (data && data.ok) {
+            state.adminKey = pin;
+            closeAdminModal();
+            updateAdminBadge();
+            toast('관리자 모드 켜짐');
+          } else {
+            adminErr.textContent = (data && data.error) || '비밀번호가 맞지 않아요.';
+            adminErr.hidden = false;
+            shake(adminPinInput);
+          }
+        }).catch(function () {
+          adminErr.textContent = '확인에 실패했어요. 잠시 후 다시 시도해 주세요.';
+          adminErr.hidden = false;
+        }).then(function () {
+          adminOkBtn.disabled = false;
+        });
+      }
+
+      function deleteDrawing(item) {
+        var targetId = String((item && item.id) || '');
+        if (!targetId) { toast('삭제할 수 없는 그림이에요'); return; }
+        if (!window.confirm('이 그림을 밤하늘에서 삭제할까요?')) return;
+        if (isTestMode) {
+          var rest = readLocal().filter(function (e) { return e.id !== targetId; });
+          if (rest.length === readLocal().length) { toast('샘플 그림은 지울 수 없어요'); return; }
+          writeLocal(rest);
+          hideNameplate();
+          toast('삭제했어요!');
+          openSky(null).catch(function () {});
+          return;
+        }
+        if (targetId.indexOf('s-') === 0) { toast('샘플 그림은 지울 수 없어요'); return; }
+        toast('삭제하는 중…');
+        postJson_({ action: 'delete_drawing', id: targetId, adminKey: state.adminKey }).then(function (data) {
+          if (data && data.ok) {
+            hideNameplate();
+            toast('삭제했어요!');
+            openSky(null).catch(function () {});
+          } else {
+            toast((data && data.error) || '삭제하지 못했어요.');
+            if (data && /권한/.test(String(data.error || ''))) {
+              state.adminKey = '';
+              updateAdminBadge();
+            }
+          }
+        }).catch(function () {
+          toast('삭제에 실패했어요. 다시 시도해 주세요.');
+        });
+      }
+
+      if (adminBadge) {
+        adminBadge.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          state.adminKey = '';
+          updateAdminBadge();
+          hideNameplate();
+          toast('관리자 모드 꺼짐');
+        });
+      }
+      if (adminOkBtn) adminOkBtn.addEventListener('click', submitAdminPin);
+      if (adminCancelBtn) adminCancelBtn.addEventListener('click', closeAdminModal);
+      if (adminPinInput) adminPinInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); submitAdminPin(); }
+      });
+      if (adminModal) adminModal.addEventListener('click', function (ev) {
+        if (ev.target === adminModal) closeAdminModal();
+      });
+
+      /* 상단 제목 2.5초 안에 5번 탭 → 비밀번호 모달 */
+      var headTapTimes = [];
+      if (skyHeadEl) {
+        skyHeadEl.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('#adminBadge')) return;
+          var now = Date.now();
+          headTapTimes.push(now);
+          headTapTimes = headTapTimes.filter(function (t) { return now - t <= 2500; });
+          if (headTapTimes.length >= 5) {
+            headTapTimes = [];
+            openAdminModal();
+          }
+        });
       }
       function pad2(n) { return ('0' + n).slice(-2); }
       function formatDate(s) {
@@ -1922,6 +2151,18 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         namePopup.appendChild(f);
         namePopup.appendChild(d);
 
+        if (state.adminKey) {
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'np-delete';
+          delBtn.textContent = '이 그림 삭제';
+          delBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            deleteDrawing(item);
+          });
+          namePopup.appendChild(delBtn);
+        }
+
         var ar = app.getBoundingClientRect();
         var br = btn.getBoundingClientRect();
         var x = br.left - ar.left + br.width / 2;
@@ -1933,11 +2174,14 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         namePopup.classList.add('show');
 
         clearTimeout(nameTimer);
-        nameTimer = setTimeout(hideNameplate, 3600);
+        if (!state.adminKey) {
+          nameTimer = setTimeout(hideNameplate, 3600);
+        }
       }
       app.addEventListener('click', function (e) {
         if (!namePopup.classList.contains('show')) return;
         if (e.target && e.target.closest && e.target.closest('.float-item')) return;
+        if (e.target && e.target.closest && e.target.closest('#namePopup')) return;
         hideNameplate();
       });
 
@@ -1969,6 +2213,19 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       /* ---------- 시작 ---------- */
       initPainting();
       showScene('title');
+      updateAdminBadge();
+
+      /* 주소에 ?admin=1 이 붙어 있으면 지성이의 우주로 바로 이동 + 비밀번호 모달 */
+      function hasAdminQuery() {
+        try { return /[?&]admin=1(&|$)/.test(window.location.search); } catch (ignore) { return false; }
+      }
+      if (hasAdminQuery()) {
+        state.busy = true;
+        openSky(null).catch(function () {}).then(function () {
+          state.busy = false;
+          openAdminModal();
+        });
+      }
     })();
   </script>
   <script>
