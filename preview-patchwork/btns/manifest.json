@@ -1,15 +1,7 @@
 {
- "first_colors": [
-  "navy",
-  "lavender",
-  "bubblegum",
-  "coralrose",
-  "midblue",
-  "raspberry",
-  "forest",
-  "babyblue",
-  "tangerine"
- ],
+ "source": "attachments/2026-12-29/01_타이틀 … 10_특전응모 (고화질 개별 원본 12장)",
+ "padding": 12,
+ "detail_gap": 22,
  "buttons": [
   {
    "file": "btn-start.png",
@@ -17,23 +9,13 @@
     "별똥별 보내러 가기"
    ],
    "chars": 8,
-   "tile": 76,
+   "source": "01_타이틀",
    "size": [
-    710,
-    115
+    1287,
+    247
    ],
-   "colors": [
-    "navy",
-    "mustard",
-    "turquoise",
-    "cherry",
-    "lightdenim",
-    "kelly",
-    "tangerine",
-    "cobalt"
-   ],
-   "bytes": 132582,
-   "aspect": 6.174
+   "aspect": 5.211,
+   "bytes": 176954
   },
   {
    "file": "btn-to-draw.png",
@@ -41,22 +23,13 @@
     "그림 그리러 가기"
    ],
    "chars": 7,
-   "tile": 72,
+   "source": "02_편지",
    "size": [
-    591,
-    114
+    1114,
+    191
    ],
-   "colors": [
-    "lavender",
-    "lightdenim",
-    "tangerine",
-    "turquoise",
-    "navy",
-    "coralrose",
-    "olive"
-   ],
-   "bytes": 106636,
-   "aspect": 5.184
+   "aspect": 5.832,
+   "bytes": 120422
   },
   {
    "file": "btn-launch.png",
@@ -65,29 +38,13 @@
     "지성이 우주로 보내기"
    ],
    "chars": 14,
-   "tile": 72,
+   "source": "03_그림",
    "size": [
-    745,
-    198
+    1370,
+    441
    ],
-   "colors": [
-    "bubblegum",
-    "turquoise",
-    "midblue",
-    "butter",
-    "deep_teal",
-    "cobalt",
-    "raspberry",
-    "apricot",
-    "kelly",
-    "plum",
-    "cherry",
-    "forest",
-    "lavender",
-    "mustard"
-   ],
-   "bytes": 216443,
-   "aspect": 3.763
+   "aspect": 3.107,
+   "bytes": 277426
   },
   {
    "file": "btn-merch-enter.png",
@@ -95,23 +52,13 @@
     "쮜똥별 받으러 가기"
    ],
    "chars": 8,
-   "tile": 72,
+   "source": "04_하늘",
    "size": [
-    673,
-    113
+    1310,
+    247
    ],
-   "colors": [
-    "coralrose",
-    "cobalt",
-    "deep_teal",
-    "cherry",
-    "olive",
-    "apricot",
-    "lightdenim",
-    "plum"
-   ],
-   "bytes": 122270,
-   "aspect": 5.956
+   "aspect": 5.304,
+   "bytes": 185012
   },
   {
    "file": "btn-detail.png",
@@ -120,25 +67,13 @@
     "자세히 보기"
    ],
    "chars": 10,
-   "tile": 64,
+   "source": "05a_굿즈선택+05b_굿즈보기",
    "size": [
-    383,
-    176
+    826,
+    368
    ],
-   "colors": [
-    "midblue",
-    "apricot",
-    "plum",
-    "forest",
-    "bubblegum",
-    "turquoise",
-    "babyblue",
-    "raspberry",
-    "tangerine",
-    "lavender"
-   ],
-   "bytes": 129168,
-   "aspect": 2.176
+   "aspect": 2.245,
+   "bytes": 199681
   },
   {
    "file": "btn-apply.png",
@@ -146,22 +81,13 @@
     "쮜똥별 응모하기"
    ],
    "chars": 7,
-   "tile": 72,
+   "source": "06_응모",
    "size": [
-    582,
-    111
+    1093,
+    238
    ],
-   "colors": [
-    "raspberry",
-    "deep_teal",
-    "plum",
-    "cobalt",
-    "kelly",
-    "butter",
-    "navy"
-   ],
-   "bytes": 108251,
-   "aspect": 5.243
+   "aspect": 4.592,
+   "bytes": 161684
   },
   {
    "file": "btn-done-home.png",
@@ -170,26 +96,13 @@
     "돌아가기"
    ],
    "chars": 11,
-   "tile": 68,
+   "source": "07_완료",
    "size": [
-    549,
-    184
+    1047,
+    461
    ],
-   "colors": [
-    "forest",
-    "lightdenim",
-    "coralrose",
-    "turquoise",
-    "lavender",
-    "babyblue",
-    "mustard",
-    "tangerine",
-    "olive",
-    "bubblegum",
-    "deep_teal"
-   ],
-   "bytes": 152770,
-   "aspect": 2.984
+   "aspect": 2.271,
+   "bytes": 200741
   },
   {
    "file": "btn-again.png",
@@ -197,20 +110,13 @@
     "한 통 더 쓰기"
    ],
    "chars": 5,
-   "tile": 52,
+   "source": "08a_한통더",
    "size": [
-    335,
-    82
+    901,
+    211
    ],
-   "colors": [
-    "babyblue",
-    "plum",
-    "butter",
-    "raspberry",
-    "olive"
-   ],
-   "bytes": 45837,
-   "aspect": 4.085
+   "aspect": 4.27,
+   "bytes": 101933
   },
   {
    "file": "btn-home.png",
@@ -218,19 +124,43 @@
     "처음으로"
    ],
    "chars": 4,
-   "tile": 52,
+   "source": "08b_처음",
    "size": [
-    250,
-    80
+    586,
+    194
    ],
-   "colors": [
-    "tangerine",
-    "bubblegum",
-    "midblue",
-    "forest"
+   "aspect": 3.021,
+   "bytes": 75989
+  },
+  {
+   "file": "cap-aurora.png",
+   "lines": [
+    "지성이의 오로라를",
+    "구경해보세요!"
    ],
-   "bytes": 37307,
-   "aspect": 3.125
+   "chars": 15,
+   "source": "09_오로라구경",
+   "size": [
+    1226,
+    431
+   ],
+   "aspect": 2.845,
+   "bytes": 283243
+  },
+  {
+   "file": "cap-merch-notice.png",
+   "lines": [
+    "편지 그림 모두 완성",
+    "특전 응모를 해보세요!"
+   ],
+   "chars": 18,
+   "source": "10_특전응모",
+   "size": [
+    1486,
+    464
+   ],
+   "aspect": 3.203,
+   "bytes": 371181
   }
  ]
 }

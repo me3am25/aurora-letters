@@ -819,16 +819,16 @@
     gap: calc(var(--w) * 0.014); padding: 0 5%; pointer-events: none;
   }
   .merch-enter button { pointer-events: auto; }
-  /* 하늘 화면 완료 안내도 #skyLinkBtn과 같은 크림·베이지 자수 누끼 패치 (button.die 4겹 SVG) */
+  /* 하늘 화면 완료 안내도 #skyLinkBtn과 같은 밝은 베이지 손글씨 캡션 PNG (btns/cap-merch-notice.png) */
   .merch-enter-cap {
     margin: 0; display: block; padding: 0; line-height: 1;
     font-size: calc(var(--w) * 0.047); font-weight: 700;
     color: transparent; text-shadow: none; width: auto; max-width: 100%;
   }
-  .merch-enter-cap svg { margin: 0 auto; }
   #merchEnterBtn { font-size: calc(var(--w) * 0.0875); width: fit-content; max-width: 100%; margin: 0 auto; align-self: center; }
   /* =========================================================
-     패치워크 네모 타일 버튼 (투명 RGBA PNG · btns/*.png)
+     밝은 베이지 손글씨 버튼 · 캡션 (고화질 투명 누끼 RGBA PNG · btns/*.png)
+     아담한 0.77배 비율 — 승인 시안과 같은 크기, 어두운 배경 위 가독성용 drop-shadow
      ========================================================= */
   .tile-btn, .tile-btn.btn, .tile-btn.pill {
     background: none; border: 0; box-shadow: none; outline: 0;
@@ -838,38 +838,40 @@
     -webkit-backdrop-filter: none; backdrop-filter: none; text-decoration: none;
     transition: transform 0.15s ease, filter 0.2s ease;
   }
-  .tile-btn img {
+  .tile-btn img, .cap-img img {
     display: block; width: 100%; height: auto; max-width: 100%;
     pointer-events: none; user-select: none; -webkit-user-drag: none;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.32));
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
   }
   .tile-btn:hover, .tile-btn:active { transform: scale(0.96); filter: brightness(1.05); }
   .tile-btn:focus-visible { outline: 2px solid #f4efe2; outline-offset: 4px; border-radius: 16px; }
-  #startBtn.tile-btn { width: calc(var(--w) * 0.78); }
+  #startBtn.tile-btn { width: min(235px, 60vw); }
   .title-bottom .tile-btn { padding: 0; }
-  #toDrawBtn.tile-btn { width: calc(var(--w) * 0.70); margin: 4px auto 0; padding: 0; }
-  #launchBtn.tile-btn { width: calc(var(--w) * 0.72); flex: 0 0 auto; padding: 0; }
-  #merchEnterBtn.tile-btn { width: calc(var(--w) * 0.70); margin: 0 auto; align-self: center; padding: 0; }
-  #detailBtn.tile-btn { width: calc(var(--w) * 0.48); padding: 0; }
-  #merchApplyBtn.tile-btn { width: calc(var(--w) * 0.66); padding: 0; }
-  #merchDoneHomeBtn.tile-btn { width: calc(var(--w) * 0.62); padding: 0; }
-  #againBtn.tile-btn { width: calc(var(--w) * 0.31); padding: 0; }
-  #homeBtn.tile-btn { width: calc(var(--w) * 0.24); padding: 0; }
+  #toDrawBtn.tile-btn { width: min(211px, 54vw); margin: 4px auto 0; padding: 0; }
+  #launchBtn.tile-btn { width: min(217px, 56vw); flex: 0 0 auto; padding: 0; }
+  #merchEnterBtn.tile-btn { width: min(222px, 57vw); margin: 0 auto; align-self: center; padding: 0; }
+  #detailBtn.tile-btn { width: min(147px, 38vw); padding: 0; }
+  #merchApplyBtn.tile-btn { width: min(199px, 51vw); padding: 0; }
+  #merchDoneHomeBtn.tile-btn { width: min(187px, 48vw); padding: 0; }
+  #againBtn.tile-btn { width: min(103px, 26.5vw); padding: 0; }
+  #homeBtn.tile-btn { width: min(79px, 20.5vw); padding: 0; }
   .sky-actions .tile-btn { margin: 0; }
 
-  /* ---- 지성이의 오로라를 구경해보세요 (#skyLinkBtn) 만: 원래 베이지 글자 누끼 패치 (aurora-letters 의 button.die) ---- */
-  button.die, button.die.link-btn {
-    background:none; border:0; box-shadow:none; outline:0; padding:0 4px; width:auto; min-width:44px; min-height:44px;
-    align-self:center; display:inline-flex; align-items:center; justify-content:center;
-    -webkit-backdrop-filter:none; backdrop-filter:none; text-decoration:none;
+  /* ---- 지성이의 오로라를 구경해보세요 (#skyLinkBtn) · 하늘 완료 안내 (#merchEnterCap)
+          글씨 모양 그대로 오린 손글씨 캡션 PNG (btns/cap-aurora.png · btns/cap-merch-notice.png) ---- */
+  .cap-img {
+    background: none; border: 0; box-shadow: none; outline: 0;
+    padding: 0; min-width: 0; min-height: 0;
+    margin: 0 auto; display: block; line-height: 0; align-self: center;
+    max-width: 100%;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    text-decoration: none; text-shadow: none;
+    transition: transform 0.15s ease, filter 0.2s ease;
   }
-  button.die:focus-visible { outline:2px solid #f4efe2; }
-  .die svg { display:block; overflow:visible; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
-  .die text { stroke-linejoin:round; stroke-linecap:round; }
-  .die .base { stroke:#e9e0c9; stroke-width:.62em; fill:#e9e0c9; }
-  .die .stitch { stroke:#5d6f6c; stroke-width:.42em; stroke-dasharray:.14em .11em; fill:none; }
-  .die .cover { stroke:#e9e0c9; stroke-width:.34em; fill:#e9e0c9; }
-  .die .ink { fill:#17343a; }
+  #skyLinkBtn.cap-img { width: min(152px, 39vw); }
+  #skyLinkBtn.cap-img:hover, #skyLinkBtn.cap-img:active { transform: scale(0.96); filter: brightness(1.05); }
+  #skyLinkBtn.cap-img:focus-visible { outline: 2px solid #f4efe2; outline-offset: 4px; border-radius: 16px; }
+  #merchEnterCap.cap-img { width: min(172px, 44vw); }
 
   /* =========================================================
      짧은 화면 대응 (폰 브라우저 주소창까지 포함: 360×640 · 375×667 · 412×691 등)
@@ -888,7 +890,6 @@
     .field textarea { min-height: calc(var(--w) * 0.36); }
     .field .count { margin-top: calc(var(--w) * 0.002); font-size: calc(var(--w) * 0.030); }
     .note { margin: calc(var(--w) * 0.002) 0 calc(var(--w) * 0.010); font-size: calc(var(--w) * 0.032); }
-    #toDrawBtn.tile-btn { width: calc(var(--w) * 0.58); }
     .card .back-link { min-height: 38px; margin-top: calc(var(--w) * 0.004); padding: 2px 14px; }
 
     /* 쮜똥별 받으러 가기 (굿즈 목록) */
@@ -899,7 +900,6 @@
     .goods-card { padding: calc(var(--w) * 0.010); }
     .goods-name { margin-top: calc(var(--w) * 0.006); font-size: calc(var(--w) * 0.040); }
     .merch-cta { margin-top: calc(var(--w) * 0.020); gap: calc(var(--w) * 0.010); }
-    #detailBtn.tile-btn { width: calc(var(--w) * 0.40); }
     .merch-util-link { min-height: 40px; padding: 4px 12px; }
   }
   </style>
@@ -918,7 +918,7 @@
       </div>
       <div class="title-bottom">
         <button type="button" id="startBtn" class="btn btn-primary tile-btn" aria-label="별똥별 보내러 가기"><img src="btns/btn-start.png" alt="" draggable="false" /></button>
-        <button type="button" id="skyLinkBtn" class="link-btn">지성이의 오로라를 구경해보세요.</button>
+        <button type="button" id="skyLinkBtn" class="link-btn cap-img"><img src="btns/cap-aurora.png" alt="지성이의 오로라를 구경해보세요!" draggable="false" /></button>
       </div>
     </section>
 
@@ -1024,7 +1024,7 @@
       <div id="skyLayer"></div>
       <button type="button" id="adminBadge" class="admin-badge" hidden aria-label="관리자 모드 끄기">관리자 모드 · 끄기</button>
       <div id="merchEnterWrap" class="merch-enter" hidden>
-        <p class="merch-enter-cap die" id="merchEnterCap" aria-label="편지 그림 모두 완성 특전 응모를 해보세요!">편지 그림 모두 완성 특전 응모를 해보세요!</p>
+        <p class="merch-enter-cap cap-img" id="merchEnterCap"><img src="btns/cap-merch-notice.png" alt="편지 그림 모두 완성 특전 응모를 해보세요!" draggable="false" /></p>
         <span class="test-badge" id="merchEnterTestBadge" hidden>테스트 미리보기 · 완성 전에도 열려 있어요</span>
         <button type="button" id="merchEnterBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 받으러 가기"><img src="btns/btn-merch-enter.png" alt="" draggable="false" /></button>
       </div>
@@ -1369,7 +1369,8 @@
       brandText.hidden = !SITE_CONFIG.appTitle;
       if (SITE_CONFIG.titleMain) titleMain.setAttribute('aria-label', SITE_CONFIG.titleMain);
       startBtn.setAttribute('aria-label', SITE_CONFIG.startLabel || '별똥별 보내러 가기');
-      skyLinkBtn.textContent = SITE_CONFIG.skyLinkLabel || '지성이의 오로라를 구경해보세요.';
+      /* #skyLinkBtn 은 손글씨 PNG 버튼(btns/cap-aurora.png)이라 textContent 대신 라벨만 반영해요 */
+      skyLinkBtn.setAttribute('aria-label', SITE_CONFIG.skyLinkLabel || '지성이의 오로라를 구경해보세요!');
       toInput.value = '';
       toInput.placeholder = 'Ex) 지성이';
       fromInput.placeholder = 'Ex) 지프';
@@ -3592,41 +3593,10 @@
     })();
   </script>
   <script>
-  /* 지성이의 오로라를 구경해보세요 (#skyLinkBtn) · 하늘 완료 안내(#merchEnterCap)를
-     글씨 모양대로 오린 크림·베이지 자수 누끼 패치 (button.die 4겹 SVG)로 바꿔요 */
-  (function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var ready = false;
-    function cut(el) {
-      if (!el || el.hidden || el.querySelector('svg')) return;
-      if (!el.getClientRects || el.getClientRects().length === 0) return;
-      var label = (el.getAttribute('aria-label') || el.textContent || '').trim();
-      if (!label) return;
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('aria-hidden', 'true');
-      ['base', 'stitch', 'cover', 'ink'].forEach(function (c) {
-        var t = document.createElementNS(NS, 'text');
-        t.setAttribute('class', c); t.textContent = label; svg.appendChild(t);
-      });
-      el.setAttribute('aria-label', label);
-      el.textContent = ''; el.classList.add('die'); el.appendChild(svg);
-      var fs = parseFloat(getComputedStyle(el).fontSize), r = svg.lastChild.getBBox(), p = fs * 0.34;
-      var w = r.width + p * 2, h = r.height + p;
-      svg.setAttribute('viewBox', [r.x - p, r.y - p / 2, w, h].join(' '));
-      svg.style.width = (w / fs) + 'em'; svg.style.height = (h / fs) + 'em';
-      svg.style.maxWidth = '100%';
-    }
-    function cutAll() {
-      if (!ready) return;
-      cut(document.getElementById('skyLinkBtn'));
-      cut(document.getElementById('merchEnterCap'));
-    }
-    window.__cutDiePatches = cutAll;
-    document.fonts.load('700 30px Dongle').catch(function () {}).then(function () {
-      ready = true;
-      cutAll();
-    });
-  })();
+  /* 지성이의 오로라를 구경해보세요 (#skyLinkBtn) · 하늘 완료 안내(#merchEnterCap)는
+     고화질 밝은 베이지 손글씨 누끼 PNG 로 교체되어 더 이상 SVG 글자 패치를 만들지 않아요.
+     (updateMerchEnter() 가 호출하는 훅만 빈 함수로 유지) */
+  window.__cutDiePatches = function () {};
   </script>
 </body>
 </html>
