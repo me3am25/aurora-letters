@@ -43,8 +43,8 @@
     input, textarea { font-family: inherit; }
 
     #app {
-      position: fixed; inset: 0; overflow: hidden;
-      --w: 100vw; --h: 100vh;
+      position: fixed; inset: 0; height: 100dvh; overflow: hidden;
+      --w: 100vw; --h: 100vh; --h: 100dvh;
       font-size: calc(var(--w) * 0.05);
       background: #030b0c;
       isolation: isolate;
@@ -414,9 +414,9 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
     }
     #skyLayer {
-      /* 하늘 위~중간(12%~56%, 그림 가장자리 포함 약 61%까지)만 사용해
-         우하단 언덕의 햄스터(약 x 62~82%, y 63~76%)를 가리지 않는다 */
-      position: absolute; left: 0; right: 0; top: 12%; height: 44%;
+      /* "그림을 콕 눌러 보세요" 문구 바로 아래(24.5%) ~ 햄스터 귀/머리 바로 위(41.5%)까지의
+         하늘 영역만 사용한다 (좌우 여백 7% / 5%). 그림은 이 영역 안쪽에만 배치된다 */
+      position: absolute; left: 7%; right: 5%; top: 24.5%; bottom: 41.5%;
       z-index: 3; pointer-events: none;
     }
 
@@ -598,8 +598,7 @@
     padding: calc(3.4% + env(safe-area-inset-top, 0px)) 0 calc(3.4% + env(safe-area-inset-bottom, 0px));
   }
   .merch-wrap { width: 100%; margin: auto 0; display: flex; flex-direction: column; align-items: center; padding: 0 calc(var(--w) * 0.047); }
-  .merch-eyebrow { margin: 0; font-size: calc(var(--w) * 0.0222); font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; color: var(--mint); text-shadow: 0 0 10px rgba(126, 242, 212, 0.45); text-align: center; }
-  .merch-title { margin: calc(var(--w) * 0.012) 0 0; line-height: 0; text-align: center; }
+  .merch-title { margin: 0; line-height: 0; text-align: center; }
   .merch-title img { display: block; margin: 0 auto; width: min(302px, 86%); max-width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(253, 250, 236, 0.22)) drop-shadow(0 calc(var(--w) * 0.008) calc(var(--w) * 0.016) rgba(3, 14, 16, 0.72)); user-select: none; -webkit-user-drag: none; }
   .merch-sub { margin: calc(var(--w) * 0.018) 0 0; font-size: calc(var(--w) * 0.0375); line-height: 1.3; color: var(--ink); opacity: 0.86; text-align: center; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); word-break: keep-all; }
 
@@ -870,6 +869,38 @@
   .die .stitch { stroke:#5d6f6c; stroke-width:.42em; stroke-dasharray:.14em .11em; fill:none; }
   .die .cover { stroke:#e9e0c9; stroke-width:.34em; fill:#e9e0c9; }
   .die .ink { fill:#17343a; }
+
+  /* =========================================================
+     짧은 화면 대응 (폰 브라우저 주소창까지 포함: 360×640 · 375×667 · 412×691 등)
+     모든 화면이 세로 스크롤 없이 한 화면에 들어오도록 여백·입력칸·굿즈 카드를 줄인다
+     (데스크톱의 9:16 포스터 스테이지도 같은 이유로 이 규칙을 쓴다)
+     ========================================================= */
+  @media (max-height: 820px), (min-width: 720px) {
+    /* 편지 쓰기 */
+    .letter-wrap { padding: calc(1.6% + env(safe-area-inset-top, 0px)) 6% calc(1.6% + env(safe-area-inset-bottom, 0px)); }
+    .card { padding: calc(var(--w) * 0.018) calc(var(--w) * 0.05) calc(var(--w) * 0.010); }
+    .letter-head { margin-bottom: calc(var(--w) * 0.012); }
+    .letter-head img.head-cal { width: min(190px, 62%); }
+    .field { margin-bottom: calc(var(--w) * 0.014); }
+    .field .tag { font-size: calc(var(--w) * 0.042); }
+    .field input, .field textarea { padding: calc(var(--w) * 0.018) calc(var(--w) * 0.030); }
+    .field textarea { min-height: calc(var(--w) * 0.36); }
+    .field .count { margin-top: calc(var(--w) * 0.002); font-size: calc(var(--w) * 0.030); }
+    .note { margin: calc(var(--w) * 0.002) 0 calc(var(--w) * 0.010); font-size: calc(var(--w) * 0.032); }
+    #toDrawBtn.tile-btn { width: calc(var(--w) * 0.58); }
+    .card .back-link { min-height: 38px; margin-top: calc(var(--w) * 0.004); padding: 2px 14px; }
+
+    /* 쮜똥별 받으러 가기 (굿즈 목록) */
+    .merch-scroll { padding: calc(1.2% + env(safe-area-inset-top, 0px)) 0 calc(1.2% + env(safe-area-inset-bottom, 0px)); }
+    .merch-title img { width: min(302px, 68%); }
+    .merch-sub { margin-top: calc(var(--w) * 0.008); font-size: calc(var(--w) * 0.032); }
+    .goods-grid { width: min(100%, calc(var(--w) * 0.82)); margin-top: calc(var(--w) * 0.014); gap: calc(var(--w) * 0.016); }
+    .goods-card { padding: calc(var(--w) * 0.010); }
+    .goods-name { margin-top: calc(var(--w) * 0.006); font-size: calc(var(--w) * 0.040); }
+    .merch-cta { margin-top: calc(var(--w) * 0.020); gap: calc(var(--w) * 0.010); }
+    #detailBtn.tile-btn { width: calc(var(--w) * 0.40); }
+    .merch-util-link { min-height: 40px; padding: 4px 12px; }
+  }
   </style>
 </head>
 <body>
@@ -1012,7 +1043,6 @@
       <span class="spark" style="left:9%;top:9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
       <div class="merch-scroll">
         <div class="merch-wrap">
-          <p class="merch-eyebrow">GIFT RAFFLE</p>
           <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img src="head-merch.png" alt="쮜똥별 받으러 가기" /></h2>
           <p class="merch-sub">원하는 굿즈 1개를 골라 추첨에 응모해 주세요 · 1인 1응모</p>
           <div class="goods-grid" id="goodsGrid" role="listbox" aria-label="굿즈 선택">
@@ -2636,21 +2666,47 @@
         }
 
         var appW = app.getBoundingClientRect().width;
-        var cw = 100 / cols, ch = 100 / rows;
+        /* 그림은 #skyLayer(타이틀 아래 ~ 햄스터 위) 박스 "안쪽"에만 놓는다.
+           회전(-13°~13°, 흔들리며 최대 ±4°), 위로 뜨는 흔들림(--dy -6~-18px),
+           좌우 흔들림(--dx ±7px), "내 그림" 배지까지 포함해 박스 밖으로 나가지 않게 여유를 뺀다 */
+        var layerW = skyLayer.clientWidth || appW;
+        var layerH = skyLayer.clientHeight || Math.round(appW * 0.34);
+        var badgeH = Math.round(appW * 0.0585);
 
         items.forEach(function (it) {
           if (!it || !it.drawing) return;
           var slot = it.isLatestMine ? mineSlot : slots.pop();
           if (!slot) return;
 
-          var jx = (Math.random() - 0.5) * cw * 0.34;
-          var jy = (Math.random() - 0.5) * ch * 0.30;
-          var left = slot.c * cw + cw / 2 + jx;
-          var top = slot.r * ch + ch / 2 + jy;
-
           var isMine = !!it.mine;
           var szPct = it.isLatestMine ? 0.30 : (isMine ? 0.25 : 0.19 + Math.random() * 0.09);
-          var sz = Math.round(appW * szPct);
+          /* 짧은 화면에서도 4줄이 들어가도록 #skyLayer 높이에 맞춰 최대 크기를 제한 */
+          var maxSz = layerH * (it.isLatestMine ? 0.46 : (isMine ? 0.40 : 0.34));
+          var sz = Math.round(Math.min(appW * szPct, maxSz));
+
+          var rot = Math.random() * 26 - 13;
+          var dr = Math.random() * 8 - 4;
+          var maxRad = (Math.abs(rot) + Math.abs(dr)) * Math.PI / 180;
+          var halfExt = (sz / 2) * (Math.cos(maxRad) + Math.sin(maxRad));
+          var floatX = 7, floatY = 18;
+          var badgeTop = it.isLatestMine ? 8 + badgeH : 0;
+          var badgeRight = it.isLatestMine ? 10 : 0;
+
+          var bandL = halfExt + floatX;
+          var bandR = layerW - (halfExt + floatX + badgeRight);
+          var bandT = halfExt + floatY + badgeTop;
+          var bandB = layerH - (halfExt + 2);
+          if (bandR < bandL) { bandL = bandR = layerW / 2; }
+          if (bandB < bandT) { bandT = bandB = layerH / 2; }
+
+          var tx = slot.c / (cols - 1);
+          var ty = slot.r / (rows - 1);
+          var x = bandL + tx * (bandR - bandL) + (Math.random() - 0.5) * (bandR - bandL) * 0.07;
+          var y = bandT + ty * (bandB - bandT) + (Math.random() - 0.5) * (bandB - bandT) * 0.05;
+          x = Math.max(bandL, Math.min(bandR, x));
+          y = Math.max(bandT, Math.min(bandB, y));
+          var left = x / layerW * 100;
+          var top = y / layerH * 100;
 
           var btn = document.createElement('button');
           btn.type = 'button';
@@ -2658,10 +2714,10 @@
           btn.style.left = left.toFixed(2) + '%';
           btn.style.top = top.toFixed(2) + '%';
           btn.style.setProperty('--sz', sz + 'px');
-          btn.style.setProperty('--rot', (Math.random() * 26 - 13).toFixed(1) + 'deg');
+          btn.style.setProperty('--rot', rot.toFixed(1) + 'deg');
           btn.style.setProperty('--dx', (Math.random() * 14 - 7).toFixed(1) + 'px');
           btn.style.setProperty('--dy', (-(6 + Math.random() * 12)).toFixed(1) + 'px');
-          btn.style.setProperty('--dr', (Math.random() * 8 - 4).toFixed(1) + 'deg');
+          btn.style.setProperty('--dr', dr.toFixed(1) + 'deg');
           btn.style.setProperty('--dur', (4.2 + Math.random() * 3).toFixed(2) + 's');
           btn.style.setProperty('--delay', (it.isLatestMine ? 0.72 : (Math.random() * 2)).toFixed(2) + 's');
           btn.setAttribute('aria-label', (it.nickname || it.from || defaultFrom) + '의 쮜똥별 — 눌러서 닉네임 보기');
