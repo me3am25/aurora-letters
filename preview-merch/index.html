@@ -800,6 +800,8 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
   .test-reset-box { display: flex; flex-direction: column; align-items: center; gap: 0; }
   .test-reset-link { background: none; border: none; padding: 8px 12px; min-height: 44px; font-size: calc(var(--w) * 0.0306); font-weight: 700; line-height: 1.2; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
   .test-reset-link:active { opacity: 0.7; }
+  .merch-util-link { background: none; border: none; min-height: 44px; padding: 6px 12px; margin-top: calc(var(--w) * -0.006); font-size: calc(var(--w) * 0.034); font-weight: 700; line-height: 1.2; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+  .merch-util-link:active { opacity: 0.7; }
   .spark { position: absolute; z-index: 1; width: var(--s); height: var(--s); background: var(--c); clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); filter: drop-shadow(0 0 calc(var(--w) * 0.008) var(--c)); pointer-events: none; }
 
   /* ---- 테스트 미리보기 (첫 화면) ---- */
@@ -1022,6 +1024,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
           </div>
           <div class="merch-cta">
             <button type="button" id="detailBtn" class="btn btn-primary merch-hero-btn">선택한 굿즈 자세히 보기</button>
+            <button type="button" id="merchGridBackBtn" class="merch-util-link">← 우주로 돌아가기</button>
           </div>
         </div>
       </div>
@@ -1267,6 +1270,7 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
       var merchEnterBtn = document.getElementById('merchEnterBtn');
       var goodsCards = Array.prototype.slice.call(document.querySelectorAll('.goods-card'));
       var detailBtn = document.getElementById('detailBtn');
+      var merchGridBackBtn = document.getElementById('merchGridBackBtn');
       var merchBackBtn = document.getElementById('merchBackBtn');
       var detailTitle = document.getElementById('detailTitle');
       var merchVideo = document.getElementById('merchVideo');
@@ -2814,6 +2818,11 @@ button.die.tool-btn.sel .base, button.die.tool-btn.sel .cover { stroke:#ffe08a; 
         openDetail(state.selectedGoods);
       });
       merchBackBtn.addEventListener('click', function () { openMerchGrid(); });
+      merchGridBackBtn.addEventListener('click', function () {
+        if (state.busy) return;
+        state.busy = true;
+        openSky(null).catch(function () {}).then(function () { state.busy = false; });
+      });
       titleMerchBtn.addEventListener('click', function () { openMerchGrid(); });
       merchEnterBtn.addEventListener('click', function () { openMerchGrid(); });
 
