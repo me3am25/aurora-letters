@@ -1,35 +1,34 @@
 {
- "source": "attachments/2026-12-29/01_타이틀 … 10_특전응모 (고화질 개별 원본 12장)",
- "padding": 12,
- "detail_gap": 22,
+ "source": "tmp-buttons-clear/반투명버튼 (attachments/2026-12-29 12장 · 반투명 판 RGBA PNG)",
+ "note": "btn-detail.png = 05a_굿즈선택 + 05b_굿즈보기 세로 합성(간격 25px, 중앙 정렬). 나머지는 원본 PNG 그대로(알파 100% 보존).",
  "buttons": [
   {
    "file": "btn-start.png",
    "lines": [
     "별똥별 보내러 가기"
    ],
-   "chars": 8,
-   "source": "01_타이틀",
+   "source": "01_타이틀.png",
    "size": [
-    1287,
-    247
+    1375,
+    333
    ],
-   "aspect": 5.211,
-   "bytes": 176954
+   "aspect": 4.129,
+   "bytes": 64824,
+   "sha256": "8c23efba383cfcf7bd9db2672bc9f311a92ae4a8c23e7a404826589f278effa6"
   },
   {
    "file": "btn-to-draw.png",
    "lines": [
     "그림 그리러 가기"
    ],
-   "chars": 7,
-   "source": "02_편지",
+   "source": "02_편지.png",
    "size": [
-    1114,
-    191
+    1199,
+    276
    ],
-   "aspect": 5.832,
-   "bytes": 120422
+   "aspect": 4.344,
+   "bytes": 46401,
+   "sha256": "38b51f1982021af3f5c60898f2cdc282218b3abd27a815d69e174980a28bdc27"
   },
   {
    "file": "btn-launch.png",
@@ -37,28 +36,28 @@
     "나의 쮜똥별",
     "지성이 우주로 보내기"
    ],
-   "chars": 14,
-   "source": "03_그림",
+   "source": "03_그림.png",
    "size": [
-    1370,
-    441
+    1456,
+    526
    ],
-   "aspect": 3.107,
-   "bytes": 277426
+   "aspect": 2.768,
+   "bytes": 93131,
+   "sha256": "7dcc338cbb7b8929be814aaa7461e9ebec258b18647879c603ae1d6e043d6496"
   },
   {
    "file": "btn-merch-enter.png",
    "lines": [
     "쮜똥별 받으러 가기"
    ],
-   "chars": 8,
-   "source": "04_하늘",
+   "source": "04_하늘.png",
    "size": [
-    1310,
-    247
+    1398,
+    333
    ],
-   "aspect": 5.304,
-   "bytes": 185012
+   "aspect": 4.198,
+   "bytes": 65381,
+   "sha256": "bd3aa51acabc2fce5d1ed91dd9b9e321db2be4b3d77657be9e18f460bfd54b9c"
   },
   {
    "file": "btn-detail.png",
@@ -66,28 +65,28 @@
     "선택한 굿즈",
     "자세히 보기"
    ],
-   "chars": 10,
    "source": "05a_굿즈선택+05b_굿즈보기",
    "size": [
-    826,
-    368
+    910,
+    564
    ],
-   "aspect": 2.245,
-   "bytes": 199681
+   "aspect": 1.613,
+   "bytes": 65416,
+   "sha256": "d90f1e01e8dd1a1a7eef6c34b40d1bcf5bcd409e9e677c0cbd4183adb609fcfc"
   },
   {
    "file": "btn-apply.png",
    "lines": [
     "쮜똥별 응모하기"
    ],
-   "chars": 7,
-   "source": "06_응모",
+   "source": "06_응모.png",
    "size": [
-    1093,
-    238
+    1178,
+    324
    ],
-   "aspect": 4.592,
-   "bytes": 161684
+   "aspect": 3.636,
+   "bytes": 56689,
+   "sha256": "2cd7922061939818965c121015d8dad83d812a13377c1e140b9bd21522e1b89d"
   },
   {
    "file": "btn-done-home.png",
@@ -95,42 +94,42 @@
     "지성이의 우주로",
     "돌아가기"
    ],
-   "chars": 11,
-   "source": "07_완료",
+   "source": "07_완료.png",
    "size": [
-    1047,
-    461
+    1131,
+    547
    ],
-   "aspect": 2.271,
-   "bytes": 200741
+   "aspect": 2.068,
+   "bytes": 76076,
+   "sha256": "2dad2e5bdf968d21aec3776ab6514d5b13eb9893ae3aa2d12a743180dedbf5b7"
   },
   {
    "file": "btn-again.png",
    "lines": [
     "한 통 더 쓰기"
    ],
-   "chars": 5,
-   "source": "08a_한통더",
+   "source": "08a_한통더.png",
    "size": [
-    901,
-    211
+    986,
+    296
    ],
-   "aspect": 4.27,
-   "bytes": 101933
+   "aspect": 3.331,
+   "bytes": 48726,
+   "sha256": "74c3b18f1c63fd575accdd2e7bd031b06e434862b5a49c50867594c91ca38506"
   },
   {
    "file": "btn-home.png",
    "lines": [
     "처음으로"
    ],
-   "chars": 4,
-   "source": "08b_처음",
+   "source": "08b_처음.png",
    "size": [
-    586,
-    194
+    670,
+    280
    ],
-   "aspect": 3.021,
-   "bytes": 75989
+   "aspect": 2.393,
+   "bytes": 31656,
+   "sha256": "8e59711f8d6259bb81238803bfe90d62c0857f92706f88b1d0179fe902fe6c98"
   },
   {
    "file": "cap-aurora.png",
@@ -138,14 +137,14 @@
     "지성이의 오로라를",
     "구경해보세요!"
    ],
-   "chars": 15,
-   "source": "09_오로라구경",
+   "source": "09_오로라구경.png",
    "size": [
-    1226,
-    431
+    1309,
+    516
    ],
-   "aspect": 2.845,
-   "bytes": 283243
+   "aspect": 2.537,
+   "bytes": 91261,
+   "sha256": "4aa02a0a0c2b35d34369bb522608afb2deda7807b08f761858579fda40610fd9"
   },
   {
    "file": "cap-merch-notice.png",
@@ -153,14 +152,14 @@
     "편지 그림 모두 완성",
     "특전 응모를 해보세요!"
    ],
-   "chars": 18,
-   "source": "10_특전응모",
+   "source": "10_특전응모.png",
    "size": [
-    1486,
-    464
+    1570,
+    550
    ],
-   "aspect": 3.203,
-   "bytes": 371181
+   "aspect": 2.855,
+   "bytes": 112589,
+   "sha256": "696dfd0d995785de7d1b41cb0eea3fb1ed55953b20d82e01a714e8c8c46389ff"
   }
  ]
 }

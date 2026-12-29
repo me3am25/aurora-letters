@@ -10,7 +10,7 @@
   <style>
     @font-face {
       font-family: 'Dongle';
-      src: url('Dongle.ttf?v=20261229b') format('truetype');
+      src: url('Dongle.ttf?v=20261229c') format('truetype');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
@@ -120,7 +120,7 @@
       margin: 0 auto;
       width: min(86%, 325px);
       height: auto;
-      filter: drop-shadow(0 0 12px rgba(253, 250, 236, 0.25)) drop-shadow(0 2px 10px rgba(3, 14, 16, 0.72));
+      filter: drop-shadow(0 3px 10px rgba(4, 12, 22, 0.72)) drop-shadow(0 1px 3px rgba(4, 12, 22, 0.65));
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -157,7 +157,7 @@
     .letter-wrap {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       padding: calc(4% + env(safe-area-inset-top, 0px)) 6% calc(4% + env(safe-area-inset-bottom, 0px));
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .card {
       width: 100%; max-width: 440px; margin: auto 0;
@@ -175,15 +175,15 @@
     }
     .letter-head img.head-cal {
       display: block; margin: 0 auto; width: min(250px, 82%); max-width: 100%; height: auto;
-      filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
+      filter: drop-shadow(0 3px 10px rgba(4, 12, 22, 0.72)) drop-shadow(0 1px 3px rgba(4, 12, 22, 0.65));
     }
     .draw-head img.head-cal {
       display: block; margin: 0 auto; width: min(302px, 100%); max-width: 100%; height: auto;
-      filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
+      filter: drop-shadow(0 3px 10px rgba(4, 12, 22, 0.72)) drop-shadow(0 1px 3px rgba(4, 12, 22, 0.65));
     }
     .sky-head img.head-cal {
       display: block; margin: 0 auto; width: min(302px, 78%); max-width: 100%; height: auto;
-      filter: drop-shadow(0 0 10px rgba(253, 250, 236, 0.24));
+      filter: drop-shadow(0 3px 10px rgba(4, 12, 22, 0.72)) drop-shadow(0 1px 3px rgba(4, 12, 22, 0.65));
     }
     .letter-head h2 {
       margin: 0; font-size: calc(var(--w) * 0.064); font-weight: 700; color: #fffaf0;
@@ -250,7 +250,7 @@
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; gap: calc(var(--w) * 0.02);
       padding: calc(3% + env(safe-area-inset-top, 0px)) 4% calc(2.6% + env(safe-area-inset-bottom, 0px));
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .draw-wrap > :first-child { margin-top: auto; }
     .draw-wrap > #launchBtn { margin-bottom: auto; }
@@ -593,13 +593,13 @@
       rgba(5, 20, 24, 0.46);
   }
   .merch-scroll {
-    position: absolute; inset: 0; z-index: 2; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    position: absolute; inset: 0; z-index: 2; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
     display: flex; flex-direction: column;
     padding: calc(3.4% + env(safe-area-inset-top, 0px)) 0 calc(3.4% + env(safe-area-inset-bottom, 0px));
   }
   .merch-wrap { width: 100%; margin: auto 0; display: flex; flex-direction: column; align-items: center; padding: 0 calc(var(--w) * 0.047); }
   .merch-title { margin: 0; line-height: 0; text-align: center; }
-  .merch-title img { display: block; margin: 0 auto; width: min(302px, 86%); max-width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(253, 250, 236, 0.22)) drop-shadow(0 calc(var(--w) * 0.008) calc(var(--w) * 0.016) rgba(3, 14, 16, 0.72)); user-select: none; -webkit-user-drag: none; }
+  .merch-title img { display: block; margin: 0 auto; width: min(302px, 86%); max-width: 100%; height: auto; filter: drop-shadow(0 3px 10px rgba(4, 12, 22, 0.72)) drop-shadow(0 1px 3px rgba(4, 12, 22, 0.65)); user-select: none; -webkit-user-drag: none; }
   .merch-sub { margin: calc(var(--w) * 0.018) 0 0; font-size: calc(var(--w) * 0.0375); line-height: 1.3; color: var(--ink); opacity: 0.86; text-align: center; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); word-break: keep-all; }
 
   /* ---- 굿즈 2×2 그리드 ---- */
@@ -902,6 +902,32 @@
     .merch-cta { margin-top: calc(var(--w) * 0.020); gap: calc(var(--w) * 0.010); }
     .merch-util-link { min-height: 40px; padding: 4px 12px; }
   }
+
+  /* =========================================================
+     타이틀 5종 주변 은은한 어두운 후광(scrim)
+     · 배경 전체가 아니라 타이틀이 놓인 자리 주변에만 부드럽게 퍼지는 암부
+     · 각 타이틀 heading을 stacking context로 만들어 ::before가
+       타이틀 <img> 바로 아래 · 배경 위에 놓이도록 한다
+     ========================================================= */
+  #titleMain, .letter-head h2, .draw-head h2, .sky-brand, .merch-title {
+    position: relative;
+    isolation: isolate;
+  }
+  #titleMain::before, .letter-head h2::before, .draw-head h2::before,
+  .sky-brand::before, .merch-title::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(6, 16, 28, 0.48) 0%, rgba(6, 16, 28, 0.22) 48%, rgba(6, 16, 28, 0) 78%);
+  }
+  #titleMain::before { width: 130%; height: 190%; }
+  .letter-head h2::before { width: 128%; height: 225%; }
+  .draw-head h2::before { width: 116%; height: 205%; }
+  .sky-brand::before { width: 118%; height: 225%; }
+  .merch-title::before { width: 130%; height: 245%; }
   </style>
 </head>
 <body>
@@ -909,27 +935,27 @@
 
     <!-- ============ 1단계 · 첫 화면 ============ -->
     <section id="titleScene" class="scene active" aria-label="첫 화면">
-      <img class="bg" src="title-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="title-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="scrim-top"></div>
       <div class="scrim-bottom"></div>
       <div class="title-top">
         <p class="brand" id="brandText" hidden></p>
-        <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="1324" height="689" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="title-handwriting.png?v=20261229b" alt="지성이의 우주를 꾸며주세요 !" /></h1>
+        <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="1324" height="689" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="title-handwriting.png?v=20261229c" alt="지성이의 우주를 꾸며주세요 !" /></h1>
       </div>
       <div class="title-bottom">
-        <button type="button" id="startBtn" class="btn btn-primary tile-btn" aria-label="별똥별 보내러 가기"><img src="btns/btn-start.png?v=20261229b" alt="" draggable="false" /></button>
-        <button type="button" id="skyLinkBtn" class="link-btn cap-img"><img src="btns/cap-aurora.png?v=20261229b" alt="지성이의 오로라를 구경해보세요!" draggable="false" /></button>
+        <button type="button" id="startBtn" class="btn btn-primary tile-btn" aria-label="별똥별 보내러 가기"><img src="btns/btn-start.png?v=20261229c" alt="" draggable="false" /></button>
+        <button type="button" id="skyLinkBtn" class="link-btn cap-img"><img src="btns/cap-aurora.png?v=20261229c" alt="지성이의 오로라를 구경해보세요!" draggable="false" /></button>
       </div>
     </section>
 
     <!-- ============ 2단계 · 편지 쓰기 ============ -->
     <section id="letterScene" class="scene" aria-label="편지 쓰기">
-      <img class="bg" src="letter-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="scrim"></div>
       <div class="letter-wrap">
         <div class="card">
           <div class="letter-head">
-            <h2 aria-label="편지 쓰기"><img class="head-cal" width="1400" height="491" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-letter.png?v=20261229b" alt="편지 쓰기" /></h2>
+            <h2 aria-label="편지 쓰기"><img class="head-cal" width="1400" height="491" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-letter.png?v=20261229c" alt="편지 쓰기" /></h2>
           </div>
 
           <label class="field row">
@@ -950,7 +976,7 @@
 
           <p class="note">적어주신 마음은 추후 지성이에게 전달됩니다.</p>
 
-          <button type="button" id="toDrawBtn" class="btn btn-primary tile-btn" aria-label="그림 그리러 가기"><img src="btns/btn-to-draw.png?v=20261229b" alt="" draggable="false" /></button>
+          <button type="button" id="toDrawBtn" class="btn btn-primary tile-btn" aria-label="그림 그리러 가기"><img src="btns/btn-to-draw.png?v=20261229c" alt="" draggable="false" /></button>
           <button type="button" id="letterBack" class="back-link">← 처음으로</button>
         </div>
       </div>
@@ -958,12 +984,12 @@
 
     <!-- ============ 3단계 · 작은 그림 그리기 ============ -->
     <section id="drawScene" class="scene" aria-label="그림 그리기">
-      <img class="bg" src="letter-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="scrim"></div>
       <div class="draw-wrap">
         <header class="draw-head">
           <button type="button" id="drawBack" class="icon-btn" aria-label="편지로 돌아가기">←</button>
-          <h2 aria-label="쮜똥별 그리기"><img class="head-cal" width="1400" height="504" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-draw.png?v=20261229b" alt="쮜똥별 그리기" /></h2>
+          <h2 aria-label="쮜똥별 그리기"><img class="head-cal" width="1400" height="504" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-draw.png?v=20261229c" alt="쮜똥별 그리기" /></h2>
           <span class="spacer"></span>
         </header>
 
@@ -990,15 +1016,15 @@
           <input type="text" id="nickInput" maxlength="20" autocomplete="off" placeholder="Ex) 지프 (밤하늘에 표시돼요)" />
         </label>
         <p class="draw-hint">투명 배경으로 저장돼 밤하늘 위에 둥실 떠요</p>
-        <button type="button" id="launchBtn" class="btn btn-primary tile-btn" aria-label="나의 쮜똥별 지성이 우주로 보내기"><img src="btns/btn-launch.png?v=20261229b" alt="" draggable="false" /></button>
+        <button type="button" id="launchBtn" class="btn btn-primary tile-btn" aria-label="나의 쮜똥별 지성이 우주로 보내기"><img src="btns/btn-launch.png?v=20261229c" alt="" draggable="false" /></button>
       </div>
     </section>
 
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <video id="meteorVideo" class="meteor-video" src="meteor-video.mp4?v=20261229b" poster="meteor-poster.png?v=20261229b" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
-        <img id="meteorPoster" class="meteor-poster" src="meteor-poster.png?v=20261229b" alt="" draggable="false" />
+        <video id="meteorVideo" class="meteor-video" src="meteor-video.mp4?v=20261229c" poster="meteor-poster.png?v=20261229c" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+        <img id="meteorPoster" class="meteor-poster" src="meteor-poster.png?v=20261229c" alt="" draggable="false" />
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
       <div id="meteorError" class="meteor-error" hidden>
@@ -1013,30 +1039,30 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <video id="skyVideo" class="bg sky-video" src="sky-video.mp4?v=20261229b" poster="sky-bg.png?v=20261229b" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
-        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261229b" alt="" draggable="false" />
+        <video id="skyVideo" class="bg sky-video" src="sky-video.mp4?v=20261229c" poster="sky-bg.png?v=20261229c" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261229c" alt="" draggable="false" />
       </div>
       <div class="sky-scrim-top"></div>
       <header class="sky-head">
         <p class="sky-sub">그림을 콕 눌러 보세요</p>
-        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="1400" height="398" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-sky.png?v=20261229b" alt="지성이의 우주" /></p>
+        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="1400" height="398" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-sky.png?v=20261229c" alt="지성이의 우주" /></p>
       </header>
       <div id="skyLayer"></div>
       <button type="button" id="adminBadge" class="admin-badge" hidden aria-label="관리자 모드 끄기">관리자 모드 · 끄기</button>
       <div id="merchEnterWrap" class="merch-enter" hidden>
-        <p class="merch-enter-cap cap-img" id="merchEnterCap"><img src="btns/cap-merch-notice.png?v=20261229b" alt="편지 그림 모두 완성 특전 응모를 해보세요!" draggable="false" /></p>
+        <p class="merch-enter-cap cap-img" id="merchEnterCap"><img src="btns/cap-merch-notice.png?v=20261229c" alt="편지 그림 모두 완성 특전 응모를 해보세요!" draggable="false" /></p>
         <span class="test-badge" id="merchEnterTestBadge" hidden>테스트 미리보기 · 완성 전에도 열려 있어요</span>
-        <button type="button" id="merchEnterBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 받으러 가기"><img src="btns/btn-merch-enter.png?v=20261229b" alt="" draggable="false" /></button>
+        <button type="button" id="merchEnterBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 받으러 가기"><img src="btns/btn-merch-enter.png?v=20261229c" alt="" draggable="false" /></button>
       </div>
       <div class="sky-actions">
-        <button type="button" id="againBtn" class="pill tile-btn" aria-label="한 통 더 쓰기"><img src="btns/btn-again.png?v=20261229b" alt="" draggable="false" /></button>
-        <button type="button" id="homeBtn" class="pill tile-btn" aria-label="처음으로"><img src="btns/btn-home.png?v=20261229b" alt="" draggable="false" /></button>
+        <button type="button" id="againBtn" class="pill tile-btn" aria-label="한 통 더 쓰기"><img src="btns/btn-again.png?v=20261229c" alt="" draggable="false" /></button>
+        <button type="button" id="homeBtn" class="pill tile-btn" aria-label="처음으로"><img src="btns/btn-home.png?v=20261229c" alt="" draggable="false" /></button>
       </div>
     </section>
 
     <!-- ============ 쮜똥별 받으러 가기 · 굿즈 선택 (테스트 미리보기) ============ -->
     <section id="merchScene" class="scene merch-scene" aria-label="쮜똥별 받으러 가기">
-      <img class="bg" src="letter-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:13%;top:5.2%;--s:calc(var(--w)*0.014);--c:var(--gold);"></span>
       <span class="spark" style="left:85.5%;top:4.6%;--s:calc(var(--w)*0.016);--c:var(--gold);"></span>
@@ -1044,12 +1070,12 @@
       <span class="spark" style="left:9%;top:9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
       <div class="merch-scroll">
         <div class="merch-wrap">
-          <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img width="1400" height="285" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-merch.png?v=20261229b" alt="쮜똥별 받으러 가기" /></h2>
+          <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img width="1400" height="285" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="head-merch.png?v=20261229c" alt="쮜똥별 받으러 가기" /></h2>
           <p class="merch-sub">원하는 굿즈 1개를 골라 추첨에 응모해 주세요 · 1인 1응모</p>
           <div class="goods-grid" id="goodsGrid" role="listbox" aria-label="굿즈 선택">
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="bag">
               <span class="goods-thumb">
-                <img src="merch/bag-rep.jpg?v=20261229b" alt="투웨이 짐색" draggable="false" />
+                <img src="merch/bag-rep.jpg?v=20261229c" alt="투웨이 짐색" draggable="false" />
                 <span class="goods-badge">360°</span>
                 <span class="goods-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
@@ -1057,7 +1083,7 @@
             </button>
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="uchiwa">
               <span class="goods-thumb">
-                <img src="merch/uchiwa-rep.jpg?v=20261229b" alt="반사 우치와" draggable="false" />
+                <img src="merch/uchiwa-rep.jpg?v=20261229c" alt="반사 우치와" draggable="false" />
                 <span class="goods-badge">360°</span>
                 <span class="goods-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
@@ -1065,7 +1091,7 @@
             </button>
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="slogan">
               <span class="goods-thumb">
-                <img src="merch/slogan-rep.jpg?v=20261229b" alt="반사 슬로건" draggable="false" />
+                <img src="merch/slogan-rep.jpg?v=20261229c" alt="반사 슬로건" draggable="false" />
                 <span class="goods-badge">360°</span>
                 <span class="goods-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
@@ -1073,7 +1099,7 @@
             </button>
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="tshirt">
               <span class="goods-thumb">
-                <img src="merch/tshirt-rep.jpg?v=20261229b" alt="반팔T" draggable="false" />
+                <img src="merch/tshirt-rep.jpg?v=20261229c" alt="반팔T" draggable="false" />
                 <span class="goods-badge">360°</span>
                 <span class="goods-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
@@ -1081,7 +1107,7 @@
             </button>
           </div>
           <div class="merch-cta">
-            <button type="button" id="detailBtn" class="btn btn-primary merch-hero-btn tile-btn" aria-label="선택한 굿즈 자세히 보기"><img src="btns/btn-detail.png?v=20261229b" alt="" draggable="false" /></button>
+            <button type="button" id="detailBtn" class="btn btn-primary merch-hero-btn tile-btn" aria-label="선택한 굿즈 자세히 보기"><img src="btns/btn-detail.png?v=20261229c" alt="" draggable="false" /></button>
             <button type="button" id="merchGridBackBtn" class="merch-util-link">← 우주로 돌아가기</button>
           </div>
         </div>
@@ -1090,7 +1116,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 360° 상세 + 응모 폼 ============ -->
     <section id="merchDetailScene" class="scene merch-scene" aria-label="굿즈 자세히 보기">
-      <img class="bg" src="letter-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:88.9%;top:3.4%;--s:calc(var(--w)*0.011);--c:var(--gold);"></span>
       <span class="spark" style="left:93.3%;top:5.9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
@@ -1108,17 +1134,17 @@
               <polygon points="95.4,140.5 89.4,157.5 78.9,147.5" fill="#869d99"></polygon>
             </svg>
             <div class="viewer-side left">
-              <button type="button" class="viewer-thumb" id="thumbFrontBtn" aria-label="앞면 보기"><img id="thumbFrontImg" src="merch/uchiwa-rep.jpg?v=20261229b" alt="" draggable="false" /></button>
+              <button type="button" class="viewer-thumb" id="thumbFrontBtn" aria-label="앞면 보기"><img id="thumbFrontImg" src="merch/uchiwa-rep.jpg?v=20261229c" alt="" draggable="false" /></button>
               <span class="viewer-thumb-label">앞면</span>
             </div>
             <div class="viewer-side right">
-              <button type="button" class="viewer-thumb" id="thumbBackBtn" aria-label="뒷면 보기"><img id="thumbBackImg" src="merch/uchiwa-back.jpg?v=20261229b" alt="" draggable="false" /></button>
+              <button type="button" class="viewer-thumb" id="thumbBackBtn" aria-label="뒷면 보기"><img id="thumbBackImg" src="merch/uchiwa-back.jpg?v=20261229c" alt="" draggable="false" /></button>
               <span class="viewer-thumb-label">뒷면</span>
             </div>
             <div class="viewer-media">
-              <video id="merchVideo" src="merch/uchiwa-360.mp4?v=20261229b" autoplay loop muted playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
-              <img id="merchFrontImg" class="is-hidden" src="merch/uchiwa-rep.jpg?v=20261229b" alt="앞면" draggable="false" />
-              <img id="merchBackImg" class="is-hidden" src="merch/uchiwa-back.jpg?v=20261229b" alt="뒷면" draggable="false" />
+              <video id="merchVideo" src="merch/uchiwa-360.mp4?v=20261229c" autoplay loop muted playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+              <img id="merchFrontImg" class="is-hidden" src="merch/uchiwa-rep.jpg?v=20261229c" alt="앞면" draggable="false" />
+              <img id="merchBackImg" class="is-hidden" src="merch/uchiwa-back.jpg?v=20261229c" alt="뒷면" draggable="false" />
             </div>
             <button type="button" class="viewer-toggle" id="viewerToggle" aria-label="360° 회전 일시정지" aria-pressed="true">
               <span class="tgl-ico" id="viewerToggleIco" aria-hidden="true"></span>
@@ -1149,7 +1175,7 @@
           </div>
 
           <div class="merch-cta detail-cta">
-            <button type="button" id="merchApplyBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 응모하기"><img src="btns/btn-apply.png?v=20261229b" alt="" draggable="false" /></button>
+            <button type="button" id="merchApplyBtn" class="btn btn-primary tile-btn" aria-label="쮜똥별 응모하기"><img src="btns/btn-apply.png?v=20261229c" alt="" draggable="false" /></button>
             <p class="merch-footnote">추첨 결과는 입력하신 X 아이디로 안내해 드려요.</p>
           </div>
         </div>
@@ -1158,7 +1184,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 응모 완료 ============ -->
     <section id="merchDoneScene" class="scene merch-scene" aria-label="응모 완료">
-      <img class="bg" src="letter-bg.png?v=20261229b" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261229c" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:17%;top:20.5%;--s:calc(var(--w)*0.018);--c:var(--gold);"></span>
       <span class="spark" style="left:84%;top:19.2%;--s:calc(var(--w)*0.021);--c:var(--gold);"></span>
@@ -1172,7 +1198,7 @@
         <div class="done-wrap">
           <div class="done-card">
             <div class="done-thumb-wrap">
-              <img id="doneThumbImg" class="done-thumb" src="merch/uchiwa-rep.jpg?v=20261229b" alt="" draggable="false" />
+              <img id="doneThumbImg" class="done-thumb" src="merch/uchiwa-rep.jpg?v=20261229c" alt="" draggable="false" />
               <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.6l4 4 8-9" fill="none" stroke="#17343a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
             <h2 class="done-title">응모가 완료되었어요 !</h2>
@@ -1185,7 +1211,7 @@
             <p class="done-note2">추첨 결과는 입력하신 X 아이디로 안내해 드려요.</p>
           </div>
           <div class="done-cta">
-            <button type="button" id="merchDoneHomeBtn" class="btn btn-primary tile-btn" aria-label="지성이의 우주로 돌아가기"><img src="btns/btn-done-home.png?v=20261229b" alt="" draggable="false" /></button>
+            <button type="button" id="merchDoneHomeBtn" class="btn btn-primary tile-btn" aria-label="지성이의 우주로 돌아가기"><img src="btns/btn-done-home.png?v=20261229c" alt="" draggable="false" /></button>
             <div class="test-reset-box" id="testResetBox">
               <span class="test-badge">테스트 미리보기 · 시트 저장 안 됨</span>
               <button type="button" id="testResetBtn" class="test-reset-link">테스트 다시 해보기 (응모 기록 초기화)</button>
@@ -1364,7 +1390,7 @@
       const IS_TEST_MODE = /(?:^|[?&])test=1(?:&|$)/.test(location.search || '');
       var APPS_URL = IS_TEST_MODE ? "" : REAL_APPS_URL;
       var isTestMode = IS_TEST_MODE;
-      var ASSET_VER = '20261229b';
+      var ASSET_VER = '20261229c';
       var defaultTo = String(SITE_CONFIG.defaultTo || '').trim() || '지성이';
       var defaultFrom = String(SITE_CONFIG.defaultFrom || '').trim() || '익명의 별';
 
