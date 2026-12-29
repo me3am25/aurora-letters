@@ -1153,7 +1153,7 @@
             <div class="xid-label"><span class="lbl-gold">X 아이디</span><span class="lbl-mint">(1인 1응모)</span></div>
             <label class="xid-field" id="xidField" for="xidInput">
               <span class="xid-at" aria-hidden="true">@</span>
-              <input type="text" id="xidInput" maxlength="20" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="아이디를 입력해 주세요" aria-label="X 아이디" />
+              <input type="text" id="xidInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="닉네임이 아닌 아이디를 남겨주세요." aria-label="X 아이디" />
             </label>
             <p class="xid-err" id="xidErr" role="alert" hidden></p>
             <p class="xid-hint">
@@ -3335,7 +3335,7 @@
       function normalizeXId(raw) {
         return String(raw || '').trim().replace(/^@+/, '').replace(/\s+/g, '').toLowerCase();
       }
-      function isValidXId(id) { return /^[a-z0-9_]{1,15}$/.test(id); }
+      function isValidXId(id) { return !!id; } /* 형식·글자수 제한 없음 — 빈 칸만 막고 중복은 1인 1응모로 차단 */
 
       function updateMerchEnter() {
         if (!merchEnterWrap) return;
@@ -3588,8 +3588,7 @@
         if (raffleBusy) return;
         var g = goodsById(state.detailGoods) || GOODS[0];
         var xId = normalizeXId(xidInput.value);
-        if (!xId) { xidError('X 아이디를 입력해 주세요.'); return; }
-        if (!isValidXId(xId)) { xidError('X 아이디는 영문·숫자·밑줄(_) 15자 이내로 입력해 주세요.'); return; }
+        if (!isValidXId(xId)) { xidError('X 아이디를 입력해 주세요.'); return; }
 
         if (isTestMode) {
           /* ?test=1 테스트 모드: 이 기기 localStorage에만 저장 (구글 시트 요청 0건) */
