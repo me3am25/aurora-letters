@@ -828,7 +828,10 @@
   #merchEnterBtn { font-size: calc(var(--w) * 0.0875); width: fit-content; max-width: 100%; margin: 0 auto; align-self: center; }
   /* =========================================================
      밝은 베이지 손글씨 버튼 · 캡션 (고화질 투명 누끼 RGBA PNG · btns/*.png)
-     아담한 0.77배 비율 — 승인 시안과 같은 크기, 어두운 배경 위 가독성용 drop-shadow
+     크기 = 구버전 베이지 button.die 패치와 같은 '전체 면적' (390px 기준 실측, 가로×세로 일치)
+     · 1줄 버튼: 구버전 폭의 약 1.2배 · 높이 약 0.8배 (새 손글씨가 더 넓적해서)
+     · 2줄 버튼/캡션: 구버전 폭의 약 0.7배 · 높이 약 1.3~1.5배
+     · 글자 높이는 구버전의 70~80% 수준으로 유지, 어두운 배경 위 가독성용 drop-shadow
      ========================================================= */
   .tile-btn, .tile-btn.btn, .tile-btn.pill {
     background: none; border: 0; box-shadow: none; outline: 0;
@@ -845,16 +848,16 @@
   }
   .tile-btn:hover, .tile-btn:active { transform: scale(0.96); filter: brightness(1.05); }
   .tile-btn:focus-visible { outline: 2px solid #f4efe2; outline-offset: 4px; border-radius: 16px; }
-  #startBtn.tile-btn { width: min(235px, 60vw); }
+  #startBtn.tile-btn { width: min(150px, 38.5vw); }   /* old die 126.4×43.2 → 150×36.4 */
   .title-bottom .tile-btn { padding: 0; }
-  #toDrawBtn.tile-btn { width: min(211px, 54vw); margin: 4px auto 0; padding: 0; }
-  #launchBtn.tile-btn { width: min(217px, 56vw); flex: 0 0 auto; padding: 0; }
-  #merchEnterBtn.tile-btn { width: min(222px, 57vw); margin: 0 auto; align-self: center; padding: 0; }
-  #detailBtn.tile-btn { width: min(147px, 38vw); padding: 0; }
-  #merchApplyBtn.tile-btn { width: min(199px, 51vw); padding: 0; }
-  #merchDoneHomeBtn.tile-btn { width: min(187px, 48vw); padding: 0; }
-  #againBtn.tile-btn { width: min(103px, 26.5vw); padding: 0; }
-  #homeBtn.tile-btn { width: min(79px, 20.5vw); padding: 0; }
+  #toDrawBtn.tile-btn { width: min(136px, 34.9vw); margin: 4px auto 0; padding: 0; }   /* old die 104.4×40.7 → 136×31.3 */
+  #launchBtn.tile-btn { width: min(142px, 36.4vw); flex: 0 0 auto; padding: 0; }   /* old die 185.8×39.4 → 142×51.3 */
+  #merchEnterBtn.tile-btn { width: min(213px, 54.6vw); margin: 0 auto; align-self: center; padding: 0; }   /* old die 178.2×60.6 → 213×50.7 */
+  #detailBtn.tile-btn { width: min(111px, 28.5vw); padding: 0; }   /* old die 167.3×45.7 → 111×68.8 */
+  #merchApplyBtn.tile-btn { width: min(169px, 43.3vw); padding: 0; }   /* old die 138.4×56.7 → 169×46.5 */
+  #merchDoneHomeBtn.tile-btn { width: min(140px, 35.9vw); padding: 0; }   /* old die 186.1×50.6 → 140×67.7 */
+  #againBtn.tile-btn { width: min(74px, 19vw); padding: 0; }   /* old die 59.6×27.3 → 74×22.2 */
+  #homeBtn.tile-btn { width: min(52px, 13.3vw); padding: 0; }   /* old die 40.6×27.3 → 52×21.7 */
   .sky-actions .tile-btn { margin: 0; }
 
   /* ---- 지성이의 오로라를 구경해보세요 (#skyLinkBtn) · 하늘 완료 안내 (#merchEnterCap)
@@ -868,10 +871,10 @@
     text-decoration: none; text-shadow: none;
     transition: transform 0.15s ease, filter 0.2s ease;
   }
-  #skyLinkBtn.cap-img { width: min(152px, 39vw); }
+  #skyLinkBtn.cap-img { width: min(101px, 25.9vw); }   /* old die 136.1×29.6 → 101×39.8 */
   #skyLinkBtn.cap-img:hover, #skyLinkBtn.cap-img:active { transform: scale(0.96); filter: brightness(1.05); }
   #skyLinkBtn.cap-img:focus-visible { outline: 2px solid #f4efe2; outline-offset: 4px; border-radius: 16px; }
-  #merchEnterCap.cap-img { width: min(172px, 44vw); }
+  #merchEnterCap.cap-img { width: min(137px, 35.1vw); }   /* old die 197.5×33.2 → 137×48.0 */
 
   /* =========================================================
      짧은 화면 대응 (폰 브라우저 주소창까지 포함: 360×640 · 375×667 · 412×691 등)
