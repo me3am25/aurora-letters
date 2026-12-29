@@ -2604,8 +2604,8 @@
             if (mine && !local.some(function (e) { return e.id === mine.id; })) {
               local.unshift({ id: mine.id, from: mine.from, drawing: mine.drawing, createdAt: mine.createdAt, mine: true, isLatestMine: true, isNew: true });
             }
-            var samples = getSamples();
-            var all = local.concat(samples);
+            /* 테스트 모드 하늘은 기본 샘플 그림 없이, 이 기기에 저장된 내 그림만 보여 줘요 */
+            var all = local;
             all.sort(function (a, b) { return (b.isLatestMine ? 1 : 0) - (a.isLatestMine ? 1 : 0); });
             return all;
           });
@@ -3272,6 +3272,21 @@
          ========================================================= */
       var COMPLETED_KEY = 'aurora-merch-completed-v1';
       var RAFFLE_KEY = 'aurora-merch-raffle-v1';
+
+      /* ?test=1&clear=1 로 들어오면 이 기기에 남은 테스트 기록(그림·완료·응모)을 비우고
+         주소에서 clear=1만 빼서, 새로 그린 뒤 새로고침해도 다시 지워지지 않게 해요 */
+      if (IS_TEST_MODE && /(?:^|[?&])clear=1(?:&|$)/.test(location.search || '')) {
+        try {
+          localStorage.removeItem(LOCAL_KEY);
+          localStorage.removeItem(COMPLETED_KEY);
+          localStorage.removeItem(RAFFLE_KEY);
+        } catch (ignore) {}
+        try {
+          var _cleanQs = (location.search || '').replace(/^\?/, '').split('&').filter(function (kv) { return kv && kv !== 'clear=1'; });
+          history.replaceState(null, '', location.pathname + (_cleanQs.length ? '?' + _cleanQs.join('&') : '') + (location.hash || ''));
+        } catch (ignore) {}
+      }
+
       var GOODS = [
         { id: 'bag', name: '투웨이 짐색' },
         { id: 'uchiwa', name: '반사 우치와' },
