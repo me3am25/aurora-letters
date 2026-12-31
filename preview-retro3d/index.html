@@ -1303,23 +1303,31 @@
   #titleHamster img {
     display: block; width: 100%; height: 100%;
     image-rendering: pixelated; image-rendering: crisp-edges;
+    user-select: none; -webkit-user-drag: none;
+  }
+  #titleHamsterImg {
     transform-origin: 50% 100%;
     animation: r3HamBreath 3.2s ease-in-out infinite;
     will-change: transform;
-    user-select: none; -webkit-user-drag: none;
+  }
+  /* v8: 앉은 몸통 아래 풀잎 레이어 — 숨쉬기와 무관하게 제자리 고정 */
+  #titleHamsterGrass {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    pointer-events: none; animation: none !important;
   }
   @keyframes r3HamBreath {
     0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(1.018); }
+    50% { transform: scaleY(1.015); }
   }
   @media (prefers-reduced-motion: reduce) {
-    #titleHamster img { animation: none; }
+    #titleHamsterImg { animation: none; }
   }
   #titleHamsterShadow {
     position: absolute; left: 0; top: 0; z-index: 1;
-    width: 66px; height: 15px; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(8, 24, 20, 0.62) 0%, rgba(8, 24, 20, 0.44) 45%, rgba(8, 24, 20, 0) 74%);
-    border-radius: 50%; will-change: transform, opacity;
+    width: 300px; height: 282px; pointer-events: none;
+    background: url("title-hamster-shadow.png?v=20261231r8") center / 100% 100% no-repeat;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    will-change: transform, opacity;
   }
 
   /* =========================================================
@@ -1470,6 +1478,101 @@
 
   /* 하늘 화면: 떠 있는 참이 올라간 언덕·햄스터 위쪽 빈 하늘에만 놓이도록 */
   #skyLayer { bottom: 30.5%; }
+
+  /* =========================================================
+     preview-retro3d v8 · 전체 글씨 키움(실제 링크 가독성에 맞춤) + 하단 버튼 간격·아담화
+     + 굿즈 화면 별하늘(sky-bg.png) 배경 + To./From. 반투명 예시 복원
+     ========================================================= */
+
+  /* ---------- 전체 폰트 크기: Unifont가 작아 보여 15~22% 키움 (font-weight 400 유지) ---------- */
+  #startBtn { font-size: calc(var(--w) * 0.0615); }
+  #toDrawBtn, #letterScene #toDrawBtn { font-size: calc(var(--w) * 0.064); }
+  #launchBtn { font-size: calc(var(--w) * 0.045); }
+  #merchEnterBtn { font-size: calc(var(--w) * 0.055); }
+  #detailBtn { font-size: calc(var(--w) * 0.050); }
+  #merchApplyBtn { font-size: calc(var(--w) * 0.062); }
+  #merchDoneHomeBtn { font-size: calc(var(--w) * 0.053); }
+  #merchEnterCap { font-size: calc(var(--w) * 0.0345); }
+  #skyLinkBtn { font-size: calc(var(--w) * 0.0425); }
+  .sky-sub { font-size: calc(var(--w) * 0.039); }
+
+  /* 편지 쓰기 — To./From. 예시 + 본문 글씨를 링크와 비슷하게 */
+  #letterScene .card {
+    width: 79%; margin: 0 2.2% 0 auto;
+    padding: calc(var(--w) * 0.030) calc(var(--w) * 0.014) calc(var(--w) * 0.018);
+  }
+  #letterScene .field.row { gap: calc(var(--w) * 0.024); }
+  #letterScene .field .tag { font-size: calc(var(--w) * 0.043); }
+  #letterScene .field.row input {
+    font-size: calc(var(--w) * 0.050); height: calc(var(--w) * 0.068);
+    padding: 0 2px calc(var(--w) * 0.009);
+  }
+  #letterScene .field.row input::placeholder { color: #a99a85; opacity: 0.92; }
+  #letterScene .field.msg { margin-bottom: calc(var(--w) * 0.036); }
+  #letterScene .field textarea {
+    height: calc(var(--w) * 0.385); font-size: calc(var(--w) * 0.052); line-height: 1.55;
+    padding: calc(var(--w) * 0.026) calc(var(--w) * 0.018);
+  }
+  #letterScene .field textarea:placeholder-shown { padding-top: calc(var(--w) * 0.100); }
+  #letterScene .field .count { font-size: calc(var(--w) * 0.030); }
+  #letterScene .note { margin-top: calc(var(--w) * 0.024); font-size: calc(var(--w) * 0.0285); line-height: 1.25; }
+  #letterScene #toDrawBtn { margin-top: calc(var(--w) * 0.018); padding: 0.32em 1.0em 0.38em; }
+  #letterScene .back-link { font-size: calc(var(--w) * 0.041); padding: 2px 14px; }
+
+  /* 그림 그리기 */
+  .tool-btn { font-size: calc(var(--w) * 0.030); padding: 0 4px; }
+  .nick-tag { font-size: calc(var(--w) * 0.044); }
+  .nick-row input { font-size: calc(var(--w) * 0.048); }
+  .draw-hint { font-size: calc(var(--w) * 0.0355); }
+
+  /* 굿즈 · 상세 · 완료 */
+  .merch-sub { font-size: calc(var(--w) * 0.0362); line-height: 1.3; }
+  .goods-name { font-size: calc(var(--w) * 0.047); }
+  .goods-badge { font-size: calc(var(--w) * 0.031); }
+  .merch-util-link { font-size: calc(var(--w) * 0.039); }
+  .detail-title { font-size: calc(var(--w) * 0.0806); }
+  .merch-back-pill { font-size: calc(var(--w) * 0.036); }
+  .viewer-tab { font-size: calc(var(--w) * 0.0315); min-width: calc(var(--w) * 0.206); padding: 0; }
+  .viewer-toggle { font-size: calc(var(--w) * 0.036); }
+  .viewer-thumb-label { font-size: calc(var(--w) * 0.0295); }
+  .xid-label .lbl-gold { font-size: calc(var(--w) * 0.048); }
+  .xid-label .lbl-mint { font-size: calc(var(--w) * 0.041); }
+  .xid-at { font-size: calc(var(--w) * 0.066); }
+  .xid-field input { font-size: calc(var(--w) * 0.056); }
+  .xid-hint { font-size: calc(var(--w) * 0.030); }
+  .xid-err { font-size: calc(var(--w) * 0.036); }
+  .merch-footnote { font-size: calc(var(--w) * 0.0355); }
+  .done-wrap { padding-left: calc(var(--w) * 0.050); padding-right: calc(var(--w) * 0.050); }
+  .done-card { padding-left: calc(var(--w) * 0.022); padding-right: calc(var(--w) * 0.022); }
+  .done-title { font-size: calc(var(--w) * 0.0725); white-space: nowrap; }
+  .done-row .k, .done-row .sep { font-size: calc(var(--w) * 0.040); }
+  .done-row .v { font-size: calc(var(--w) * 0.046); }
+  .done-note1 { font-size: calc(var(--w) * 0.040); }
+  .done-note2 { font-size: calc(var(--w) * 0.034); }
+  #toast { font-size: calc(var(--w) * 0.042); }
+  .test-hint { font-size: calc(var(--w) * 0.030); }
+  .test-reset-link { font-size: calc(var(--w) * 0.034); }
+
+  /* ---------- 하늘 화면 하단 버튼: 더 아담하게 + 10~12px 간격 ---------- */
+  .sky-actions { bottom: calc(3.0% + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+  .merch-enter {
+    bottom: calc(3.0% + env(safe-area-inset-bottom, 0px) + calc(var(--w) * 0.118));
+    gap: 10px;
+  }
+  #merchEnterCap { min-height: 0; padding: 0.26em 0.68em 0.32em; }
+  #merchEnterBtn { min-height: 0; padding: 0.24em 0.90em 0.30em; }
+  #againBtn, #homeBtn {
+    font-size: calc(var(--w) * 0.034); min-height: 32px;
+    padding: 0.22em 0.72em 0.26em;
+  }
+
+  /* ---------- 굿즈 화면 배경: 별하늘 sky-bg.png + 은은한 가독성 스크림 ---------- */
+  .merch-scene .bg { filter: saturate(1.02) brightness(0.90); }
+  .merch-scene .merch-scrim {
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(4, 10, 26, 0.08) 0%, rgba(4, 10, 26, 0.40) 100%),
+      linear-gradient(to bottom, rgba(4, 10, 26, 0.38) 0%, rgba(4, 10, 26, 0.14) 16%, rgba(4, 10, 26, 0.12) 82%, rgba(4, 10, 26, 0.42) 100%);
+  }
   </style>
 </head>
 <body>
@@ -1482,7 +1585,7 @@
       <div class="scrim-bottom"></div>
       <canvas id="titleStars" class="title-stars" aria-hidden="true"></canvas>
       <div id="titleHamsterShadow" aria-hidden="true"></div>
-      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster.png?v=20261231r6" alt="" draggable="false" /></div>
+      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster.png?v=20261231r8" alt="" draggable="false" /><img id="titleHamsterGrass" src="title-hamster-grass.png?v=20261231r8" alt="" draggable="false" /></div>
       <div class="title-top">
         <p class="brand" id="brandText" hidden></p>
         <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="639" height="312" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/title-handwriting.png?v=20261231r4" alt="지성이의 우주를 꾸며주세요 !" /></h1>
@@ -1504,7 +1607,7 @@
         <div class="card">
           <label class="field row">
             <span class="tag">To.</span>
-            <input type="text" id="toInput" maxlength="20" autocomplete="off" placeholder="" aria-label="받는 사람" />
+            <input type="text" id="toInput" maxlength="20" autocomplete="off" placeholder="Ex) 지성이" aria-label="받는 사람" />
           </label>
 
           <label class="field msg">
@@ -1515,7 +1618,7 @@
 
           <label class="field row">
             <span class="tag">From.</span>
-            <input type="text" id="fromInput" maxlength="20" autocomplete="off" placeholder="" aria-label="보내는 사람" />
+            <input type="text" id="fromInput" maxlength="20" autocomplete="off" placeholder="Ex) 지프" aria-label="보내는 사람" />
           </label>
 
           <p class="note">적어주신 마음은 추후 지성이에게 전달됩니다.</p>
@@ -1567,7 +1670,7 @@
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r7" alt="" draggable="false" />
+        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
         <canvas id="meteorFx" class="meteor-fx" aria-hidden="true"></canvas>
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
@@ -1583,7 +1686,7 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r7" alt="" draggable="false" />
+        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
         <canvas id="skyAurora" class="sky-aurora" aria-hidden="true"></canvas>
       </div>
       <div class="sky-scrim-top"></div>
@@ -1606,7 +1709,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 굿즈 선택 (테스트 미리보기) ============ -->
     <section id="merchScene" class="scene merch-scene" aria-label="쮜똥별 받으러 가기">
-      <img class="bg" src="letter-bg.png?v=20261231r6" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:13%;top:5.2%;--s:calc(var(--w)*0.014);--c:var(--gold);"></span>
       <span class="spark" style="left:85.5%;top:4.6%;--s:calc(var(--w)*0.016);--c:var(--gold);"></span>
@@ -1615,7 +1718,7 @@
       <div class="merch-scroll">
         <div class="merch-wrap">
           <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img width="576" height="174" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-merch.png?v=20261231r4" alt="쮜똥별 받으러 가기" /></h2>
-          <p class="merch-sub">원하는 굿즈 1개를 골라 추첨에 응모해 주세요 · 1인 1응모</p>
+          <p class="merch-sub">원하는 굿즈 1개를 골라 추첨에 응모해 주세요 <span style="white-space:nowrap">· 1인 1응모</span></p>
           <div class="goods-grid" id="goodsGrid" role="listbox" aria-label="굿즈 선택">
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="bag">
               <span class="goods-thumb">
@@ -1660,7 +1763,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 360° 상세 + 응모 폼 ============ -->
     <section id="merchDetailScene" class="scene merch-scene" aria-label="굿즈 자세히 보기">
-      <img class="bg" src="letter-bg.png?v=20261231r6" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:88.9%;top:3.4%;--s:calc(var(--w)*0.011);--c:var(--gold);"></span>
       <span class="spark" style="left:93.3%;top:5.9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
@@ -1714,7 +1817,7 @@
             <p class="xid-err" id="xidErr" role="alert" hidden></p>
             <p class="xid-hint">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.6" fill="currentColor"/><circle cx="12" cy="15.2" r="1.7" fill="#081a1e"/></svg>
-              <span>당첨 안내에만 사용되며, 비공개로 안전하게 저장돼요.</span>
+              <span>당첨 안내에만 사용되며,<br>비공개로 안전하게 저장돼요.</span>
             </p>
           </div>
 
@@ -1728,7 +1831,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 응모 완료 ============ -->
     <section id="merchDoneScene" class="scene merch-scene" aria-label="응모 완료">
-      <img class="bg" src="letter-bg.png?v=20261231r6" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:17%;top:20.5%;--s:calc(var(--w)*0.018);--c:var(--gold);"></span>
       <span class="spark" style="left:84%;top:19.2%;--s:calc(var(--w)*0.021);--c:var(--gold);"></span>
@@ -1945,8 +2048,8 @@
       /* #skyLinkBtn 은 button.die 누끼 패치라 aria-label 이 곧 글자(패치)의 라벨이에요 */
       skyLinkBtn.setAttribute('aria-label', SITE_CONFIG.skyLinkLabel || '지성이의 오로라를 구경해보세요!');
       toInput.value = '';
-      toInput.placeholder = '';
-      fromInput.placeholder = '';
+      toInput.placeholder = 'Ex) 지성이';
+      fromInput.placeholder = 'Ex) 지프';
       msgInput.placeholder = '별똥별을 담은 마음을\n보내 생일 축하를 해주세요!';
 
       /* ---------- 상태 ---------- */
@@ -4923,10 +5026,10 @@
         var hamShadow = document.getElementById('titleHamsterShadow');
         var HAM = {
           ok: !!(hamWrap && hamImg && hamShadow), started: false,
-          nw: 162, nh: 246, w: 0, h: 0, s: 1, offX: 0, offY: 0,
-          /* v7: 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 제자리 고정 */
-          x: 450, baseFeetIx: 1021,
-          shW: 60, shH: 14
+          nw: 300, nh: 282, w: 0, h: 0, s: 1, offX: 0, offY: 0,
+          /* v8: 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 폭 앉아 고정 */
+          x: 450, baseFeetIx: 1024,
+          shW: 300, shH: 282
         };
         /* 올라간 언덕 능선(720×1280 이미지 좌표) — 발은 능선보다 살짝 아래, 늘 버튼 위 */
         var HAM_CREST = [[0, 913], [80, 913], [160, 922], [240, 940], [320, 961], [400, 961], [480, 952], [560, 943], [640, 937], [720, 928]];
@@ -4944,14 +5047,15 @@
         }
         function hamFeetY(ix) { return HAM.baseFeetIx + (hamCrestAt(ix) - 913) * 0.22; }
 
-        /* v7: 위치는 고정 — 움직임은 CSS r3HamBreath(scaleY 1↔1.018, 3.2s)만 */
+        /* v8: 위치는 고정 — 앉은 엉덩이 바닥 기준 CSS r3HamBreath(scaleY 1↔1.015, 3.2s)만 */
         function applyHamster() {
           if (!HAM.ok || !HAM.started) return;
           var s = HAM.s, offX = HAM.offX, offY = HAM.offY;
           var cssX = HAM.x * s - offX;
           var cssY = hamFeetY(HAM.x) * s - offY;
           hamWrap.style.transform = 'translate3d(' + (cssX - HAM.w / 2).toFixed(2) + 'px,' + (cssY - HAM.h).toFixed(2) + 'px,0)';
-          hamShadow.style.transform = 'translate3d(' + (cssX - HAM.shW / 2).toFixed(2) + 'px,' + (cssY - HAM.shH * 0.5 + 1.5).toFixed(2) + 'px,0)';
+          /* 그림자 레이어는 햄스터 캔버스와 같은 크기·같은 원점(접지선)에 정확히 겹쳐요 */
+          hamShadow.style.transform = 'translate3d(' + (cssX - HAM.shW / 2).toFixed(2) + 'px,' + (cssY - HAM.shH).toFixed(2) + 'px,0)';
           hamShadow.style.opacity = '1';
         }
 
@@ -4965,7 +5069,7 @@
           HAM.w = HAM.nw * s; HAM.h = HAM.nh * s;
           hamWrap.style.width = HAM.w.toFixed(2) + 'px';
           hamWrap.style.height = HAM.h.toFixed(2) + 'px';
-          HAM.shW = HAM.w * 0.74; HAM.shH = Math.max(8, HAM.w * 0.17);
+          HAM.shW = HAM.w; HAM.shH = HAM.h;
           hamShadow.style.width = HAM.shW.toFixed(2) + 'px';
           hamShadow.style.height = HAM.shH.toFixed(2) + 'px';
           applyHamster();
