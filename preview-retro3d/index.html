@@ -1129,6 +1129,84 @@
   .merch-footnote { color: #fff3d6; opacity: 0.78; }
   .merch-util-link, .test-reset-link { color: #fff3d6; }
   .merch-scene .bg { filter: saturate(0.92) brightness(0.82); }
+
+  /* =========================================================
+     preview-retro3d v4 · 아담 빈손 햄스터 · 도트 별똥별 · 움직이는 오로라 · 창문 편지함
+     ========================================================= */
+
+  /* ---------- 첫 화면: 떨어지는 도트 별똥별 캔버스 ---------- */
+  .title-stars {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+
+  /* ---------- 4단계: 도트게임 3D 픽셀 별똥별 캔버스 ---------- */
+  .meteor-fx {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 3; pointer-events: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .r3-meteor { display: none !important; }
+
+  /* ---------- 5단계: 천천히 물결치는 오로라 캔버스 ---------- */
+  .sky-aurora {
+    position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 45%;
+    z-index: 2; pointer-events: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    mix-blend-mode: screen;
+  }
+
+  /* ---------- 2단계: 창문·램프·머그·봉투가 그대로 보이는 편지 쓰기 ---------- */
+  #letterScene .scrim {
+    background: radial-gradient(ellipse at 50% 30%, rgba(10, 14, 30, 0.0) 34%, rgba(10, 14, 30, 0.22) 100%);
+  }
+  #letterScene .letter-head {
+    position: absolute; left: 0; right: 0; top: calc(0.7% + env(safe-area-inset-top, 0px));
+    margin: 0; text-align: center; z-index: 3; pointer-events: none;
+  }
+  #letterScene .letter-head h2 { margin: 0; line-height: 0; }
+  #letterScene .letter-head h2::before { width: 140%; height: 205%; }
+  #letterScene .letter-head img.head-cal {
+    display: block; margin: 0 auto; width: min(60%, 236px); max-width: 100%; height: auto;
+    filter: drop-shadow(0 3px 6px rgba(8, 10, 26, 0.55)) drop-shadow(0 0 10px rgba(255, 240, 200, 0.16));
+  }
+  #letterScene .letter-wrap {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding: calc(1.0% + env(safe-area-inset-top, 0px)) 0 calc(1.3% + env(safe-area-inset-bottom, 0px));
+    overflow: hidden; z-index: 2;
+  }
+  #letterScene .card {
+    width: min(79%, 332px); margin: 0 calc(var(--w) * 0.006) 0 auto;
+    padding: calc(var(--w) * 0.028) calc(var(--w) * 0.040) calc(var(--w) * 0.020);
+    background: linear-gradient(180deg, #fffdf6 0%, #fbf3e2 100%);
+    border: 2px solid #6a5642; border-radius: 14px;
+    box-shadow: 0 4px 0 #c9b48f, 0 5px 0 #6a5642, 0 12px 22px rgba(8, 10, 24, 0.45),
+                inset 0 3px 0 rgba(255, 255, 255, 0.85);
+  }
+  #letterScene .field { margin-bottom: calc(var(--w) * 0.022); }
+  #letterScene .field.row { gap: calc(var(--w) * 0.018); }
+  #letterScene .field .tag { width: 2.5em; font-size: calc(var(--w) * 0.044); text-shadow: none; color: #2f7f78; }
+  #letterScene .field input, #letterScene .field textarea {
+    font-size: calc(var(--w) * 0.044); padding: calc(var(--w) * 0.018) calc(var(--w) * 0.026);
+    border: 1.5px solid #d9c8a8; border-radius: 9px; line-height: 1.4;
+  }
+  #letterScene .field.msg { position: relative; margin-bottom: calc(var(--w) * 0.018); }
+  #letterScene .field.msg > .tag { display: none !important; }
+  #letterScene .field textarea { min-height: calc(var(--w) * 0.335); font-size: calc(var(--w) * 0.046); line-height: 1.42; }
+  #letterScene .field .count { margin-top: 2px; font-size: calc(var(--w) * 0.030); }
+  #letterScene .note { margin: 0; font-size: calc(var(--w) * 0.030); line-height: 1.35; color: #7a6750; }
+  #letterScene #toDrawBtn {
+    margin: calc(var(--w) * 0.024) auto 0; font-size: calc(var(--w) * 0.050);
+    padding: 0.46em 1.30em 0.52em;
+  }
+  #letterScene .back-link {
+    display: block; margin: calc(var(--w) * 0.008) auto 0;
+    background: none; border: none; min-height: 34px; padding: 4px 14px;
+    font-size: calc(var(--w) * 0.036); color: #fff6e2;
+    text-shadow: 0 1px 3px rgba(30, 18, 8, 0.95), 0 0 10px rgba(30, 18, 8, 0.75);
+  }
   </style>
 </head>
 <body>
@@ -1136,12 +1214,13 @@
 
     <!-- ============ 1단계 · 첫 화면 ============ -->
     <section id="titleScene" class="scene active" aria-label="첫 화면">
-      <img class="bg" src="title-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="title-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="scrim-top"></div>
       <div class="scrim-bottom"></div>
+      <canvas id="titleStars" class="title-stars" aria-hidden="true"></canvas>
       <div class="title-top">
         <p class="brand" id="brandText" hidden></p>
-        <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="639" height="312" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/title-handwriting.png?v=20261231r3" alt="지성이의 우주를 꾸며주세요 !" /></h1>
+        <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="639" height="312" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/title-handwriting.png?v=20261231r4" alt="지성이의 우주를 꾸며주세요 !" /></h1>
       </div>
       <div class="title-bottom">
         <button type="button" id="startBtn" class="btn btn-primary" aria-label="별똥별 보내러 가기">별똥별 보내러 가기</button>
@@ -1151,14 +1230,13 @@
 
     <!-- ============ 2단계 · 편지 쓰기 ============ -->
     <section id="letterScene" class="scene" aria-label="편지 쓰기">
-      <img class="bg" src="letter-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="scrim"></div>
+      <div class="letter-head">
+        <h2 aria-label="편지 쓰기"><img class="head-cal" width="501" height="210" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-letter.png?v=20261231r4" alt="편지 쓰기" /></h2>
+      </div>
       <div class="letter-wrap">
         <div class="card">
-          <div class="letter-head">
-            <h2 aria-label="편지 쓰기"><img class="head-cal" width="501" height="210" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-letter.png?v=20261231r3" alt="편지 쓰기" /></h2>
-          </div>
-
           <label class="field row">
             <span class="tag">To.</span>
             <input type="text" id="toInput" maxlength="20" autocomplete="off" placeholder="Ex) 지성이" />
@@ -1176,21 +1254,21 @@
           </label>
 
           <p class="note">적어주신 마음은 추후 지성이에게 전달됩니다.</p>
-
-          <button type="button" id="toDrawBtn" class="btn btn-primary" aria-label="그림 그리러 가기">그림 그리러 가기</button>
-          <button type="button" id="letterBack" class="back-link">← 처음으로</button>
         </div>
+
+        <button type="button" id="toDrawBtn" class="btn btn-primary" aria-label="그림 그리러 가기">그림 그리러 가기</button>
+        <button type="button" id="letterBack" class="back-link">← 처음으로</button>
       </div>
     </section>
 
     <!-- ============ 3단계 · 작은 그림 그리기 ============ -->
     <section id="drawScene" class="scene" aria-label="그림 그리기">
-      <img class="bg" src="letter-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="scrim"></div>
       <div class="draw-wrap">
         <header class="draw-head">
           <button type="button" id="drawBack" class="icon-btn" aria-label="편지로 돌아가기">←</button>
-          <h2 aria-label="쮜똥별 그리기"><img class="head-cal" width="546" height="192" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-draw.png?v=20261231r3" alt="쮜똥별 그리기" /></h2>
+          <h2 aria-label="쮜똥별 그리기"><img class="head-cal" width="546" height="192" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-draw.png?v=20261231r4" alt="쮜똥별 그리기" /></h2>
           <span class="spacer"></span>
         </header>
 
@@ -1224,8 +1302,8 @@
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r3" alt="" draggable="false" />
-        <span class="r3-meteor" aria-hidden="true"></span>
+        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r4" alt="" draggable="false" />
+        <canvas id="meteorFx" class="meteor-fx" aria-hidden="true"></canvas>
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
       <div id="meteorError" class="meteor-error" hidden>
@@ -1240,11 +1318,12 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r3" alt="" draggable="false" />
+        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r4" alt="" draggable="false" />
+        <canvas id="skyAurora" class="sky-aurora" aria-hidden="true"></canvas>
       </div>
       <div class="sky-scrim-top"></div>
       <header class="sky-head">
-        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="615" height="246" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-sky.png?v=20261231r3" alt="지성이의 우주" /></p>
+        <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="615" height="246" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-sky.png?v=20261231r4" alt="지성이의 우주" /></p>
         <p class="sky-sub">그림을 콕 눌러 보세요</p>
       </header>
       <div id="skyLayer"></div>
@@ -1262,7 +1341,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 굿즈 선택 (테스트 미리보기) ============ -->
     <section id="merchScene" class="scene merch-scene" aria-label="쮜똥별 받으러 가기">
-      <img class="bg" src="letter-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:13%;top:5.2%;--s:calc(var(--w)*0.014);--c:var(--gold);"></span>
       <span class="spark" style="left:85.5%;top:4.6%;--s:calc(var(--w)*0.016);--c:var(--gold);"></span>
@@ -1270,7 +1349,7 @@
       <span class="spark" style="left:9%;top:9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
       <div class="merch-scroll">
         <div class="merch-wrap">
-          <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img width="576" height="174" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-merch.png?v=20261231r3" alt="쮜똥별 받으러 가기" /></h2>
+          <h2 class="merch-title" aria-label="쮜똥별 받으러 가기"><img width="576" height="174" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-merch.png?v=20261231r4" alt="쮜똥별 받으러 가기" /></h2>
           <p class="merch-sub">원하는 굿즈 1개를 골라 추첨에 응모해 주세요 · 1인 1응모</p>
           <div class="goods-grid" id="goodsGrid" role="listbox" aria-label="굿즈 선택">
             <button type="button" class="goods-card" role="option" aria-selected="false" data-goods="bag">
@@ -1316,7 +1395,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 360° 상세 + 응모 폼 ============ -->
     <section id="merchDetailScene" class="scene merch-scene" aria-label="굿즈 자세히 보기">
-      <img class="bg" src="letter-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:88.9%;top:3.4%;--s:calc(var(--w)*0.011);--c:var(--gold);"></span>
       <span class="spark" style="left:93.3%;top:5.9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
@@ -1384,7 +1463,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 응모 완료 ============ -->
     <section id="merchDoneScene" class="scene merch-scene" aria-label="응모 완료">
-      <img class="bg" src="letter-bg.png?v=20261231r3" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r4" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:17%;top:20.5%;--s:calc(var(--w)*0.018);--c:var(--gold);"></span>
       <span class="spark" style="left:84%;top:19.2%;--s:calc(var(--w)*0.021);--c:var(--gold);"></span>
@@ -4090,6 +4169,425 @@
       if (testResetBox && !IS_TEST_MODE) testResetBox.hidden = true;
       updateGoodsSelection();
       updateVideoToggleUI();
+
+      /* =========================================================
+         preview-retro3d v4 · 레트로 픽셀 FX 레이어 (3px 픽셀 그리드)
+         1) titleStars : 첫 화면 밤하늘을 가로지르는 도트 별똥별 + 반짝임
+         2) meteorFx   : 4단계 도트게임 3D 픽셀 별똥별 (각진 금빛 별머리 + 픽셀 먼지 리본 꼬리)
+         3) skyAurora  : 5단계 하늘 위를 천천히 물결치는 오로라 커튼
+         · 모두 저해상도 캔버스를 CSS(image-rendering:pixelated)로 확대 → 또렷한 레트로 픽셀
+         · 보이는 씬만 갱신 (rAF 1개 공유) → 모바일에서도 부드러움
+         ========================================================= */
+      (function initRetroFx() {
+        var LOW_W = 240, LOW_H = 427;
+        var fSeed = 0x1a2b3c4d;
+        function frnd() { fSeed = (Math.imul(fSeed, 1664525) + 1013904223) >>> 0; return fSeed / 4294967296; }
+
+        function makeCtx(id, w, h) {
+          var el = document.getElementById(id);
+          if (!el || !el.getContext) return null;
+          el.width = w; el.height = h;
+          var x = el.getContext('2d');
+          if (!x) return null;
+          x.imageSmoothingEnabled = false;
+          return { el: el, ctx: x, w: w, h: h };
+        }
+
+        /* ================= 1) 첫 화면: 떨어지는 도트 별똥별 ================= */
+        var titleFx = makeCtx('titleStars', LOW_W, LOW_H);
+        var tShots = [], tTwinkles = [], tNext = 0.45, tTime = 0;
+
+        if (titleFx) {
+          for (var ti = 0; ti < 22; ti++) {
+            tTwinkles.push({
+              x: Math.floor(frnd() * LOW_W),
+              y: Math.floor(frnd() * LOW_H * 0.56),
+              ph: frnd() * 6.283, sp: 0.9 + frnd() * 1.8,
+              big: frnd() < 0.3, warm: frnd() < 0.55
+            });
+          }
+        }
+
+        function spawnTitleShot() {
+          var ang = (25 + frnd() * 9) * Math.PI / 180;     /* 오른쪽 위 → 왼쪽 아래 */
+          var sp = 96 + frnd() * 78;                        /* low-res px/s */
+          tShots.push({
+            x: LOW_W * (0.50 + frnd() * 0.58),
+            y: LOW_H * (-0.03 + frnd() * 0.46),
+            vx: -Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+            age: 0, life: 1.30 + frnd() * 0.75,
+            len: 14 + Math.floor(frnd() * 12),
+            seed: frnd() * 100
+          });
+        }
+
+        function updateTitleFx(dt) {
+          tTime += dt;
+          tNext -= dt;
+          if (tNext <= 0) {
+            if (tShots.length < 5) spawnTitleShot();
+            tNext = 0.42 + frnd() * 0.85;
+          }
+          for (var i = tShots.length - 1; i >= 0; i--) {
+            var s = tShots[i];
+            s.age += dt; s.x += s.vx * dt; s.y += s.vy * dt;
+            if (s.age > s.life || s.x < -24 || s.y > LOW_H * 0.78) tShots.splice(i, 1);
+          }
+        }
+
+        function drawTitleFx() {
+          var c = titleFx.ctx;
+          c.clearRect(0, 0, LOW_W, LOW_H);
+          var i, a;
+          /* 작게 반짝이는 밤하늘 별들 */
+          for (i = 0; i < tTwinkles.length; i++) {
+            var tw = tTwinkles[i];
+            a = Math.pow(0.5 + 0.5 * Math.sin(tTime * tw.sp + tw.ph), 4);
+            if (a < 0.05) continue;
+            c.fillStyle = (tw.warm ? 'rgba(255,238,178,' : 'rgba(226,240,255,') + (a * 0.85).toFixed(3) + ')';
+            c.fillRect(tw.x, tw.y, 1, 1);
+            if (tw.big && a > 0.4) {
+              var r = Math.min(1, (a - 0.4) * 1.6) * 0.7;
+              c.fillStyle = 'rgba(255,236,170,' + r.toFixed(3) + ')';
+              c.fillRect(tw.x - 1, tw.y, 1, 1); c.fillRect(tw.x + 1, tw.y, 1, 1);
+              c.fillRect(tw.x, tw.y - 1, 1, 1); c.fillRect(tw.x, tw.y + 1, 1, 1);
+            }
+          }
+          /* 흐르는 별똥별 */
+          for (i = 0; i < tShots.length; i++) {
+            var s = tShots[i];
+            var spd = Math.sqrt(s.vx * s.vx + s.vy * s.vy) || 1;
+            var ux = s.vx / spd, uy = s.vy / spd;
+            var fin = Math.min(1, s.age / 0.16);
+            var fout = Math.min(1, Math.max(0, (s.life - s.age) / 0.5));
+            var base = fin * fout;
+            if (base <= 0.01) continue;
+            /* 꼬리: 머리 뒤로 갈수록 흐려지며 반짝이는 픽셀 점선 */
+            for (var k = s.len; k >= 1; k--) {
+              var kx = Math.round(s.x - ux * k * 1.1);
+              var ky = Math.round(s.y - uy * k * 1.1);
+              var flick = 0.55 + 0.45 * Math.sin(s.seed + k * 0.85 - tTime * 13);
+              var ka = base * (1 - k / (s.len + 1)) * flick;
+              if (ka < 0.035) continue;
+              var col = k < 3 ? '255,247,214' : (k < s.len * 0.45 ? '255,226,138' : '188,232,214');
+              c.fillStyle = 'rgba(' + col + ',' + Math.min(1, ka).toFixed(3) + ')';
+              var ks = k < 2 ? 2 : 1;
+              c.fillRect(kx, ky, ks, ks);
+            }
+            /* 머리: 반짝이는 십자 별 */
+            var hx = Math.round(s.x), hy = Math.round(s.y);
+            c.fillStyle = 'rgba(255,251,228,' + base.toFixed(3) + ')';
+            c.fillRect(hx - 1, hy - 1, 2, 2);
+            c.fillStyle = 'rgba(255,236,150,' + (base * 0.85).toFixed(3) + ')';
+            c.fillRect(hx - 2, hy - 1, 1, 2); c.fillRect(hx + 1, hy - 1, 1, 2);
+            c.fillRect(hx - 1, hy - 3, 2, 2); c.fillRect(hx - 1, hy + 1, 2, 2);
+          }
+        }
+
+        /* ================= 2) 4단계: 도트게임 3D 픽셀 별똥별 ================= */
+        var meteorFx = makeCtx('meteorFx', LOW_W, LOW_H);
+        var cometStar = null;
+        var mStart = 0, fxPrevScreen = '';
+        var CA = { x: LOW_W * 0.90, y: LOW_H * 0.070 };
+        var CB = { x: LOW_W * 0.155, y: LOW_H * 0.555 };
+        var COMET_T = 1.75, COMET_P = 1.95, COMET_LEN = 74, METEOR_OFFSET = 250;
+        var embers = [];
+        for (var ei = 0; ei < 34; ei++) {
+          embers.push({
+            d0: frnd() * COMET_LEN, off: (frnd() - 0.5) * 15,
+            ph: frnd() * 6.283, sp: 5 + frnd() * 8,
+            drift: 9 + frnd() * 17, sz: frnd() < 0.3 ? 2 : 1, mint: frnd() < 0.28
+          });
+        }
+
+        function buildCometStar() {
+          /* 각진 금빛 3D 픽셀 별머리: 10개 삼각면(웨지)마다 명암이 다른 팔레트 + 짙은 갈색 외곽선 */
+          var R = 10.6, rot = 0.22, S = 30, C = 15;
+          var cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          var cx = cv.getContext('2d');
+          var img = cx.createImageData(S, S);
+          var d = img.data;
+          var pts = [];
+          for (var i = 0; i < 10; i++) {
+            var a = -Math.PI / 2 + rot + i * Math.PI / 5;
+            var rr = (i % 2 === 0) ? R : R * 0.47;
+            pts.push([C + Math.cos(a) * rr, C + Math.sin(a) * rr]);
+          }
+          function inPoly(x, y) {
+            var ins = false;
+            for (var i2 = 0, j2 = 9; i2 < 10; j2 = i2++) {
+              var xi = pts[i2][0], yi = pts[i2][1], xj = pts[j2][0], yj = pts[j2][1];
+              if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins;
+            }
+            return ins;
+          }
+          var lightA = -Math.PI * 0.75;
+          var wob = [0.00, 0.07, -0.05, 0.06, -0.04, 0.05, -0.06, 0.04, -0.03, 0.02];
+          function wedgeShade(x, y) {
+            var ax = Math.atan2(y - C, x - C) - (-Math.PI / 2 + rot);
+            while (ax < 0) ax += Math.PI * 2;
+            var w = Math.floor(ax / (Math.PI / 5)) % 10;
+            var wa = -Math.PI / 2 + rot + (w + 0.5) * Math.PI / 5;
+            var l = 0.5 + 0.5 * Math.cos(wa - lightA);
+            return 0.30 + 0.75 * l * l + wob[w];
+          }
+          var pal = [
+            [0.00, 168, 104, 38],
+            [0.42, 210, 140, 50],
+            [0.58, 240, 178, 64],
+            [0.72, 255, 204, 80],
+            [0.84, 255, 224, 116],
+            [0.95, 255, 240, 168],
+            [1.06, 255, 250, 214],
+            [1.32, 255, 255, 240]
+          ];
+          function palCol(sh) {
+            for (var q = 0; q < pal.length - 1; q++) {
+              if (sh <= pal[q + 1][0]) {
+                var t = (sh - pal[q][0]) / (pal[q + 1][0] - pal[q][0]);
+                t = Math.max(0, Math.min(1, t));
+                return [
+                  Math.round(pal[q][1] + (pal[q + 1][1] - pal[q][1]) * t),
+                  Math.round(pal[q][2] + (pal[q + 1][2] - pal[q][2]) * t),
+                  Math.round(pal[q][3] + (pal[q + 1][3] - pal[q][3]) * t)
+                ];
+              }
+            }
+            return [255, 255, 240];
+          }
+          var mask = new Uint8Array(S * S);
+          for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) if (inPoly(x + 0.5, y + 0.5)) mask[y * S + x] = 1;
+          /* 외곽선 1px (짙은 갈색) */
+          for (var y1 = 0; y1 < S; y1++) for (var x1 = 0; x1 < S; x1++) {
+            if (mask[y1 * S + x1]) continue;
+            var near = false;
+            for (var dy = -1; dy <= 1 && !near; dy++) for (var dx = -1; dx <= 1 && !near; dx++) {
+              var nx = x1 + dx, ny = y1 + dy;
+              if (nx >= 0 && ny >= 0 && nx < S && ny < S && mask[ny * S + nx]) near = true;
+            }
+            if (near) { var o = (y1 * S + x1) * 4; d[o] = 72; d[o + 1] = 46; d[o + 2] = 24; d[o + 3] = 255; }
+          }
+          for (var y2 = 0; y2 < S; y2++) for (var x2 = 0; x2 < S; x2++) {
+            if (!mask[y2 * S + x2]) continue;
+            var col = palCol(wedgeShade(x2 + 0.5, y2 + 0.5));
+            var o2 = (y2 * S + x2) * 4;
+            d[o2] = col[0]; d[o2 + 1] = col[1]; d[o2 + 2] = col[2]; d[o2 + 3] = 255;
+          }
+          cx.putImageData(img, 0, 0);
+          return cv;
+        }
+
+        function drawCometFx(t) {
+          var c = meteorFx.ctx;
+          c.clearRect(0, 0, LOW_W, LOW_H);
+          if (t < 0) return;
+          var cyc = t % COMET_P;
+          if (cyc > COMET_T + 0.12) return;
+          var k = Math.min(1, cyc / COMET_T);
+          var e = k * k * (3 - 2 * k);
+          e = e * 0.80 + k * 0.20;
+          var hx = CA.x + (CB.x - CA.x) * e;
+          var hy = CA.y + (CB.y - CA.y) * e;
+          var fadeIn = Math.min(1, cyc / 0.20);
+          var fadeOut = Math.min(1, Math.max(0, 1 - (cyc - (COMET_T - 0.30)) / 0.42));
+          var alpha = fadeIn * fadeOut;
+          if (alpha <= 0.01) return;
+
+          var dx = CB.x - CA.x, dy = CB.y - CA.y;
+          var dl = Math.sqrt(dx * dx + dy * dy);
+          var ux = dx / dl, uy = dy / dl;          /* 진행 방향 (왼쪽 아래) */
+          var px1 = uy, py1 = -ux;                  /* 꼬리 수직 방향 */
+
+          function tailPoint(dd) {
+            var bend = dd * dd * 0.0010;
+            return [hx - ux * dd + uy * bend, hy - uy * dd - ux * bend];
+          }
+
+          /* 1. 부드러운 픽셀 글로우 (저해상도 캔버스라 은은한 픽셀 계단 빛무리) */
+          var gxp = Math.round(hx), gyp = Math.round(hy);
+          var gr = c.createRadialGradient(hx, hy, 2, hx, hy, 32);
+          gr.addColorStop(0, 'rgba(255,234,148,' + (0.36 * alpha).toFixed(3) + ')');
+          gr.addColorStop(0.45, 'rgba(255,214,110,' + (0.16 * alpha).toFixed(3) + ')');
+          gr.addColorStop(1, 'rgba(255,200,90,0)');
+          c.fillStyle = gr;
+          c.fillRect(Math.floor(hx - 32), Math.floor(hy - 32), 64, 64);
+
+          /* 2. 픽셀 먼지 리본 꼬리: 흐린 빛무리 밴드 + 흐르는 크림빛 점선 스티치 */
+          var N = 64;
+          for (var i = N; i >= 0; i--) {
+            var dd = i * (COMET_LEN / N);
+            var tp = tailPoint(dd);
+            var px = Math.round(tp[0]), py = Math.round(tp[1]);
+            var fall = 1 - i / N;                  /* 0(꼬리 끝) → 1(머리) */
+            var baseA = alpha * Math.pow(fall, 1.30);
+            /* 넓고 흐린 빛무리 밴드 (겹치며 리본처럼) */
+            var sz = i < 8 ? 6 : (i < 20 ? 5 : (i < 38 ? 4 : 3));
+            c.fillStyle = 'rgba(255,200,104,' + (baseA * 0.115).toFixed(3) + ')';
+            c.fillRect(px - (sz >> 1), py - (sz >> 1), sz, sz);
+            /* 흐르는 점선 (밝은 크림-버터 스티치 대시) */
+            var dash = ((dd * 0.27 - t * 10.5) % 1 + 1) % 1;
+            if (dash < 0.56) {
+              var dsz = i < 7 ? 4 : (i < 20 ? 3 : (i < 40 ? 2 : 1));
+              var dc = i < 16 ? '255,246,196' : (i < 40 ? '255,218,112' : '158,238,210');
+              c.fillStyle = 'rgba(' + dc + ',' + Math.min(1, baseA * 0.98).toFixed(3) + ')';
+              c.fillRect(px - (dsz >> 1), py - (dsz >> 1), dsz, dsz);
+            }
+          }
+
+          /* 3. 나란히 흐르는 얇은 점선 호 2줄 (원본 별똥별의 스티치 궤적 느낌) */
+          for (var side = -1; side <= 1; side += 2) {
+            for (var k2 = 0; k2 < N; k2++) {
+              var dd2 = k2 * (COMET_LEN / N);
+              if (dd2 < 5) continue;
+              var tp2 = tailPoint(dd2);
+              var offs = side * (2.6 + dd2 * 0.040);
+              var sx2 = Math.round(tp2[0] + px1 * offs), sy2 = Math.round(tp2[1] + py1 * offs);
+              var dash2 = ((dd2 * 0.27 - t * 10.5 + side * 0.23) % 1 + 1) % 1;
+              if (dash2 >= 0.34) continue;
+              var fa2 = 1 - k2 / N;
+              var aa2 = alpha * Math.pow(fa2, 1.45) * 0.62;
+              if (aa2 < 0.04) continue;
+              c.fillStyle = 'rgba(255,232,158,' + aa2.toFixed(3) + ')';
+              c.fillRect(sx2, sy2, k2 < 20 ? 2 : 1, k2 < 20 ? 2 : 1);
+            }
+          }
+
+          /* 4. 꼬리 주변에 흩어져 깜빡이는 픽셀 먼지(embers) */
+          for (var q = 0; q < embers.length; q++) {
+            var em = embers[q];
+            var ed = (em.d0 + cyc * em.drift) % (COMET_LEN + 8);
+            var ep = tailPoint(ed);
+            var ex = Math.round(ep[0] + px1 * em.off), ey = Math.round(ep[1] + py1 * em.off);
+            var tw = 0.30 + 0.70 * Math.pow(0.5 + 0.5 * Math.sin(cyc * em.sp + em.ph), 2);
+            var ea = alpha * tw * Math.pow(1 - ed / (COMET_LEN + 8), 0.9) * 0.95;
+            if (ea < 0.05) continue;
+            var ec = em.mint ? '162,240,212' : (q % 3 === 0 ? '255,248,214' : '255,224,130');
+            c.fillStyle = 'rgba(' + ec + ',' + Math.min(1, ea).toFixed(3) + ')';
+            c.fillRect(ex, ey, em.sz, em.sz);
+          }
+
+          /* 5. 별머리 둘레의 반짝임 십자 (도트게임 반짝임) */
+          var twk = 0.55 + 0.45 * Math.sin(t * 26);
+          var arm = Math.round(19 + 3 * twk);
+          c.fillStyle = 'rgba(255,246,204,' + (alpha * (0.50 + 0.30 * twk)).toFixed(3) + ')';
+          c.fillRect(gxp - arm, gyp, arm - 12, 1); c.fillRect(gxp + 13, gyp, arm - 12, 1);
+          c.fillRect(gxp, gyp - arm, 1, arm - 12); c.fillRect(gxp, gyp + 13, 1, arm - 12);
+
+          /* 6. 별머리 (미리 구워 둔 30×30 픽셀 스프라이트) */
+          c.globalAlpha = alpha;
+          c.drawImage(cometStar, Math.round(hx - 15), Math.round(hy - 15));
+          c.globalAlpha = 1;
+        }
+
+        /* ================= 3) 5단계: 계속 움직이는 오로라 ================= */
+        /* 하늘 배경(sky-bg)에 그려진 오로라 리본의 띠를 따라, 그 위에서
+           세로 광선이 흐느적대며 천천히 물결치는 반투명 오로라 레이어.
+           (밴드 값: sky-bg.png 의 초록 오로라 픽셀을 세로로 스캔해 뽑은 화면 y 비율) */
+        var AUR_W = 192, AUR_H = 192, AUR_COVER = 0.45;   /* 캔버스는 화면 위쪽 45% (CSS .sky-aurora) */
+        var AUR_BAND_TOP = [0.364, 0.358, 0.339, 0.323, 0.323, 0.33, 0.333, 0.341, 0.324, 0.262, 0.247, 0.241, 0.229, 0.219, 0.227, 0.241, 0.246, 0.248, 0.24, 0.185, 0.16, 0.155, 0.143, 0.127, 0.124, 0.123, 0.126, 0.141, 0.146, 0.16, 0.172, 0.174];
+        var AUR_BAND_BOT = [0.39, 0.389, 0.386, 0.384, 0.385, 0.389, 0.392, 0.394, 0.392, 0.387, 0.377, 0.329, 0.3, 0.298, 0.301, 0.305, 0.308, 0.308, 0.307, 0.301, 0.291, 0.249, 0.223, 0.216, 0.213, 0.213, 0.212, 0.212, 0.21, 0.207, 0.205, 0.205];
+        var AUR_BN = AUR_BAND_TOP.length;
+        var auroraFx = makeCtx('skyAurora', AUR_W, AUR_H);
+        var aurDat = auroraFx ? auroraFx.ctx.createImageData(AUR_W, AUR_H) : null;
+        var aurT = 0, aurAcc = 1;
+
+        var AUR_N = 96;
+        var aurI = new Float32Array(AUR_N);
+        var aurR1 = new Float32Array(AUR_N), aurG1 = new Float32Array(AUR_N), aurB1 = new Float32Array(AUR_N);
+        (function () {
+          var stops1 = [
+            [0.00, 200, 236, 220],
+            [0.28, 128, 244, 202],
+            [0.55, 96, 222, 192],
+            [0.80, 118, 200, 222],
+            [1.00, 168, 170, 238]
+          ];
+          for (var i = 0; i < AUR_N; i++) {
+            var v = i / (AUR_N - 1), k = 0;
+            while (k < stops1.length - 2 && v > stops1[k + 1][0]) k++;
+            var t = (v - stops1[k][0]) / (stops1[k + 1][0] - stops1[k][0]);
+            t = Math.max(0, Math.min(1, t));
+            aurR1[i] = stops1[k][1] + (stops1[k + 1][1] - stops1[k][1]) * t;
+            aurG1[i] = stops1[k][2] + (stops1[k + 1][2] - stops1[k][2]) * t;
+            aurB1[i] = stops1[k][3] + (stops1[k + 1][3] - stops1[k][3]) * t;
+          }
+          /* v=0 / v=1(리본 위·아래 가장자리) → 0, 가운데 → 1 : 가장자리 없이 부드럽게 퍼지는 띠 */
+          for (var q = 0; q < AUR_N; q++) aurI[q] = Math.pow(Math.sin(Math.PI * q / (AUR_N - 1)), 1.15);
+        })();
+
+        function aurBandAt(u) {
+          var f = (0.089 + u * 0.822) * (AUR_BN - 1);
+          var i0 = Math.floor(f), i1 = Math.min(AUR_BN - 1, i0 + 1), ft = f - i0;
+          if (i0 < 0) i0 = 0;
+          return [
+            AUR_BAND_TOP[i0] + (AUR_BAND_TOP[i1] - AUR_BAND_TOP[i0]) * ft,
+            AUR_BAND_BOT[i0] + (AUR_BAND_BOT[i1] - AUR_BAND_BOT[i0]) * ft
+          ];
+        }
+
+        function drawAurora(t) {
+          if (!auroraFx || !aurDat) return;
+          var d = aurDat.data;
+          d.fill(0);
+          var W = AUR_W, H = AUR_H, M = AUR_N - 1;
+          var invCover = 1 / AUR_COVER;
+          for (var x = 0; x < W; x++) {
+            var u = x / W;
+            var bd = aurBandAt(u);
+            /* 천천히 물결치는 띠: 위아래로 살짝 출렁 + 두께도 미세하게 호흡 */
+            var dy = 0.017 * Math.sin(u * 5.1 + t * 0.50) + 0.007 * Math.sin(u * 11.3 - t * 0.34 + 1.3);
+            var stretch = 1 + 0.14 * Math.sin(u * 7.4 + t * 0.42 + 0.6);
+            var c0 = (bd[0] + bd[1]) * 0.5 + dy;
+            var h0 = (bd[1] - bd[0]) * 0.5 * stretch + 0.016;
+            var yTop = (c0 - h0) * invCover * H, yBot = (c0 + h0) * invCover * H;
+            var j0 = Math.max(0, Math.floor(yTop)), j1 = Math.min(H - 1, Math.ceil(yBot));
+            /* 세로 광선 무늬: x마다 흐느적거리며 옆으로도 천천히 흐름 */
+            var r1 = 0.5 + 0.5 * Math.sin(x * 0.44 + 1.6 * Math.sin(x * 0.11 + t * 0.48) + t * 1.15);
+            var r1b = 0.5 + 0.5 * Math.sin(x * 0.17 - t * 0.60 + 2.1);
+            var mix1 = r1 * 0.62 + r1b * 0.38;
+            var ray = 0.20 + 0.80 * Math.pow(mix1, 1.85);
+            var span = Math.max(1, yBot - yTop);
+            for (var j = j0; j <= j1; j++) {
+              var v = (j - yTop) / span;
+              var idx = (v * M) | 0; if (idx < 0) idx = 0; else if (idx > M) idx = M;
+              var shim = 0.82 + 0.18 * Math.sin(j * 0.42 - t * 2.0 + x * 0.06);
+              var al = aurI[idx] * ray * shim * 0.58;
+              if (al < 0.012) continue;
+              var o = (j * W + x) * 4;
+              d[o] = aurR1[idx]; d[o + 1] = aurG1[idx]; d[o + 2] = aurB1[idx];
+              d[o + 3] = (al > 1 ? 1 : al) * 255 | 0;
+            }
+          }
+          auroraFx.ctx.putImageData(aurDat, 0, 0);
+        }
+
+        /* ================= 공용 rAF 루프 ================= */
+        var lastTick = 0;
+        function fxTick(now) {
+          var dt = Math.min(0.05, Math.max(0, (now - lastTick) / 1000));
+          lastTick = now;
+          var scr = state.screen;
+          if (scr !== fxPrevScreen) {
+            if (scr === 'meteor') mStart = now + METEOR_OFFSET;
+            if (scr === 'sky') aurAcc = 1;
+            fxPrevScreen = scr;
+          }
+          if (scr === 'title' && titleFx) { updateTitleFx(dt); drawTitleFx(); }
+          if (scr === 'meteor' && meteorFx) {
+            if (!cometStar) cometStar = buildCometStar();
+            drawCometFx((now - mStart) / 1000);
+          }
+          if (scr === 'sky' && auroraFx) {
+            aurAcc += dt;
+            if (aurAcc >= 0.05) { aurT += aurAcc; aurAcc = 0; drawAurora(aurT); }
+          }
+          window.requestAnimationFrame(fxTick);
+        }
+        if ((titleFx || meteorFx || auroraFx) && window.requestAnimationFrame) {
+          window.requestAnimationFrame(function (t0) { lastTick = t0; window.requestAnimationFrame(fxTick); });
+        }
+      })();
 
       /* ---------- 시작 ---------- */
       initPainting();
