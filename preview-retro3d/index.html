@@ -758,9 +758,9 @@
   .xid-label .lbl-gold { font-size: calc(var(--w) * 0.043); font-weight: 700; color: var(--gold); text-shadow: 0 0 8px rgba(255, 226, 122, 0.35); }
   .xid-label .lbl-mint { font-size: calc(var(--w) * 0.036); font-weight: 700; color: var(--mint); }
   .xid-field {
-    display: flex; align-items: center; gap: calc(var(--w) * 0.016);
+    display: flex; align-items: center; gap: calc(var(--w) * 0.012);
     margin-top: calc(var(--w) * 0.022);
-    height: calc(var(--w) * 0.1083); padding: 0 calc(var(--w) * 0.03);
+    height: calc(var(--w) * 0.1083); padding: 0 calc(var(--w) * 0.026);
     border-radius: calc(var(--w) * 0.022);
     background: rgba(255, 255, 255, 0.08);
     border: 1.5px solid rgba(251, 245, 226, 0.30);
@@ -1491,8 +1491,9 @@
   .sky-sub { font-size: calc(var(--w) * 0.039); }
 
   /* 편지 쓰기 — To./From. 예시 + 본문 글씨를 링크와 비슷하게 */
+  /* v10: 44925 편지지 비율 그대로(71.8% + 오른쪽 2.8%) — 왼쪽 책상의 별씰 봉투와 카드 왼쪽 테두리 사이 깨끗한 간격 확보 */
   #letterScene .card {
-    width: 79%; margin: 0 2.2% 0 auto;
+    width: 71.8%; margin: 0 2.8% 0 auto;
     padding: calc(var(--w) * 0.030) calc(var(--w) * 0.014) calc(var(--w) * 0.018);
   }
   #letterScene .field.row { gap: calc(var(--w) * 0.024); }
@@ -1645,6 +1646,8 @@
   .xid-label .lbl-mint { font-size: calc(var(--w) * 0.034); }
   .xid-at { font-size: calc(var(--w) * 0.055); }
   .xid-field input { font-size: calc(var(--w) * 0.0465); }
+  /* v10: 플레이스홀더 '닉네임이 아닌 아이디를 남겨주세요.' 가 360~430px 폰에서도 말줄임 없이 한 줄에 다 보이도록 작은 폰트 */
+  .xid-field input::placeholder { font-size: calc(var(--w) * 0.0365); letter-spacing: 0; opacity: 1; }
   .xid-hint { font-size: calc(var(--w) * 0.0255); }
   .xid-err { font-size: calc(var(--w) * 0.030); }
   .merch-footnote { font-size: calc(var(--w) * 0.030); }
@@ -1672,7 +1675,7 @@
       <div class="scrim-top"></div>
       <div class="scrim-bottom"></div>
       <canvas id="titleStars" class="title-stars" aria-hidden="true"></canvas>
-      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster-anim.webp?v=20261231r9" alt="" draggable="false" /></div>
+      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster-anim.webp?v=20261231r10" alt="" draggable="false" /></div>
       <div class="title-top">
         <p class="brand" id="brandText" hidden></p>
         <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="639" height="312" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/title-handwriting.png?v=20261231r4" alt="지성이의 우주를 꾸며주세요 !" /></h1>
@@ -1776,7 +1779,7 @@
         <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
         <canvas id="skyAurora" class="sky-aurora" aria-hidden="true"></canvas>
       </div>
-      <div id="skyHamster" aria-hidden="true"><img id="skyHamsterImg" src="sky-hamster-anim.webp?v=20261231r9" alt="" draggable="false" /></div>
+      <div id="skyHamster" aria-hidden="true"><img id="skyHamsterImg" src="sky-hamster-anim.webp?v=20261231r10" alt="" draggable="false" /></div>
       <div class="sky-scrim-top"></div>
       <header class="sky-head">
         <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="615" height="246" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-sky.png?v=20261231r4" alt="지성이의 우주" /></p>
@@ -5113,7 +5116,7 @@
         var hamImg = document.getElementById('titleHamsterImg');
         var HAM = {
           ok: !!(hamWrap && hamImg), started: false,
-          /* v10: 투명 Animated WebP(76×80 로우 셀 → 3px 격자 기준 228×240) — 로드되면 naturalWidth×3 */
+          /* v10: 투명 Animated WebP(152×160 로우 셀 · 셀당 1.5 사이트 px → 228×240) — 로드되면 naturalWidth×1.5 */
           nw: 228, nh: 240, w: 0, h: 0, s: 1, offX: 0, offY: 0,
           /* 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 폭 앉아 고정 */
           x: 450, baseFeetIx: 1043.6775
@@ -5146,7 +5149,7 @@
 
         function layoutTitleHamster() {
           if (!HAM.ok) return;
-          if (hamImg.naturalWidth) { HAM.nw = hamImg.naturalWidth * 3; HAM.nh = hamImg.naturalHeight * 3; }
+          if (hamImg.naturalWidth) { HAM.nw = hamImg.naturalWidth * 1.5; HAM.nh = hamImg.naturalHeight * 1.5; }
           var app = document.getElementById('app');
           var W = app.clientWidth || window.innerWidth, H = app.clientHeight || window.innerHeight;
           var s = Math.max(W / 720, H / 1280);
@@ -5154,11 +5157,10 @@
           HAM.w = HAM.nw * s; HAM.h = HAM.nh * s;
           hamWrap.style.width = HAM.w.toFixed(2) + 'px';
           hamWrap.style.height = HAM.h.toFixed(2) + 'px';
+          /* v10: 첫 레이아웃부터 바로 자리 잡도록 started 를 먼저 켜고 applyHamster 호출 */
+          HAM.started = true;
           applyHamster();
-          if (!HAM.started) {
-            HAM.started = true;
-            hamWrap.classList.add('ready');
-          }
+          hamWrap.classList.add('ready');
         }
 
         function updateTitleHamster(dt) { /* v10: 위치 이동 없음 — 루프는 WebP 애니메이션 */ }
@@ -5174,7 +5176,7 @@
         var skyHamImg = document.getElementById('skyHamsterImg');
         var SKYHAM = {
           ok: !!(skyHamWrap && skyHamImg), started: false,
-          /* v10: 투명 Animated WebP(52×64 로우 셀 → 3px 격자 기준 156×192) — 로드되면 naturalWidth×3 */
+          /* v10: 투명 Animated WebP(104×128 로우 셀 · 셀당 1.5 사이트 px → 156×192) — 로드되면 naturalWidth×1.5 */
           nw: 156, nh: 192, w: 0, h: 0, s: 1, offX: 0, offY: 0,
           /* 스프라이트 아랫변 중심: 720×1280 좌표 (x=540, y=1038) — 하단 버튼 스택 위 넉넉히 */
           cx: 540, bottomIx: 1038
@@ -5188,7 +5190,7 @@
         }
         function layoutSkyHamster() {
           if (!SKYHAM.ok) return;
-          if (skyHamImg.naturalWidth) { SKYHAM.nw = skyHamImg.naturalWidth * 3; SKYHAM.nh = skyHamImg.naturalHeight * 3; }
+          if (skyHamImg.naturalWidth) { SKYHAM.nw = skyHamImg.naturalWidth * 1.5; SKYHAM.nh = skyHamImg.naturalHeight * 1.5; }
           var app = document.getElementById('app');
           var W = app.clientWidth || window.innerWidth, H = app.clientHeight || window.innerHeight;
           var s = Math.max(W / 720, H / 1280);
@@ -5196,11 +5198,10 @@
           SKYHAM.w = SKYHAM.nw * s; SKYHAM.h = SKYHAM.nh * s;
           skyHamWrap.style.width = SKYHAM.w.toFixed(2) + 'px';
           skyHamWrap.style.height = SKYHAM.h.toFixed(2) + 'px';
+          /* v10: 첫 레이아웃부터 바로 자리 잡도록 started 를 먼저 켜고 applySkyHamster 호출 */
+          SKYHAM.started = true;
           applySkyHamster();
-          if (!SKYHAM.started) {
-            SKYHAM.started = true;
-            skyHamWrap.classList.add('ready');
-          }
+          skyHamWrap.classList.add('ready');
         }
         if (SKYHAM.ok) {
           if (skyHamImg.complete && skyHamImg.naturalWidth) layoutSkyHamster();
