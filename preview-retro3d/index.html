@@ -1696,6 +1696,17 @@
   #letterScene .back-link {
     margin-top: calc(5px + var(--w) * 0.028);
   }
+
+  /* =========================================================
+     preview-retro3d v17 · 편지 쓰기 — 편지지 카드만 위로 살짝 길쭉하게
+     본문 textarea 0.376w → 0.44w (+24.96px @390×844, +23.04px @360×640, +26.37px @412×915)
+     카드 하단·버튼·'← 처음으로'는 그대로라 v16 간격(10.91/10.91px @390) 유지, 카드는 위로만 자란다.
+     플레이스홀더 두 줄은 점선 칸 정중앙 유지 (padding-top 0.121w → 0.153w 비례 보정)
+     ========================================================= */
+  #letterScene .field textarea {
+    height: calc(var(--w) * 0.44);
+  }
+  #letterScene .field textarea:placeholder-shown { padding-top: calc(var(--w) * 0.153); }
   </style>
 </head>
 <body>
