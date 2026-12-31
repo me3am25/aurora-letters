@@ -7,11 +7,17 @@
   <meta name="description" content="별빛 아래 마음을 편지에 담고, 작은 그림을 지성이의 우주에 띄워 보세요." />
   <title>지성이의 우주</title>
 
-  <!-- 레트로 픽셀 한글 폰트: Galmuri11 (SIL Open Font License 1.1 · CDN) -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" />
+  <!-- 레트로 픽셀 한글 폰트: Unifont 15.1 (SIL Open Font License 1.1 · 자체 호스팅 서브셋, 44925 '보내기'와 동일한 1px 초슬림 획) -->
+  <link rel="preload" href="fonts/unifont-aurora-subset.woff2?v=20261231r7" as="font" type="font/woff2" crossorigin />
 
   <style>
+    @font-face {
+      font-family: 'Unifont';
+      src: url('fonts/unifont-aurora-subset.woff2?v=20261231r7') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
     @font-face {
       font-family: 'Dongle';
       src: url('../Dongle.ttf?v=20261229c') format('truetype');
@@ -31,7 +37,7 @@
       --gold: #ffe27a;
       --mint: #7ef2d4;
       --glass: rgba(6, 26, 28, 0.64);
-      --font: 'Galmuri11', 'Dongle', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font: 'Unifont', 'Galmuri11', 'Dongle', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1425,6 +1431,45 @@
     -moz-osx-font-smoothing: grayscale;
     font-smooth: never;
   }
+
+  /* =========================================================
+     preview-retro3d v7 · 아담한 버튼 + 초슬림 Unifont (44925 '보내기' 비율)
+     — content-hugging 폭, 좌우 패딩 ~20–26px, 높이 ~42px, 가운데 정렬
+     ========================================================= */
+  #startBtn, #toDrawBtn, #launchBtn, #merchEnterBtn, #detailBtn, #merchApplyBtn, #merchDoneHomeBtn {
+    width: fit-content; max-width: 100%;
+    min-height: calc(var(--w) * 0.108);            /* ≈42px @390 */
+    padding: 0.40em calc(var(--w) * 0.054) 0.44em; /* 좌우 ≈21px @390 */
+    line-height: 1;
+  }
+  #againBtn, #homeBtn {
+    width: fit-content; min-height: calc(var(--w) * 0.100);
+    padding: 0.42em 0.86em 0.46em;
+  }
+  #merchEnterCap {
+    width: fit-content; max-width: 100%; min-height: 0;
+    padding: 0.34em 0.80em 0.40em;
+  }
+  #startBtn { font-size: calc(var(--w) * 0.052); }
+  #toDrawBtn, #letterScene #toDrawBtn { font-size: calc(var(--w) * 0.054); }
+  #launchBtn { font-size: calc(var(--w) * 0.038); }
+  #merchEnterBtn { font-size: calc(var(--w) * 0.046); }
+  #detailBtn { font-size: calc(var(--w) * 0.042); }
+  #merchApplyBtn { font-size: calc(var(--w) * 0.050); }
+  #merchDoneHomeBtn { font-size: calc(var(--w) * 0.044); }
+  #againBtn, #homeBtn { font-size: calc(var(--w) * 0.031); }
+  #merchEnterCap { font-size: calc(var(--w) * 0.030); }
+  #skyLinkBtn { font-size: calc(var(--w) * 0.036); }
+
+  /* Unifont(1em 정방형 글자)로 바뀐 글자 폭 보정 — 줄바꿈·잘림 방지 */
+  .tool-btn { font-size: calc(var(--w) * 0.0262); padding: 0 5px; }
+  .viewer-tab { font-size: calc(var(--w) * 0.0275); }
+  .xid-field input { font-size: calc(var(--w) * 0.050); text-overflow: ellipsis; }
+  .xid-hint { font-size: calc(var(--w) * 0.0255); }
+  .nick-row input { font-size: calc(var(--w) * 0.044); }
+
+  /* 하늘 화면: 떠 있는 참이 올라간 언덕·햄스터 위쪽 빈 하늘에만 놓이도록 */
+  #skyLayer { bottom: 30.5%; }
   </style>
 </head>
 <body>
@@ -1522,7 +1567,7 @@
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r5" alt="" draggable="false" />
+        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r7" alt="" draggable="false" />
         <canvas id="meteorFx" class="meteor-fx" aria-hidden="true"></canvas>
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
@@ -1538,7 +1583,7 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r5" alt="" draggable="false" />
+        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r7" alt="" draggable="false" />
         <canvas id="skyAurora" class="sky-aurora" aria-hidden="true"></canvas>
       </div>
       <div class="sky-scrim-top"></div>
