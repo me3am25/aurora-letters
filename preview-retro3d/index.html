@@ -1664,6 +1664,25 @@
   .admin-input { font-size: calc(var(--w) * 0.0365); }
   .admin-err { font-size: calc(var(--w) * 0.030); }
   .admin-btn { font-size: calc(var(--w) * 0.0375); }
+
+  /* =========================================================
+     preview-retro3d v15 · 편지 쓰기 — 편지지·봉투·버튼 위로 올림, '← 처음으로' 간격,
+     편지지 안 글씨(To./From.·본문·플레이스홀더·카운트·안내) 아담하게
+     ========================================================= */
+  #letterScene .letter-wrap {
+    padding-bottom: calc(3.5% + env(safe-area-inset-bottom, 0px));
+  }
+  #letterScene .back-link {
+    margin-top: calc(var(--w) * 0.058);
+  }
+  #letterScene .field .tag { font-size: calc(var(--w) * 0.0300); }
+  #letterScene .field.row input { font-size: calc(var(--w) * 0.0348); }
+  #letterScene .field textarea {
+    height: calc(var(--w) * 0.376); font-size: calc(var(--w) * 0.0362); line-height: 1.62;
+  }
+  #letterScene .field textarea:placeholder-shown { padding-top: calc(var(--w) * 0.121); }
+  #letterScene .field .count { font-size: calc(var(--w) * 0.0215); }
+  #letterScene .note { font-size: calc(var(--w) * 0.0205); }
   </style>
 </head>
 <body>
@@ -1688,7 +1707,7 @@
 
     <!-- ============ 2단계 · 편지 쓰기 ============ -->
     <section id="letterScene" class="scene" aria-label="편지 쓰기">
-      <img class="bg" src="letter-bg.png?v=20261231r6" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r15" alt="" draggable="false" />
       <div class="scrim"></div>
       <div class="letter-head">
         <h2 aria-label="편지 쓰기"><img class="head-cal" width="430" height="190" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-letter.png?v=20261231r12" alt="편지 쓰기" /></h2>
@@ -1721,7 +1740,7 @@
 
     <!-- ============ 3단계 · 작은 그림 그리기 ============ -->
     <section id="drawScene" class="scene" aria-label="그림 그리기">
-      <img class="bg" src="letter-bg.png?v=20261231r6" alt="" draggable="false" />
+      <img class="bg" src="letter-bg.png?v=20261231r15" alt="" draggable="false" />
       <div class="scrim"></div>
       <div class="draw-wrap">
         <header class="draw-head">
