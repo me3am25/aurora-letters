@@ -1289,15 +1289,15 @@
   .search-none { font-size: calc(var(--w) * 0.032); }
 
   /* =========================================================
-     1단계 · 첫 화면 — 언덕 위에 얌전히 앉아 숨쉬는 v17 햄스터 + 반짝이는 별밭
-     (v7: 좌우 순찰·폴짝 hop·기울기 tilt·뒤집기 flip 제거 → 제자리 미세 숨쉬기만)
+     1단계 · 첫 화면 — 언덕 위에 앉아 별을 구경하는 v17 햄스터 (살아 움직이는 무한 루프)
+     (v10: 정적 PNG + CSS 숨쉬기 → 투명 Animated WebP, 귀 쫑긋·고개 이리저리·눈 깜빡·
+       풀잎·접지 그림자까지 한 장면에 담긴 5초 루프. 3px 격자 pixelated 렌더링)
      ========================================================= */
-  #titleHamster, #titleHamsterShadow { opacity: 0; transition: opacity 0.6s ease; }
-  #titleHamster.ready, #titleHamsterShadow.ready { opacity: 1; }
+  #titleHamster { opacity: 0; transition: opacity 0.6s ease; }
+  #titleHamster.ready { opacity: 1; }
   #titleHamster {
     position: absolute; left: 0; top: 0; z-index: 1;
-    width: 88px; height: 134px;
-    transform-origin: 50% 100%;
+    width: 150px; height: 158px;
     pointer-events: none;
   }
   #titleHamster img {
@@ -1305,29 +1305,23 @@
     image-rendering: pixelated; image-rendering: crisp-edges;
     user-select: none; -webkit-user-drag: none;
   }
-  #titleHamsterImg {
-    transform-origin: 50% 100%;
-    animation: r3HamBreath 3.2s ease-in-out infinite;
-    will-change: transform;
+
+  /* =========================================================
+     5단계 · 지성이의 우주 — 언덕 위에 뒤돌아 앉은 v17 햄스터 (살아 움직이는 무한 루프)
+     (v10: sky-bg.png 에 박혀 있던 정적 뒷모습을 깨끗이 걷어내고, 투명 Animated WebP 로
+       귀 쫑긋·고개 이리저리·꼬리 실룩 + 접지 그림자·풀잎까지 살아 움직이게)
+     ========================================================= */
+  #skyHamster { opacity: 0; transition: opacity 0.6s ease; }
+  #skyHamster.ready { opacity: 1; }
+  #skyHamster {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    width: 103px; height: 127px;
+    pointer-events: none;
   }
-  /* v8: 앉은 몸통 아래 풀잎 레이어 — 숨쉬기와 무관하게 제자리 고정 */
-  #titleHamsterGrass {
-    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
-    pointer-events: none; animation: none !important;
-  }
-  @keyframes r3HamBreath {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(1.015); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #titleHamsterImg { animation: none; }
-  }
-  #titleHamsterShadow {
-    position: absolute; left: 0; top: 0; z-index: 1;
-    width: 300px; height: 282px; pointer-events: none;
-    background: url("title-hamster-shadow.png?v=20261231r8") center / 100% 100% no-repeat;
+  #skyHamster img {
+    display: block; width: 100%; height: 100%;
     image-rendering: pixelated; image-rendering: crisp-edges;
-    will-change: transform, opacity;
+    user-select: none; -webkit-user-drag: none;
   }
 
   /* =========================================================
@@ -1678,8 +1672,7 @@
       <div class="scrim-top"></div>
       <div class="scrim-bottom"></div>
       <canvas id="titleStars" class="title-stars" aria-hidden="true"></canvas>
-      <div id="titleHamsterShadow" aria-hidden="true"></div>
-      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster.png?v=20261231r8" alt="" draggable="false" /><img id="titleHamsterGrass" src="title-hamster-grass.png?v=20261231r8" alt="" draggable="false" /></div>
+      <div id="titleHamster" aria-hidden="true"><img id="titleHamsterImg" src="title-hamster-anim.webp?v=20261231r9" alt="" draggable="false" /></div>
       <div class="title-top">
         <p class="brand" id="brandText" hidden></p>
         <h1 id="titleMain" aria-label="지성이의 우주를 꾸며주세요 !"><img class="title-handwriting-img" width="639" height="312" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/title-handwriting.png?v=20261231r4" alt="지성이의 우주를 꾸며주세요 !" /></h1>
@@ -1764,7 +1757,7 @@
     <!-- ============ 4단계 · 별똥별 낙하 (수채화 영상) ============ -->
     <section id="meteorScene" class="scene" aria-label="별똥별이 떨어지는 중">
       <div class="meteor-media" aria-hidden="true">
-        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
+        <img id="meteorPoster" class="meteor-poster" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
         <canvas id="meteorFx" class="meteor-fx" aria-hidden="true"></canvas>
       </div>
       <p id="meteorText" class="meteor-text">담아주신 마음이 지성이에게 전달되는 중 ··♥</p>
@@ -1780,9 +1773,10 @@
     <!-- ============ 5단계 · 지성이의 우주 ============ -->
     <section id="skyScene" class="scene" aria-label="지성이의 우주">
       <div class="sky-media" aria-hidden="true">
-        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
+        <img id="skyPoster" class="bg sky-poster" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
         <canvas id="skyAurora" class="sky-aurora" aria-hidden="true"></canvas>
       </div>
+      <div id="skyHamster" aria-hidden="true"><img id="skyHamsterImg" src="sky-hamster-anim.webp?v=20261231r9" alt="" draggable="false" /></div>
       <div class="sky-scrim-top"></div>
       <header class="sky-head">
         <p class="sky-brand" aria-label="지성이의 우주"><img class="head-cal" width="615" height="246" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'retry=1';}" src="titles/head-sky.png?v=20261231r4" alt="지성이의 우주" /></p>
@@ -1803,7 +1797,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 굿즈 선택 (테스트 미리보기) ============ -->
     <section id="merchScene" class="scene merch-scene" aria-label="쮜똥별 받으러 가기">
-      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:13%;top:5.2%;--s:calc(var(--w)*0.014);--c:var(--gold);"></span>
       <span class="spark" style="left:85.5%;top:4.6%;--s:calc(var(--w)*0.016);--c:var(--gold);"></span>
@@ -1857,7 +1851,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 360° 상세 + 응모 폼 ============ -->
     <section id="merchDetailScene" class="scene merch-scene" aria-label="굿즈 자세히 보기">
-      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:88.9%;top:3.4%;--s:calc(var(--w)*0.011);--c:var(--gold);"></span>
       <span class="spark" style="left:93.3%;top:5.9%;--s:calc(var(--w)*0.007);--c:var(--mint);"></span>
@@ -1925,7 +1919,7 @@
 
     <!-- ============ 쮜똥별 받으러 가기 · 응모 완료 ============ -->
     <section id="merchDoneScene" class="scene merch-scene" aria-label="응모 완료">
-      <img class="bg" src="sky-bg.png?v=20261231r8" alt="" draggable="false" />
+      <img class="bg" src="sky-bg.png?v=20261231r9" alt="" draggable="false" />
       <div class="merch-scrim"></div>
       <span class="spark" style="left:17%;top:20.5%;--s:calc(var(--w)*0.018);--c:var(--gold);"></span>
       <span class="spark" style="left:84%;top:19.2%;--s:calc(var(--w)*0.021);--c:var(--gold);"></span>
@@ -5114,16 +5108,15 @@
           auroraFx.ctx.putImageData(aurDat, 0, 0);
         }
 
-        /* ================= 1-b) 첫 화면: 언덕 위에 얌전히 앉아 숨쉬는 v17 3D 햄스터 ================= */
+        /* ================= 1-b) 첫 화면: 언덕 위에 앉아 별을 구경하는 v17 3D 햄스터 (살아 움직이는 루프) ================= */
         var hamWrap = document.getElementById('titleHamster');
         var hamImg = document.getElementById('titleHamsterImg');
-        var hamShadow = document.getElementById('titleHamsterShadow');
         var HAM = {
-          ok: !!(hamWrap && hamImg && hamShadow), started: false,
-          nw: 300, nh: 282, w: 0, h: 0, s: 1, offX: 0, offY: 0,
-          /* v8: 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 폭 앉아 고정 */
-          x: 450, baseFeetIx: 1024,
-          shW: 300, shH: 282
+          ok: !!(hamWrap && hamImg), started: false,
+          /* v10: 투명 Animated WebP(76×80 로우 셀 → 3px 격자 기준 228×240) — 로드되면 naturalWidth×3 */
+          nw: 228, nh: 240, w: 0, h: 0, s: 1, offX: 0, offY: 0,
+          /* 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 폭 앉아 고정 */
+          x: 450, baseFeetIx: 1043.6775
         };
         /* 올라간 언덕 능선(720×1280 이미지 좌표) — 발은 능선보다 살짝 아래, 늘 버튼 위 */
         var HAM_CREST = [[0, 913], [80, 913], [160, 922], [240, 940], [320, 961], [400, 961], [480, 952], [560, 943], [640, 937], [720, 928]];
@@ -5139,23 +5132,21 @@
           }
           return HAM_CREST[n - 1][1];
         }
+        /* v10: 이미지(스프라이트) 아랫변이 사이트 y=1053(3×351)에 닿도록 — x=450 에서 hamFeetY=1053 */
         function hamFeetY(ix) { return HAM.baseFeetIx + (hamCrestAt(ix) - 913) * 0.22; }
 
-        /* v8: 위치는 고정 — 앉은 엉덩이 바닥 기준 CSS r3HamBreath(scaleY 1↔1.015, 3.2s)만 */
+        /* v10: 위치 고정 — 움직임(귀 쫑긋·고개·깜빡·풀잎)은 Animated WebP 가 스스로 그림 */
         function applyHamster() {
           if (!HAM.ok || !HAM.started) return;
           var s = HAM.s, offX = HAM.offX, offY = HAM.offY;
           var cssX = HAM.x * s - offX;
           var cssY = hamFeetY(HAM.x) * s - offY;
           hamWrap.style.transform = 'translate3d(' + (cssX - HAM.w / 2).toFixed(2) + 'px,' + (cssY - HAM.h).toFixed(2) + 'px,0)';
-          /* 그림자 레이어는 햄스터 캔버스와 같은 크기·같은 원점(접지선)에 정확히 겹쳐요 */
-          hamShadow.style.transform = 'translate3d(' + (cssX - HAM.shW / 2).toFixed(2) + 'px,' + (cssY - HAM.shH).toFixed(2) + 'px,0)';
-          hamShadow.style.opacity = '1';
         }
 
         function layoutTitleHamster() {
           if (!HAM.ok) return;
-          if (hamImg.naturalWidth) { HAM.nw = hamImg.naturalWidth; HAM.nh = hamImg.naturalHeight; }
+          if (hamImg.naturalWidth) { HAM.nw = hamImg.naturalWidth * 3; HAM.nh = hamImg.naturalHeight * 3; }
           var app = document.getElementById('app');
           var W = app.clientWidth || window.innerWidth, H = app.clientHeight || window.innerHeight;
           var s = Math.max(W / 720, H / 1280);
@@ -5163,22 +5154,59 @@
           HAM.w = HAM.nw * s; HAM.h = HAM.nh * s;
           hamWrap.style.width = HAM.w.toFixed(2) + 'px';
           hamWrap.style.height = HAM.h.toFixed(2) + 'px';
-          HAM.shW = HAM.w; HAM.shH = HAM.h;
-          hamShadow.style.width = HAM.shW.toFixed(2) + 'px';
-          hamShadow.style.height = HAM.shH.toFixed(2) + 'px';
           applyHamster();
           if (!HAM.started) {
             HAM.started = true;
-            hamWrap.classList.add('ready'); hamShadow.classList.add('ready');
+            hamWrap.classList.add('ready');
           }
         }
 
-        function updateTitleHamster(dt) { /* v7: 제자리 숨쉬기(CSS r3HamBreath)만 — JS 이동 없음 */ }
+        function updateTitleHamster(dt) { /* v10: 위치 이동 없음 — 루프는 WebP 애니메이션 */ }
         if (HAM.ok) {
           if (hamImg.complete && hamImg.naturalWidth) layoutTitleHamster();
           else hamImg.addEventListener('load', function () { layoutTitleHamster(); });
           window.addEventListener('resize', function () { layoutTitleHamster(); });
           window.addEventListener('orientationchange', function () { layoutTitleHamster(); });
+        }
+
+        /* ================= 5-b) 지성이의 우주: 언덕에 뒤돌아 앉은 v17 햄스터 (살아 움직이는 루프) ================= */
+        var skyHamWrap = document.getElementById('skyHamster');
+        var skyHamImg = document.getElementById('skyHamsterImg');
+        var SKYHAM = {
+          ok: !!(skyHamWrap && skyHamImg), started: false,
+          /* v10: 투명 Animated WebP(52×64 로우 셀 → 3px 격자 기준 156×192) — 로드되면 naturalWidth×3 */
+          nw: 156, nh: 192, w: 0, h: 0, s: 1, offX: 0, offY: 0,
+          /* 스프라이트 아랫변 중심: 720×1280 좌표 (x=540, y=1038) — 하단 버튼 스택 위 넉넉히 */
+          cx: 540, bottomIx: 1038
+        };
+        function applySkyHamster() {
+          if (!SKYHAM.ok || !SKYHAM.started) return;
+          var s = SKYHAM.s, offX = SKYHAM.offX, offY = SKYHAM.offY;
+          var cssX = SKYHAM.cx * s - offX;
+          var cssY = SKYHAM.bottomIx * s - offY;
+          skyHamWrap.style.transform = 'translate3d(' + (cssX - SKYHAM.w / 2).toFixed(2) + 'px,' + (cssY - SKYHAM.h).toFixed(2) + 'px,0)';
+        }
+        function layoutSkyHamster() {
+          if (!SKYHAM.ok) return;
+          if (skyHamImg.naturalWidth) { SKYHAM.nw = skyHamImg.naturalWidth * 3; SKYHAM.nh = skyHamImg.naturalHeight * 3; }
+          var app = document.getElementById('app');
+          var W = app.clientWidth || window.innerWidth, H = app.clientHeight || window.innerHeight;
+          var s = Math.max(W / 720, H / 1280);
+          SKYHAM.s = s; SKYHAM.offX = (720 * s - W) / 2; SKYHAM.offY = (1280 * s - H) / 2;
+          SKYHAM.w = SKYHAM.nw * s; SKYHAM.h = SKYHAM.nh * s;
+          skyHamWrap.style.width = SKYHAM.w.toFixed(2) + 'px';
+          skyHamWrap.style.height = SKYHAM.h.toFixed(2) + 'px';
+          applySkyHamster();
+          if (!SKYHAM.started) {
+            SKYHAM.started = true;
+            skyHamWrap.classList.add('ready');
+          }
+        }
+        if (SKYHAM.ok) {
+          if (skyHamImg.complete && skyHamImg.naturalWidth) layoutSkyHamster();
+          else skyHamImg.addEventListener('load', function () { layoutSkyHamster(); });
+          window.addEventListener('resize', function () { layoutSkyHamster(); });
+          window.addEventListener('orientationchange', function () { layoutSkyHamster(); });
         }
 
         /* ================= 공용 rAF 루프 ================= */
