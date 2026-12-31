@@ -1573,6 +1573,100 @@
       radial-gradient(ellipse at 50% 40%, rgba(4, 10, 26, 0.08) 0%, rgba(4, 10, 26, 0.40) 100%),
       linear-gradient(to bottom, rgba(4, 10, 26, 0.38) 0%, rgba(4, 10, 26, 0.14) 16%, rgba(4, 10, 26, 0.12) 82%, rgba(4, 10, 26, 0.42) 100%);
   }
+
+  /* =========================================================
+     preview-retro3d v9 · 타이틀 말고 다른 글씨는 다 아담하게 (15~17% 다운)
+     — 베이지 3D 픽셀 타이틀 PNG 5종은 크기 그대로
+     — 버튼 높이·패딩·입력칸 높이도 글씨에 맞춰 비례 축소 (빈 상자 방지)
+     ========================================================= */
+
+  /* ---------- 버튼·입력칸 높이/패딩 비례 축소 ---------- */
+  #startBtn, #toDrawBtn, #launchBtn, #detailBtn, #merchApplyBtn, #merchDoneHomeBtn {
+    min-height: calc(var(--w) * 0.090);              /* 42 → ≈35px @390 */
+    padding: 0.40em calc(var(--w) * 0.046) 0.44em;   /* 좌우 21 → ≈18px @390 */
+  }
+  #againBtn, #homeBtn { min-height: 27px; }
+  .tool-btn { min-height: 38px; min-width: 38px; }
+  .icon-btn { font-size: calc(var(--w) * 0.042); }
+  .nick-row { padding: 5px 12px; }
+  .merch-back-pill { height: calc(var(--w) * 0.060); }
+  .viewer-tab { height: calc(var(--w) * 0.052); min-width: calc(var(--w) * 0.186); }
+  .viewer-toggle { height: calc(var(--w) * 0.048); min-width: calc(var(--w) * 0.205); }
+  .xid-field { height: calc(var(--w) * 0.098); }
+  .admin-input, .admin-btn { min-height: 42px; }
+  #letterScene .field.row input { height: calc(var(--w) * 0.058); padding: 0 2px calc(var(--w) * 0.007); }
+  #letterScene .field textarea:placeholder-shown { padding-top: calc(var(--w) * 0.112); }
+  .merch-enter { bottom: calc(3.0% + env(safe-area-inset-bottom, 0px) + calc(var(--w) * 0.105)); }
+
+  /* ---------- 글씨 크기 15~17% 다운 ---------- */
+  #startBtn { font-size: calc(var(--w) * 0.051); }
+  #toDrawBtn, #letterScene #toDrawBtn { font-size: calc(var(--w) * 0.053); }
+  #launchBtn { font-size: calc(var(--w) * 0.0375); }
+  #merchEnterBtn { font-size: calc(var(--w) * 0.0455); }
+  #detailBtn { font-size: calc(var(--w) * 0.0415); }
+  #merchApplyBtn { font-size: calc(var(--w) * 0.0515); }
+  #merchDoneHomeBtn { font-size: calc(var(--w) * 0.044); }
+  #merchEnterCap { font-size: calc(var(--w) * 0.0285); }
+  #skyLinkBtn { font-size: calc(var(--w) * 0.0355); }
+  .sky-sub { font-size: calc(var(--w) * 0.0325); }
+  #againBtn, #homeBtn { font-size: calc(var(--w) * 0.0285); }
+
+  /* 편지 쓰기 */
+  #letterScene .field .tag { font-size: calc(var(--w) * 0.0355); }
+  #letterScene .field.row input { font-size: calc(var(--w) * 0.0415); }
+  #letterScene .field textarea { font-size: calc(var(--w) * 0.043); }
+  #letterScene .field .count { font-size: calc(var(--w) * 0.025); }
+  #letterScene .note { font-size: calc(var(--w) * 0.024); }
+  #letterScene .back-link { font-size: calc(var(--w) * 0.034); }
+
+  /* 그림 그리기 */
+  .tool-btn { font-size: calc(var(--w) * 0.025); }
+  .nick-tag { font-size: calc(var(--w) * 0.0365); }
+  .nick-row input { font-size: calc(var(--w) * 0.040); }
+  .draw-hint { font-size: calc(var(--w) * 0.0295); }
+
+  /* 별똥별 낙하 · 하늘 */
+  .meteor-text { font-size: calc(var(--w) * 0.0465); text-wrap: balance; }
+  .meteor-error p { font-size: calc(var(--w) * 0.038); }
+  .meteor-error .btn-primary { font-size: calc(var(--w) * 0.0415); }
+  .link-btn { font-size: calc(var(--w) * 0.035); }
+  .float-badge { font-size: calc(var(--w) * 0.0225); }
+  .test-badge { font-size: calc(var(--w) * 0.0255); }
+  .test-hint { font-size: calc(var(--w) * 0.0255); }
+  .admin-badge { font-size: calc(var(--w) * 0.0265); }
+  #namePopup { font-size: calc(var(--w) * 0.0385); }
+  #toast { font-size: calc(var(--w) * 0.035); }
+
+  /* 굿즈 · 상세 · 완료 */
+  .merch-sub, .merch-scrim + .merch-scroll .merch-sub { font-size: calc(var(--w) * 0.030); }
+  .goods-name { font-size: calc(var(--w) * 0.039); }
+  .goods-badge { font-size: calc(var(--w) * 0.026); }
+  .merch-util-link { font-size: calc(var(--w) * 0.0325); }
+  .detail-title { font-size: calc(var(--w) * 0.067); }
+  .merch-back-pill { font-size: calc(var(--w) * 0.030); }
+  .viewer-tab { font-size: calc(var(--w) * 0.026); }
+  .viewer-toggle { font-size: calc(var(--w) * 0.030); }
+  .viewer-thumb-label { font-size: calc(var(--w) * 0.025); }
+  .xid-label .lbl-gold { font-size: calc(var(--w) * 0.040); }
+  .xid-label .lbl-mint { font-size: calc(var(--w) * 0.034); }
+  .xid-at { font-size: calc(var(--w) * 0.055); }
+  .xid-field input { font-size: calc(var(--w) * 0.0465); }
+  .xid-hint { font-size: calc(var(--w) * 0.0255); }
+  .xid-err { font-size: calc(var(--w) * 0.030); }
+  .merch-footnote { font-size: calc(var(--w) * 0.030); }
+  .done-title { font-size: calc(var(--w) * 0.060); }
+  .done-row .k, .done-row .sep { font-size: calc(var(--w) * 0.0335); }
+  .done-row .v { font-size: calc(var(--w) * 0.0385); }
+  .done-note1 { font-size: calc(var(--w) * 0.0335); }
+  .done-note2 { font-size: calc(var(--w) * 0.0285); }
+  .done-divider .star { font-size: calc(var(--w) * 0.0215); }
+  .test-reset-link { font-size: calc(var(--w) * 0.0285); }
+
+  /* 관리자 모달 */
+  .admin-title { font-size: calc(var(--w) * 0.048); }
+  .admin-input { font-size: calc(var(--w) * 0.0365); }
+  .admin-err { font-size: calc(var(--w) * 0.030); }
+  .admin-btn { font-size: calc(var(--w) * 0.0375); }
   </style>
 </head>
 <body>
