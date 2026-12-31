@@ -4157,18 +4157,18 @@
         var flip = g.has360 === false;
         state.detailGoods = g.id;
         detailTitle.textContent = g.name;
-        merchFrontImg.src = 'merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
+        merchFrontImg.src = '../merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
         merchFrontImg.alt = g.name + ' 앞면';
-        merchBackImg.src = 'merch/' + g.id + '-back.jpg?v=' + ASSET_VER;
+        merchBackImg.src = '../merch/' + g.id + '-back.jpg?v=' + ASSET_VER;
         merchBackImg.alt = g.name + ' 뒷면';
-        thumbFrontImg.src = 'merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
-        thumbBackImg.src = 'merch/' + g.id + '-back.jpg?v=' + ASSET_VER;
+        thumbFrontImg.src = '../merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
+        thumbBackImg.src = '../merch/' + g.id + '-back.jpg?v=' + ASSET_VER;
         thumbFrontBtn.setAttribute('aria-label', g.name + ' 앞면 보기');
         thumbBackBtn.setAttribute('aria-label', g.name + ' 뒷면 보기');
         if (flip) {
           pauseMerchVideo();
         } else {
-          var vsrc = 'merch/' + g.id + '-360.mp4?v=' + ASSET_VER;
+          var vsrc = '../merch/' + g.id + '-360.mp4?v=' + ASSET_VER;
           if (merchVideo.getAttribute('src') !== vsrc) {
             merchVideo.setAttribute('src', vsrc);
             try { merchVideo.load(); } catch (ignore) {}
@@ -4290,7 +4290,7 @@
 
       var raffleBusy = false;
       function showRaffleDone(g, xId) {
-        doneThumbImg.src = 'merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
+        doneThumbImg.src = '../merch/' + g.id + '-rep.jpg?v=' + ASSET_VER;
         doneThumbImg.alt = g.name;
         doneGoods.textContent = g.name;
         doneXid.textContent = '@' + xId;
