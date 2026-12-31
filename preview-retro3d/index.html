@@ -1283,22 +1283,31 @@
   .search-none { font-size: calc(var(--w) * 0.032); }
 
   /* =========================================================
-     1단계 · 첫 화면 — 언덕 위를 걷는 v17 햄스터 + 반짝이는 별밭
+     1단계 · 첫 화면 — 언덕 위에 얌전히 앉아 숨쉬는 v17 햄스터 + 반짝이는 별밭
+     (v7: 좌우 순찰·폴짝 hop·기울기 tilt·뒤집기 flip 제거 → 제자리 미세 숨쉬기만)
      ========================================================= */
-  #titleHamster, #titleHamsterShadow { opacity: 0; }
+  #titleHamster, #titleHamsterShadow { opacity: 0; transition: opacity 0.6s ease; }
   #titleHamster.ready, #titleHamsterShadow.ready { opacity: 1; }
   #titleHamster {
     position: absolute; left: 0; top: 0; z-index: 1;
     width: 88px; height: 134px;
     transform-origin: 50% 100%;
-    pointer-events: none; will-change: transform;
+    pointer-events: none;
   }
   #titleHamster img {
     display: block; width: 100%; height: 100%;
     image-rendering: pixelated; image-rendering: crisp-edges;
     transform-origin: 50% 100%;
-    transition: transform 0.26s cubic-bezier(0.3, 0.9, 0.4, 1);
+    animation: r3HamBreath 3.2s ease-in-out infinite;
+    will-change: transform;
     user-select: none; -webkit-user-drag: none;
+  }
+  @keyframes r3HamBreath {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.018); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #titleHamster img { animation: none; }
   }
   #titleHamsterShadow {
     position: absolute; left: 0; top: 0; z-index: 1;
@@ -1402,6 +1411,19 @@
     background: none; border: none; min-height: 0; padding: 3px 14px;
     font-size: calc(var(--w) * 0.041); line-height: 1.15; color: #fff6e2;
     text-shadow: 0 1px 2px rgba(26, 16, 8, 0.98), 0 0 8px rgba(26, 16, 8, 0.85);
+  }
+
+  /* =========================================================
+     preview-retro3d v7 · 전체 폰트 얇게 통일 (Galmuri11 Regular 400)
+     — 44925 '보내기' 버튼처럼 가늘고 앙증맞은 픽셀 결
+     ========================================================= */
+  html, body, body *, body *::before, body *::after {
+    font-weight: 400 !important;
+  }
+  html, body, body * {
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
   }
   </style>
 </head>
@@ -4850,16 +4872,15 @@
           auroraFx.ctx.putImageData(aurDat, 0, 0);
         }
 
-        /* ================= 1-b) 첫 화면: 언덕 위를 어슬렁 걷는 v17 3D 햄스터 ================= */
+        /* ================= 1-b) 첫 화면: 언덕 위에 얌전히 앉아 숨쉬는 v17 3D 햄스터 ================= */
         var hamWrap = document.getElementById('titleHamster');
         var hamImg = document.getElementById('titleHamsterImg');
         var hamShadow = document.getElementById('titleHamsterShadow');
         var HAM = {
           ok: !!(hamWrap && hamImg && hamShadow), started: false,
           nw: 162, nh: 246, w: 0, h: 0, s: 1, offX: 0, offY: 0,
-          x: 168, dir: 1, mode: 'walk', wait: 0, t: 0, hop: 0, tilt: 0,
-          minIx: 168, maxIx: 552, baseFeetIx: 1021,
-          segFrom: 168, segTo: 552, segT: 0, segDur: 5.4,
+          /* v7: 화면 가로 62~66% 지점(720×1280 이미지 좌표 x=450)에 제자리 고정 */
+          x: 450, baseFeetIx: 1021,
           shW: 60, shH: 14
         };
         /* 올라간 언덕 능선(720×1280 이미지 좌표) — 발은 능선보다 살짝 아래, 늘 버튼 위 */
@@ -4878,15 +4899,15 @@
         }
         function hamFeetY(ix) { return HAM.baseFeetIx + (hamCrestAt(ix) - 913) * 0.22; }
 
+        /* v7: 위치는 고정 — 움직임은 CSS r3HamBreath(scaleY 1↔1.018, 3.2s)만 */
         function applyHamster() {
           if (!HAM.ok || !HAM.started) return;
           var s = HAM.s, offX = HAM.offX, offY = HAM.offY;
           var cssX = HAM.x * s - offX;
           var cssY = hamFeetY(HAM.x) * s - offY;
-          hamWrap.style.transform = 'translate3d(' + (cssX - HAM.w / 2).toFixed(2) + 'px,' + (cssY - HAM.h - HAM.hop).toFixed(2) + 'px,0) rotate(' + HAM.tilt.toFixed(2) + 'deg)';
-          var shr = 1 - Math.min(0.16, HAM.hop / 48);
-          hamShadow.style.transform = 'translate3d(' + (cssX - HAM.shW / 2).toFixed(2) + 'px,' + (cssY - HAM.shH * 0.5 + 1.5).toFixed(2) + 'px,0) scale(' + shr.toFixed(3) + ')';
-          hamShadow.style.opacity = (1 - Math.min(0.32, HAM.hop / 28)).toFixed(3);
+          hamWrap.style.transform = 'translate3d(' + (cssX - HAM.w / 2).toFixed(2) + 'px,' + (cssY - HAM.h).toFixed(2) + 'px,0)';
+          hamShadow.style.transform = 'translate3d(' + (cssX - HAM.shW / 2).toFixed(2) + 'px,' + (cssY - HAM.shH * 0.5 + 1.5).toFixed(2) + 'px,0)';
+          hamShadow.style.opacity = '1';
         }
 
         function layoutTitleHamster() {
@@ -4902,58 +4923,19 @@
           HAM.shW = HAM.w * 0.74; HAM.shH = Math.max(8, HAM.w * 0.17);
           hamShadow.style.width = HAM.shW.toFixed(2) + 'px';
           hamShadow.style.height = HAM.shH.toFixed(2) + 'px';
+          applyHamster();
           if (!HAM.started) {
             HAM.started = true;
-            HAM.x = HAM.minIx; HAM.dir = 1; HAM.mode = 'walk';
-            HAM.segFrom = HAM.minIx; HAM.segTo = HAM.maxIx; HAM.segT = 0; HAM.segDur = 5.4;
-            hamImg.style.transform = 'scaleX(1)';
-            applyHamster();
             hamWrap.classList.add('ready'); hamShadow.classList.add('ready');
           }
         }
 
-        function updateTitleHamster(dt) {
-          if (!HAM.ok || !HAM.started) return;
-          HAM.t += dt;
-          var t = HAM.t;
-          if (HAM.mode === 'pause') {
-            HAM.wait -= dt;
-            /* 잠깐 쉬며 주위를 둘러보기 — 잔잔한 숨쉬기 + 좌우로 살짝 기울 */
-            HAM.hop += (Math.max(0, Math.sin(t * 3.1)) * 1.7 - HAM.hop) * Math.min(1, dt * 9);
-            HAM.tilt += ((Math.sin(t * 1.7) * 2.2 + Math.sin(t * 2.9) * 1.0) - HAM.tilt) * Math.min(1, dt * 6);
-            if (HAM.wait <= 0) {
-              /* 반대쪽으로 몸을 돌리며 다시 걷기 시작 (scaleX 플립 = 뒤돌아서기) */
-              HAM.dir = -HAM.dir;
-              hamImg.style.transform = 'scaleX(' + HAM.dir + ')';
-              HAM.segFrom = HAM.x;
-              HAM.segTo = HAM.dir > 0 ? HAM.maxIx : HAM.minIx;
-              HAM.segDur = Math.max(2.8, Math.abs(HAM.segTo - HAM.segFrom) / 92);
-              HAM.segT = 0;
-              HAM.mode = 'walk';
-            }
-          } else {
-            HAM.segT += dt;
-            var k = Math.min(1, HAM.segT / HAM.segDur);
-            var e = k * k * (3 - 2 * k);
-            HAM.x = HAM.segFrom + (HAM.segTo - HAM.segFrom) * (0.30 * k + 0.70 * e);
-            /* 뒤뚱뒤뚱: 한 걸음마다 통통 튀고 좌우로 기울며 걷는다 */
-            var ph = HAM.t * 6.4 * Math.PI;          /* 초당 약 3.2 걸음 */
-            var env = Math.min(1, k / 0.07) * Math.min(1, (1 - k) / 0.09);
-            HAM.hop = Math.abs(Math.sin(ph)) * 7.6 * env;
-            HAM.tilt = Math.sin(ph) * 4.2 * env;
-            if (k >= 1) {
-              HAM.x = HAM.segTo;
-              HAM.mode = 'pause';
-              HAM.wait = 1.1 + frnd() * 1.6;
-            }
-          }
-          applyHamster();
-        }
+        function updateTitleHamster(dt) { /* v7: 제자리 숨쉬기(CSS r3HamBreath)만 — JS 이동 없음 */ }
         if (HAM.ok) {
           if (hamImg.complete && hamImg.naturalWidth) layoutTitleHamster();
           else hamImg.addEventListener('load', function () { layoutTitleHamster(); });
-          window.addEventListener('resize', function () { layoutTitleHamster(); applyHamster(); });
-          window.addEventListener('orientationchange', function () { layoutTitleHamster(); applyHamster(); });
+          window.addEventListener('resize', function () { layoutTitleHamster(); });
+          window.addEventListener('orientationchange', function () { layoutTitleHamster(); });
         }
 
         /* ================= 공용 rAF 루프 ================= */
